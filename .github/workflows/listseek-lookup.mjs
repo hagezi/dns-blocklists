@@ -1,0 +1,1081 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import http2 from "node:http2";
+import { domainToASCII } from "node:url";
+
+const PAGE = process.env.LISTSEEK_URL || "https://hagezi-mirror.dnsbunker.org/listseek.php";
+const GH = process.env.GITHUB_API_URL || "https://api.github.com";
+const UA = "hagezi-dns-blocklists-listseek-lookup (+https://github.com/hagezi/dns-blocklists)";
+const MARKER = "<!-- listseek-lookup";
+const DRY = process.env.DRY_RUN === "1";
+const MAX_DOMAINS = 150;
+const BATCH = 50;
+const RDAP_MAX = 10;
+const DETAIL_MAX = 20;
+const ROWS_MAX = 12;
+const SUMMARY_LISTS = 6;
+const COMMENT_LIMIT = 64000;
+const NEW_DAYS = 30;
+// overall time budget, stays below the job's timeout-minutes so a comment still gets written
+const DEADLINE = Date.now() + (Number(process.env.TIME_BUDGET_S) || 420) * 1000;
+const RESERVE = 45000; // kept free for reading/writing the comment
+const left = () => DEADLINE - Date.now();
+
+const REPORTED = {
+  "multi light": ["light"],
+  "multi normal": ["multi"],
+  "multi pro": ["pro"],
+  "multi pro mini": ["pro.mini"],
+  "multi pro++": ["pro.plus"],
+  "multi pro++ mini": ["pro.plus.mini"],
+  "multi ultimate": ["ultimate"],
+  "multi ultimate mini": ["ultimate.mini"],
+  "fake": ["fake"],
+  "pop-up ads": ["popupads"],
+  "threat intelligence feeds": ["tif"],
+  "threat intelligence feeds medium": ["tif.medium"],
+  "threat intelligence feeds mini": ["tif.mini"],
+  "threat intelligence feeds ips": ["tif-ips"],
+  "doh/vpn/tor/proxy bypass": ["doh-vpn-proxy-bypass"],
+  "doh bypass": ["doh", "doh.top"],
+  "doh bypass ips": ["doh-ips"],
+  "safesearch not supported": ["nosafesearch"],
+  "dynamic dns": ["dyndns"],
+  "badware hoster": ["hoster"],
+  "most abused tlds": ["spam-tlds*"],
+  "anti piracy": ["anti.piracy"],
+  "gambling": ["gambling*"],
+  "social networks": ["social"],
+  "nsfw": ["nsfw"],
+  "native tracker": ["native.*"],
+  "referral": ["blocklist-referral-native", "whitelist-referral*"],
+  "url shortener": ["urlshortener", "whitelist-urlshortener"],
+};
+
+const SKIP = new Set(["0.0.0.0", "127.0.0.1", "::", "::1", "localhost"]);
+const IPV4 = /^\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?$/;
+const IPV6 = /^[0-9a-f]*:[0-9a-f]*:[0-9a-f:.]*(?:\/\d{1,3})?$/i;
+const LABEL = "(?:\\*|[\\p{L}\\p{N}_](?:[\\p{L}\\p{N}_-]*[\\p{L}\\p{N}_])?)";
+const DOMAIN = new RegExp(`^${LABEL}(?:\\.${LABEL})+$`, "u");
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const lc = (s) => String(s ?? "").toLowerCase();
+const uniq = (a) => [...new Set(a)];
+const now = () => Math.floor(Date.now() / 1000);
+const day = (ts) => new Date(ts * 1000).toISOString().slice(0, 10);
+const stamp = (ts) => new Date(ts * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
+const clean = (s) => String(s ?? "").replace(/[\p{Cc}\p{Cf}]+/gu, " ");
+const code = (s) => "`" + clean(s).replace(/`/g, "'").trim() + "`";
+const cell = (s) => String(s).replace(/\|/g, "\\|");
+const html = (s) => clean(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const plain = (s, n = 80) => clean(s).replace(/[^\p{L}\p{N} .,&'()+\/-]/gu, "").replace(/\s+/g, " ").trim().slice(0, n);
+const hostName = (s) => lc(s).replace(/[^a-z0-9.-]/g, "");
+const isNrd = (stem) => /^(nrd|dga)/i.test(stem);
+const specMatch = (spec, stem) => (spec.endsWith("*") ? stem.startsWith(spec.slice(0, -1)) : stem === spec);
+const short = (s, n) => (String(s).length > n ? String(s).slice(0, n - 1) + "…" : String(s));
+const statusName = (s) => (s === "Dead" ? "Dead (no DNS)" : s);
+const lookupUrl = (items) => `${PAGE}?domains=${encodeURIComponent(items.join("\n"))}`;
+const log = (s) => console.log(s);
+// workflow commands need %, CR and LF escaped, otherwise multi-line messages break
+const cmd = (s) => String(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+const warn = (s) => console.log(`::warning::${cmd(s)}`);
+
+function age(ts) {
+  const d = Math.floor((now() - ts) / 86400);
+  if (d < 1) return "today";
+  if (d < 60) return `${d} day${d === 1 ? "" : "s"} ago`;
+  const m = Math.floor(d / 30.44);
+  if (m < 24) return `${m} months ago`;
+  return `${Math.floor(d / 365.25)} years ago`;
+}
+
+async function gh(method, path, body) {
+  const headers = { accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": UA };
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  if (body) headers["content-type"] = "application/json";
+  // POST is only retried when GitHub certainly did not process it (rate limit),
+  // otherwise a lost response could lead to a duplicate comment
+  const safe = method !== "POST";
+  let last = "";
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(GH + path, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined,
+        signal: AbortSignal.timeout(30000),
+      });
+      if (res.ok) return res.status === 204 ? null : res.json();
+      last = `${res.status} ${(await res.text()).slice(0, 300)}`;
+      const limited = res.status === 429 || (res.status === 403 && res.headers.get("x-ratelimit-remaining") === "0");
+      if (!limited && !(safe && res.status >= 500)) break;
+    } catch (e) {
+      last = e.message;
+      if (!safe) break;
+    }
+    if (attempt < 3) await sleep(5000 * attempt);
+  }
+  throw new Error(`GitHub ${method} ${path}: ${last}`);
+}
+
+async function listseek(params, { attempts = 4, timeout = 90000 } = {}) {
+  const url = `${PAGE}?${new URLSearchParams({ api: "1", ...params })}`;
+  let last = "";
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    let wait = 5 * attempt;
+    const budget = left() - RESERVE;
+    if (budget < 10000) {
+      last = last || "time budget used up";
+      break;
+    }
+    try {
+      const res = await fetch(url, {
+        headers: { accept: "application/json", "user-agent": UA },
+        signal: AbortSignal.timeout(Math.min(timeout, budget)),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && !data.error) return data;
+      last = `${res.status} ${data?.error ?? ""}`.trim();
+      if (res.status !== 429 && res.status < 500) break;
+      wait = Number(res.headers.get("retry-after")) || (res.status === 429 ? 60 : wait);
+    } catch (e) {
+      last = e.message;
+    }
+    if (attempt < attempts) {
+      const ms = Math.min(wait, 90) * 1000;
+      if (left() - RESERVE - ms < 10000) break;
+      await sleep(ms);
+    }
+  }
+  throw new Error(`listseek ${params.rdap ? "RDAP" : "search"} failed: ${last}`);
+}
+
+// headings inside code fences are ignored, so a "# comment" line in the
+// domain field (hosts file style) does not cut the field short
+function sections(body) {
+  const heads = [];
+  let fence = null;
+  let pos = 0;
+  for (const line of body.split("\n")) {
+    const f = line.match(/^\s*(`{3,}|~{3,})/);
+    if (f) {
+      if (!fence) fence = f[1][0];
+      else if (f[1][0] === fence) fence = null;
+    } else if (!fence) {
+      const m = line.match(/^#{1,6}[ \t]+(.+?)[ \t#]*$/);
+      if (m) heads.push({ title: m[1].trim(), start: pos, end: pos + line.length });
+    }
+    pos += line.length + 1;
+  }
+  return heads.map((h, i) => [h.title, body.slice(h.end, i + 1 < heads.length ? heads[i + 1].start : body.length).trim()]);
+}
+
+function hostOf(token) {
+  let h = token
+    .replace(/\[\.\]|\(\.\)|\{\.\}|\[dot\]|\(dot\)/gi, ".")
+    .replace(/^h[tx]{2}ps?(?:\[:\]|:)\/\//i, "")
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//i, "")
+    .replace(/^(?:@@)?\|\|/, "");
+  if (IPV4.test(h) || IPV6.test(h)) return lc(h);
+  h = h.split(/[\/?#^$]/)[0].replace(/^[^@]*@/, "");
+  if (/^\[[0-9a-f:]+\]/i.test(h)) h = h.slice(1, h.indexOf("]"));
+  else if ((h.match(/:/g) ?? []).length === 1) h = h.split(":")[0];
+  return lc(h).replace(/\.+$/, "");
+}
+
+function candidate(h) {
+  if (!h || h.length > 253 || SKIP.has(h)) return false;
+  if (IPV4.test(h) || IPV6.test(h)) return true;
+  if (!DOMAIN.test(h)) return false;
+  const tld = h.slice(h.lastIndexOf(".") + 1);
+  return tld === "*" || (tld.length >= 2 && !/^\d+$/.test(tld));
+}
+
+function extract(text) {
+  // refang before splitting, so "evil [.] com", "evil\.com" and "host[:]8080" survive
+  const src = String(text ?? "")
+    .replace(/^\s*```.*$/gm, " ")
+    .replace(/_No response_/gi, " ")
+    .replace(/[ \t]*[[({][ \t]*(?:\.|dot)[ \t]*[\])}][ \t]*/gi, ".")
+    .replace(/\\\./g, ".")
+    .replace(/\[:\/\/\]|\(:\/\/\)/g, "://")
+    .replace(/\[:\]|\(:\)/g, ":");
+  const seen = new Set();
+  const out = [];
+  for (const part of src.split(/[\s,;]+/)) {
+    const token = part.replace(/^[("'`<{]+|[)"'`>}:!?.]+$/g, "").replace(/^\[(?!\.\])|(?<!\[\.)\]$/g, "");
+    const h = hostOf(token);
+    if (!candidate(h) || seen.has(h)) continue;
+    seen.add(h);
+    out.push(h);
+  }
+  return out;
+}
+
+function parseIssue(issue) {
+  const body = String(issue.body ?? "").replace(/\r\n?/g, "\n");
+  const sec = sections(body);
+  const labels = (issue.labels ?? []).map((l) => lc(typeof l === "string" ? l : l.name));
+  const field = sec.find(([h]) => /^which domain\(s\)/i.test(h));
+  let kind = null;
+  if (field) kind = /unblock|allow/i.test(field[0]) ? "allow" : "deny";
+  else if (labels.includes("allow")) kind = "allow";
+  else if (labels.includes("deny")) kind = "deny";
+  if (!kind) return null;
+  const listField = sec.find(([h]) => /^which blocklist\(s\)/i.test(h))?.[1] ?? "";
+  const reported = /^_no response_$/i.test(listField)
+    ? []
+    : uniq(listField.split(/,\s*|\n+/).map((s) => s.trim().replace(/^[-*+][ \t]+(?:\[[ xX]\][ \t]+)?/, "").trim()).filter(Boolean)).slice(0, 30);
+  const domains = extract(field ? field[1] : issue.title);
+  if (!field && domains.length === 0) return null;
+  const category = sec.find(([h]) => /^which category/i.test(h))?.[1] ?? "";
+  return { kind, domains, reported, category };
+}
+
+async function findComment(repo, number) {
+  for (let page = 1; page <= 30; page++) {
+    const list = await gh("GET", `/repos/${repo}/issues/${number}/comments?per_page=100&page=${page}`);
+    const hit = list.find((c) => c.user?.type === "Bot" && String(c.body ?? "").startsWith(MARKER));
+    if (hit) return hit;
+    if (list.length < 100) return null;
+  }
+  return null;
+}
+
+async function lookup(domains) {
+  const out = { lists: {}, queried: 0, missing: new Set(), failed: new Set(), partial: false, stale: 0, invalid: 0, results: new Map() };
+  for (let i = 0; i < domains.length; i += BATCH) {
+    const d = await listseek({ domains: domains.slice(i, i + BATCH).join("\n"), nrd_dga: "1" });
+    Object.assign(out.lists, d.lists ?? {});
+    out.queried = Math.max(out.queried, d.queried ?? 0);
+    (d.missing ?? []).forEach((x) => out.missing.add(x));
+    (d.failed ?? []).forEach((x) => out.failed.add(x));
+    out.partial ||= Boolean(d.partial);
+    out.stale = Math.max(out.stale, d.stale ?? 0);
+    out.invalid += d.invalid ?? 0;
+    for (const r of d.results ?? []) if (!out.results.has(r.display)) out.results.set(r.display, r);
+  }
+  out.results = [...out.results.values()];
+  return out;
+}
+
+const isAddress = (r) => Boolean(r.cidr) || IPV4.test(r.core) || String(r.core).includes(":");
+
+async function registrations(results) {
+  const map = new Map();
+  const targets = results.filter((r) => !isAddress(r) && !String(r.display).includes("*"));
+  if (targets.length === 0 || targets.length > RDAP_MAX) return null;
+  for (const r of targets) {
+    // RDAP is a nice-to-have, never let it eat the time the comment needs
+    if (left() - RESERVE < 30000) {
+      warn("time budget low, remaining RDAP lookups skipped");
+      map.set(r.id, null);
+      continue;
+    }
+    const core = lc(r.core);
+    const known = [...map.values()].find((x) => x?.name && (core === lc(x.name) || core.endsWith("." + lc(x.name))));
+    if (known) {
+      map.set(r.id, known);
+      continue;
+    }
+    try {
+      map.set(r.id, (await listseek({ rdap: r.core }, { attempts: 2, timeout: 25000 })).rdap ?? null);
+    } catch (e) {
+      warn(e.message);
+      map.set(r.id, null);
+    }
+  }
+  return map;
+}
+
+// ---------- security DNS check (allowlist requests, denylist requests in the malware category) ----------
+// Asks security resolvers via DoH whether they block a domain. Quad9 needs HTTP/2
+// for DoH, the built-in fetch only speaks HTTP/1.1, so this uses node:http2 directly.
+const SECDNS = process.env.SECDNS !== "0";
+const SEC_LABEL = "blocked-by-secure-dns";
+const SEC_COLOR = "ff0000";
+const SEC_DENY_CATEGORY = /malware|badware|phishing|scam/i;
+const SEC_MAX = 50;      // domains checked per issue
+const SEC_PAR = 5;       // domains checked in parallel
+const SEC_TIMEOUT = 8000;
+const SEC_EDE = new Set([4, 15, 16, 17]); // Extended DNS Errors: Forged Answer, Blocked, Censored, Filtered
+const UMBRELLA = {
+  "146.112.61.104": "domain list", "146.112.61.105": "C&C", "146.112.61.106": "content",
+  "146.112.61.107": "malware", "146.112.61.108": "phishing", "146.112.61.110": "security",
+};
+// base = unfiltered resolver used to tell a block from a domain that really does not exist
+const SEC_RESOLVERS = [
+  { name: "Quad9", url: "https://dns.quad9.net/dns-query", base: "https://dns10.quad9.net/dns-query", quad9: true,
+    report: (d) => `https://quad9.net/result/?url=${encodeURIComponent(d)}` },
+  { name: "Cloudflare", url: "https://security.cloudflare-dns.com/dns-query", base: "https://cloudflare-dns.com/dns-query",
+    report: (d) => `https://radar.cloudflare.com/domains/domain/${encodeURIComponent(d)}` },
+  { name: "DNS4EU", url: "https://protective.joindns4.eu/dns-query", base: "https://unfiltered.joindns4.eu/dns-query",
+    report: () => "https://joindns4.eu/for-public" },
+  { name: "Umbrella", url: "https://doh.opendns.com/dns-query", base: "https://cloudflare-dns.com/dns-query",
+    report: (d) => `https://talosintelligence.com/reputation_center/lookup?search=${encodeURIComponent(d)}` },
+];
+
+function dnsQuery(name) {
+  const parts = [Buffer.from([0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1])]; // id 0 (RFC 8484), RD, 1 question, 1 additional
+  for (const label of name.split(".")) {
+    const b = Buffer.from(label, "ascii");
+    if (b.length === 0 || b.length > 63) throw new Error("invalid label");
+    parts.push(Buffer.from([b.length]), b);
+  }
+  parts.push(Buffer.from([0, 0, 1, 0, 1]));                     // root, QTYPE A, QCLASS IN
+  parts.push(Buffer.from([0, 0, 41, 0x10, 0, 0, 0, 0, 0, 0, 0])); // EDNS OPT, 4096 bytes, so we get EDE back
+  return Buffer.concat(parts);
+}
+
+function skipName(b, o) {
+  for (let n = 0; n < 128; n++) {
+    const l = b[o];
+    if (l === undefined) throw new Error("truncated answer");
+    if (l === 0) return o + 1;
+    if ((l & 0xc0) === 0xc0) return o + 2;
+    o += l + 1;
+  }
+  throw new Error("invalid name");
+}
+
+function dnsParse(b) {
+  if (b.length < 12) throw new Error("short answer");
+  const rcode = b[3] & 15;
+  const [qd, an, ns, ar] = [4, 6, 8, 10].map((i) => b.readUInt16BE(i));
+  let o = 12;
+  for (let i = 0; i < qd; i++) o = skipName(b, o) + 4;
+  const ips = [];
+  const ede = [];
+  for (let i = 0; i < an + ns + ar; i++) {
+    o = skipName(b, o);
+    const type = b.readUInt16BE(o);
+    const len = b.readUInt16BE(o + 8);
+    const d = o + 10;
+    if (d + len > b.length) throw new Error("truncated answer");
+    if (i < an && type === 1 && len === 4) ips.push([...b.subarray(d, d + 4)].join("."));
+    if (type === 41) {
+      for (let p = d; p + 4 <= d + len; ) {
+        const c = b.readUInt16BE(p);
+        const l = b.readUInt16BE(p + 2);
+        if (c === 15 && l >= 2) ede.push(b.readUInt16BE(p + 4));
+        p += 4 + l;
+      }
+    }
+    o = d + len;
+  }
+  return { rcode, ns, ips, ede };
+}
+
+const h2sessions = new Map();
+function h2session(origin) {
+  let s = h2sessions.get(origin);
+  if (!s || s.closed || s.destroyed) {
+    s = http2.connect(origin);
+    s.on("error", () => h2sessions.delete(origin));
+    s.on("close", () => h2sessions.delete(origin));
+    h2sessions.set(origin, s);
+  }
+  return s;
+}
+function h2close() {
+  for (const s of h2sessions.values()) s.close();
+  h2sessions.clear();
+}
+
+function h2post(url, body) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(url);
+    let req;
+    const timer = setTimeout(() => {
+      req?.close(http2.constants.NGHTTP2_CANCEL);
+      reject(new Error("timeout"));
+    }, SEC_TIMEOUT);
+    try {
+      req = h2session(u.origin).request({
+        ":method": "POST", ":path": u.pathname + u.search,
+        "content-type": "application/dns-message", accept: "application/dns-message",
+        "user-agent": UA, "content-length": body.length,
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      return reject(e);
+    }
+    let status = 0;
+    const chunks = [];
+    req.on("response", (h) => { status = h[":status"]; });
+    req.on("data", (c) => chunks.push(c));
+    req.on("end", () => {
+      clearTimeout(timer);
+      status === 200 ? resolve(Buffer.concat(chunks)) : reject(new Error(`HTTP ${status}`));
+    });
+    req.on("error", (e) => { clearTimeout(timer); reject(e); });
+    req.end(body);
+  });
+}
+
+async function doh(url, name) {
+  let last = "";
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return dnsParse(await h2post(url, dnsQuery(name)));
+    } catch (e) {
+      last = e.message;
+      if (attempt < 2) await sleep(1000);
+    }
+  }
+  return { error: last };
+}
+
+// ok = resolves, blocked, nx = does not exist anywhere, error = no usable answer
+function verdict(r, f, base) {
+  if (!f || f.error) return { state: "error" };
+  if (f.ede.some((c) => SEC_EDE.has(c))) return { state: "blocked" };
+  const umb = f.ips.find((ip) => ip.startsWith("146.112.61."));
+  if (umb) return { state: "blocked", reason: UMBRELLA[umb] };
+  const baseOk = base && !base.error;
+  if (f.ips.includes("0.0.0.0") && !(baseOk && base.ips.includes("0.0.0.0"))) return { state: "blocked" };
+  if (f.rcode === 0 && f.ips.length) return { state: "ok" };
+  if (f.rcode === 3) {
+    // Quad9 documents it: NXDOMAIN with an empty authority section is a block
+    if (r.quad9) return { state: f.ns === 0 ? "blocked" : "nx" };
+    if (baseOk && base.rcode === 0) return { state: "blocked" };
+    if (baseOk && base.rcode === 3) return { state: "nx" };
+    return { state: "error" };
+  }
+  if (f.rcode === 0) {
+    // NODATA while the unfiltered resolver has addresses: answer was stripped
+    return baseOk && base.ips.length ? { state: "blocked" } : { state: "ok" };
+  }
+  return { state: "error" }; // SERVFAIL, REFUSED, ...
+}
+
+async function checkDomain(display) {
+  const ascii = domainToASCII(display);
+  if (!ascii) return { domain: display, results: SEC_RESOLVERS.map(() => ({ state: "error" })) };
+  const bases = uniq(SEC_RESOLVERS.map((r) => r.base));
+  const [baseAnswers, answers] = await Promise.all([
+    Promise.all(bases.map((u) => doh(u, ascii))),
+    Promise.all(SEC_RESOLVERS.map((r) => doh(r.url, ascii))),
+  ]);
+  const byBase = new Map(bases.map((u, i) => [u, baseAnswers[i]]));
+  return { domain: display, results: SEC_RESOLVERS.map((r, i) => verdict(r, answers[i], byBase.get(r.base))) };
+}
+
+async function securityCheck(domains) {
+  const names = secHosts(domains);
+  const todo = names.slice(0, SEC_MAX);
+  if (todo.length === 0) return null;
+  const rows = [];
+  try {
+    for (let i = 0; i < todo.length; i += SEC_PAR) {
+      if (left() - RESERVE < 20000) {
+        warn("time budget low, security DNS check cut short");
+        break;
+      }
+      rows.push(...(await Promise.all(todo.slice(i, i + SEC_PAR).map(checkDomain))));
+    }
+  } finally {
+    h2close();
+  }
+  const states = rows.flatMap((r) => r.results.map((x) => x.state));
+  return {
+    rows,
+    total: names.length,
+    blocked: states.includes("blocked"),
+    complete: rows.length === names.length && !states.includes("error"),
+  };
+}
+
+// ---------- threat intel APIs (optional, only with keys as repo secrets) ----------
+// ABUSECH_KEY: free Auth-Key from auth.abuse.ch, used for URLhaus and ThreatFox
+// VT_KEY: free VirusTotal key, public API allows 4 lookups per minute and 500 per day
+const ABUSECH_KEY = process.env.ABUSECH_KEY || "";
+const VT_KEY = process.env.VT_KEY || "";
+const VT_MAX = 8;         // domains looked up on VirusTotal per issue
+const VT_FLAG_MIN = 1;    // malicious verdicts that count as "flagged"
+const INTEL_PAR = 3;      // abuse.ch lookups in parallel
+const INTEL_TIMEOUT = 20000;
+const NO_RESULT = new Set(["no_result", "no_results"]);
+const warned = new Set();
+function keyCheck(service, status) {
+  // a rejected key shows up as ❔ in the table, the log says why
+  if ((status === 401 || status === 403) && !warned.has(service)) {
+    warned.add(service);
+    warn(`${service} rejected the API key (HTTP ${status}), check the repository secret`);
+  }
+}
+
+async function apiJson(url, opts = {}) {
+  const res = await fetch(url, {
+    ...opts,
+    headers: { accept: "application/json", "user-agent": UA, ...(opts.headers ?? {}) },
+    signal: AbortSignal.timeout(Math.max(5000, Math.min(INTEL_TIMEOUT, left() - RESERVE))),
+  });
+  return { status: res.status, retryAfter: res.headers.get("retry-after"), data: await res.json().catch(() => null) };
+}
+
+// abuse.ch: one more try after a rate limit, a server error or a network error
+async function apiJsonRetry(url, opts) {
+  for (let attempt = 1; ; attempt++) {
+    let res;
+    try {
+      res = await apiJson(url, opts);
+      if (res.status !== 429 && res.status < 500) return res;
+    } catch (e) {
+      if (attempt >= 2) throw e;
+    }
+    if (attempt >= 2) return res;
+    const wait = Math.min(Number(res?.retryAfter) || 5, 30) * 1000;
+    if (left() - RESERVE - wait < 20000) return res ?? { status: 0, data: null };
+    await sleep(wait);
+  }
+}
+
+async function urlhausHost(d) {
+  const { status, data } = await apiJsonRetry("https://urlhaus-api.abuse.ch/v1/host/", {
+    method: "POST",
+    headers: { "Auth-Key": ABUSECH_KEY, "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ host: d }).toString(),
+  });
+  keyCheck("URLhaus", status);
+  if (status !== 200 || !data) return { state: "error" };
+  if (NO_RESULT.has(data.query_status)) return { state: "clean" };
+  if (data.query_status !== "ok") return { state: "error" };
+  const urls = Array.isArray(data.urls) ? data.urls : [];
+  const count = Number(data.url_count) || urls.length;
+  const dbl = Boolean(data.blacklists?.spamhaus_dbl) && data.blacklists.spamhaus_dbl !== "not listed";
+  if (!count && !dbl) return { state: "clean" };
+  return { state: "hit", count, online: urls.filter((u) => u.url_status === "online").length, dbl, link: `https://urlhaus.abuse.ch/host/${encodeURIComponent(d)}/` };
+}
+
+function iocHost(ioc, type) {
+  if (type === "domain") return lc(ioc);
+  if (type === "url") {
+    try {
+      return lc(new URL(String(ioc)).hostname);
+    } catch {
+      return null;
+    }
+  }
+  return null; // ip:port and hashes don't belong to a domain
+}
+
+async function threatfox(d) {
+  // wildcard search also finds URL IOCs on the domain, the hits are filtered to the domain and its subdomains
+  const { status, data } = await apiJsonRetry("https://threatfox-api.abuse.ch/api/v1/", {
+    method: "POST",
+    headers: { "Auth-Key": ABUSECH_KEY, "content-type": "application/json" },
+    body: JSON.stringify({ query: "search_ioc", search_term: d }),
+  });
+  keyCheck("ThreatFox", status);
+  if (status !== 200 || !data) return { state: "error" };
+  if (NO_RESULT.has(data.query_status)) return { state: "clean" };
+  if (data.query_status !== "ok" || !Array.isArray(data.data)) return { state: "error" };
+  const hits = data.data.filter((x) => {
+    const h = iocHost(x.ioc, x.ioc_type);
+    return h && (h === d || h.endsWith("." + d));
+  });
+  if (!hits.length) return { state: "clean" };
+  const families = uniq(hits.map((x) => plain(x.malware_printable || x.threat_type || "", 30)).filter(Boolean)).slice(0, 3);
+  return { state: "hit", count: hits.length, families, link: `https://threatfox.abuse.ch/ioc/${Number(hits[0].id)}/` };
+}
+
+const vtTimes = [];
+let vtStopped = false;
+async function vtSlot() {
+  // at most 4 requests in any 60 seconds
+  while (vtTimes.length >= 4) {
+    const wait = vtTimes[0] + 61000 - Date.now();
+    if (wait <= 0) {
+      vtTimes.shift();
+      continue;
+    }
+    if (left() - RESERVE - wait < 15000) return false;
+    await sleep(wait);
+  }
+  vtTimes.push(Date.now());
+  return true;
+}
+
+async function virustotal(d) {
+  if (vtStopped || !(await vtSlot())) return { state: "skipped" };
+  const link = `https://www.virustotal.com/en/domain/${encodeURIComponent(d)}/information/`;
+  const { status, data } = await apiJson(`https://www.virustotal.com/api/v3/domains/${encodeURIComponent(d)}`, { headers: { "x-apikey": VT_KEY } });
+  keyCheck("VirusTotal", status);
+  if (status === 404) return { state: "unknown", link };
+  if (status === 429) {
+    vtStopped = true; // quota used up, no point in trying the rest
+    return { state: "skipped" };
+  }
+  if (status !== 200) return { state: "error" };
+  const st = data?.data?.attributes?.last_analysis_stats ?? {};
+  const mal = Number(st.malicious) || 0;
+  const sus = Number(st.suspicious) || 0;
+  const total = Object.values(st).reduce((a, b) => a + (Number(b) || 0), 0);
+  return { state: mal >= VT_FLAG_MIN ? "hit" : sus ? "warn" : "clean", mal, sus, total, link };
+}
+
+const secHosts = (domains) => domains.filter((d) => !d.includes("*") && !IPV4.test(d) && !d.includes(":"));
+
+async function threatIntel(domains) {
+  const useAbuse = Boolean(ABUSECH_KEY);
+  const useVt = Boolean(VT_KEY);
+  const names = secHosts(domains).slice(0, SEC_MAX);
+  if ((!useAbuse && !useVt) || names.length === 0) return null;
+  const rows = names.map((domain) => ({ domain, ascii: domainToASCII(domain) || domain }));
+  const safe = (p) => p.catch((e) => {
+    warn(`threat intel lookup failed: ${e.message}`);
+    return { state: "error" };
+  });
+  const jobs = [];
+  if (useAbuse) {
+    jobs.push((async () => {
+      for (let i = 0; i < rows.length; i += INTEL_PAR) {
+        if (left() - RESERVE < 20000) break;
+        await Promise.all(rows.slice(i, i + INTEL_PAR).map(async (r) => {
+          [r.urlhaus, r.threatfox] = await Promise.all([safe(urlhausHost(r.ascii)), safe(threatfox(r.ascii))]);
+        }));
+      }
+    })());
+  }
+  if (useVt) {
+    jobs.push((async () => {
+      for (const r of rows.slice(0, VT_MAX)) r.vt = await safe(virustotal(r.ascii));
+    })());
+  }
+  await Promise.all(jobs);
+  return { rows, useAbuse, useVt, vtLimited: rows.length > VT_MAX };
+}
+
+function intelCells(r, intel) {
+  const cells = [];
+  if (intel.useVt) {
+    const v = r?.vt;
+    if (!v) cells.push("⏭");
+    else if (v.state === "hit") cells.push(`[⛔ ${v.mal}/${v.total}](${v.link})`);
+    else if (v.state === "warn") cells.push(`[⚠️ ${v.sus}/${v.total}](${v.link})`);
+    else if (v.state === "clean") cells.push(`[✅ 0/${v.total}](${v.link})`);
+    else if (v.state === "unknown") cells.push("➖");
+    else if (v.state === "skipped") cells.push("⏭");
+    else cells.push("❔");
+  }
+  if (intel.useAbuse) {
+    const u = r?.urlhaus;
+    if (!u) cells.push("⏭");
+    else if (u.state === "hit") {
+      const urls = u.count ? `${u.count} URL${u.count === 1 ? "" : "s"}` : "";
+      cells.push(`[⛔ ${[urls, u.dbl ? "DBL" : ""].filter(Boolean).join(" · ")}](${u.link})`);
+    } else cells.push(u.state === "clean" ? "✅" : "❔");
+    const t = r?.threatfox;
+    if (!t) cells.push("⏭");
+    else if (t.state === "hit") cells.push(`[⛔ ${t.families.length === 1 ? t.families[0] : `${t.count} IOC${t.count === 1 ? "" : "s"}`}](${t.link})`);
+    else cells.push(t.state === "clean" ? "✅" : "❔");
+  }
+  return cells;
+}
+
+function flags(domain, sec, intel) {
+  const r = sec?.rows.find((x) => x.domain === domain);
+  const i = intel?.rows.find((x) => x.domain === domain);
+  return {
+    dns: SEC_RESOLVERS.filter((_, n) => r?.results[n]?.state === "blocked"),
+    vt: i?.vt?.state === "hit" ? i.vt : null,
+    urlhaus: i?.urlhaus?.state === "hit" ? i.urlhaus : null,
+    threatfox: i?.threatfox?.state === "hit" ? i.threatfox : null,
+  };
+}
+
+// one line per source, so it's clear who blocks or flags what
+function findingLines(domains, f, withAbuse) {
+  const line = (label, hits, detail) => (hits.length ? [`> **${label}:** ${hits.map((d) => `${code(d)} (${detail(f.get(d))})`).join(", ")}`, ">"] : []);
+  return [
+    ...line("Blocked by security DNS", domains.filter((d) => f.get(d).dns.length), (x) => x.dns.map((v) => v.name).join(", ")),
+    ...line("Flagged on VirusTotal", domains.filter((d) => f.get(d).vt), (x) => `${x.vt.mal} of ${x.vt.total} engines`),
+    ...(withAbuse
+      ? [
+          ...line("Listed on URLhaus", domains.filter((d) => f.get(d).urlhaus), (x) =>
+            [x.urlhaus.count ? `${x.urlhaus.count} URL${x.urlhaus.count === 1 ? "" : "s"}` : "", x.urlhaus.dbl ? "Spamhaus DBL" : ""].filter(Boolean).join(", ")),
+          ...line("Listed on ThreatFox", domains.filter((d) => f.get(d).threatfox), (x) =>
+            x.threatfox.families.length ? x.threatfox.families.join(", ") : `${x.threatfox.count} IOC${x.threatfox.count === 1 ? "" : "s"}`),
+        ]
+      : []),
+  ];
+}
+
+function secLinks(domain, f) {
+  const d = domainToASCII(domain) || domain;
+  const checks = [
+    `[Google Safe Browsing](https://transparencyreport.google.com/safe-browsing/search?url=${encodeURIComponent(d)})`,
+    `[VirusTotal](https://www.virustotal.com/en/domain/${encodeURIComponent(d)}/information/)`,
+    // page.domain also matches subdomains, so scans of www.example.com show up for example.com
+    `[urlscan.io](https://urlscan.io/search/#page.domain:${encodeURIComponent(d)})`,
+    `[URLhaus](https://urlhaus.abuse.ch/host/${encodeURIComponent(d)}/)`,
+  ].join(" · ");
+  const vendors = f.dns.map((v) => `[${v.name}](${v.report(d)})`).join(" · ");
+  return `- ${code(domain)}: ${vendors ? `${vendors} · ` : ""}${checks}`;
+}
+
+// one table for security DNS and threat intel, one row per domain
+function secSection(sec, intel, kind) {
+  if (!sec && !intel) return [];
+  const domains = uniq([...(sec?.rows ?? []), ...(intel?.rows ?? [])].map((r) => r.domain));
+  const icon = { ok: "✅", blocked: "⛔", nx: "➖", error: "❔" };
+  const heads = [
+    ...(sec ? SEC_RESOLVERS.map((r) => r.name) : []),
+    ...(intel?.useVt ? ["VirusTotal"] : []),
+    ...(intel?.useAbuse ? ["URLhaus", "ThreatFox"] : []),
+  ];
+  const rows = domains.map((d) => {
+    const s = sec?.rows.find((x) => x.domain === d);
+    const dns = sec ? SEC_RESOLVERS.map((_, n) => (s ? icon[s.results[n].state] + (s.results[n].reason ? ` ${s.results[n].reason}` : "") : "⏭")) : [];
+    const intelRow = intel?.rows.find((x) => x.domain === d);
+    return `| ${[code(d), ...dns, ...(intel ? intelCells(intelRow, intel) : [])].map(cell).join(" | ")} |`;
+  });
+  // VirusTotal rows past VT_MAX are skipped on purpose, the legend explains that, so they don't count here
+  const missing = (r, i) => {
+    if (intel.useVt && i < VT_MAX && (!r.vt || ["error", "skipped"].includes(r.vt.state))) return true;
+    return intel.useAbuse && [r.urlhaus, r.threatfox].some((x) => !x || x.state === "error");
+  };
+  const incomplete =
+    (sec && (sec.rows.length < sec.total || sec.rows.some((r) => r.results.some((x) => x.state === "error")))) ||
+    (intel && intel.rows.some((r, i) => missing(r, i)));
+  if (incomplete) warn("some reputation checks didn't return a result, re-run the workflow later for a complete picture");
+  const legend = ["⛔ blocked or flagged · ✅ clean · ➖ unknown domain · ❔ no answer · ⏭ skipped"];
+  if (intel?.useVt) legend.push("VirusTotal shows malicious verdicts out of all engines");
+  if (intel?.useAbuse) legend.push("ThreatFox only covers the last 6 months");
+  if (sec && sec.rows.length < sec.total) legend.push(`security DNS checked ${sec.rows.length} of ${sec.total} domains`);
+  if (intel?.useVt && intel.vtLimited) legend.push(`VirusTotal checked the first ${VT_MAX} domains, the free API allows 4 lookups per minute`);
+  const out = [
+    "#### Reputation",
+    "",
+    `| Domain | ${heads.join(" | ")} |`,
+    `|${" --- |".repeat(heads.length + 1)}`,
+    ...rows,
+    "",
+    `<sub>${legend.join(". ")}.</sub>`,
+    "",
+    ...(incomplete ? ["_Some checks didn't return a result (❔ ⏭), so this picture may be incomplete._", ""] : []),
+  ];
+  const f = new Map(domains.map((d) => [d, flags(d, sec, intel)]));
+  if (kind === "allow") {
+    // allowlist: the reporter has to clear blocks and flags with the vendors first
+    const dnsHits = domains.filter((d) => f.get(d).dns.length);
+    const vtHits = domains.filter((d) => f.get(d).vt);
+    if (!dnsHits.length && !vtHits.length) return out;
+    out.push("> [!CAUTION]", ...findingLines(domains, f, false));
+    out.push(
+      "> Please ask the vendors to review and remove the block or flag first, then comment here once it's gone.",
+      ">",
+      ...uniq([...dnsHits, ...vtHits]).map((d) => `> ${secLinks(d, f.get(d))}`),
+      "",
+    );
+    return out;
+  }
+  // denylist: any hit backs up the request, the links help with the review
+  const findings = findingLines(domains, f, true);
+  if (findings.length) out.push("> [!NOTE]", "> These findings back up this request:", ">", ...findings.slice(0, -1), "");
+  out.push("<details><summary>Reputation checks</summary>", "", ...domains.slice(0, DETAIL_MAX).map((d) => secLinks(d, f.get(d))), "", "</details>", "");
+  return out;
+}
+
+async function syncLabel(repo, issue, sec) {
+  const has = (issue.labels ?? []).some((l) => lc(typeof l === "string" ? l : l.name) === SEC_LABEL);
+  if (sec.blocked && !has) {
+    try {
+      await gh("POST", `/repos/${repo}/labels`, { name: SEC_LABEL, color: SEC_COLOR, description: "Blocked by at least one security DNS resolver" });
+    } catch (e) {
+      if (!/: 422 /.test(e.message)) throw e; // 422 = label exists already
+    }
+    await gh("POST", `/repos/${repo}/issues/${issue.number}/labels`, { labels: [SEC_LABEL] });
+    log(`added label ${SEC_LABEL}`);
+  } else if (!sec.blocked && sec.complete && has) {
+    // only removed after a complete check, a timeout must not drop the label
+    await gh("DELETE", `/repos/${repo}/issues/${issue.number}/labels/${encodeURIComponent(SEC_LABEL)}`);
+    log(`removed label ${SEC_LABEL}`);
+  }
+}
+
+function analyse(r, lists) {
+  const label = (stem) => lists[stem]?.label ?? stem;
+  const files = (test) => r.rows.filter((x) => test(x.kind)).flatMap((x) => x.files ?? []);
+  const block = files((k) => k === "block");
+  const allow = files((k) => k !== "block");
+  const perm = block.filter((f) => !isNrd(f.list));
+  const nrd = block.filter((f) => isNrd(f.list));
+  let status;
+  if (r.dead) status = "Dead";
+  else if (perm.length && allow.length) status = "Blocked + allow rule";
+  else if (perm.length) status = "Blocked";
+  else if (nrd.length) status = allow.length ? "NRD/DGA + allow rule" : "NRD/DGA only";
+  else if (allow.length) status = "Allow rule only";
+  else status = "Not listed";
+  return {
+    status,
+    blockedBy: uniq([...perm, ...nrd].map((f) => label(f.list))),
+    allowedBy: uniq(allow.map((f) => label(f.list))),
+  };
+}
+
+function shortList(labels) {
+  if (labels.length === 0) return "—";
+  const head = labels.slice(0, SUMMARY_LISTS).join(", ");
+  return labels.length > SUMMARY_LISTS ? `${head} +${labels.length - SUMMARY_LISTS} more` : head;
+}
+
+function statusText(s) {
+  return s.startsWith("Blocked") ? `**${s}**` : statusName(s);
+}
+
+function ruleHost(rule) {
+  const m = String(rule).replace(/^@@/, "").match(/^\|\|([^\^$\/|]+)/);
+  return m ? lc(m[1]) : null;
+}
+
+function matchText(r, x, pattern) {
+  if (x.via) return `${(r.cname ?? []).includes(x.via) ? "CNAME" : "via"} ${code(x.via)}`;
+  if (pattern) return "pattern";
+  const h = ruleHost(x.rule);
+  const core = lc(r.core);
+  if (!h || h.includes("*")) return "wildcard";
+  if (h === core) return "exact";
+  if (core.endsWith("." + h)) return `parent ${code(h)}`;
+  return "rule";
+}
+
+function reportedState(r, name) {
+  const specs = REPORTED[lc(name)];
+  if (!specs) return null;
+  const hit = (test) => r.rows.some((x) => test(x.kind) && (x.files ?? []).some((f) => specs.some((s) => specMatch(s, f.list))));
+  return { blocks: hit((k) => k === "block"), allows: hit((k) => k !== "block") };
+}
+
+function reportedLine(r, kind, reported) {
+  if (reported.length === 0) return null;
+  const parts = reported.map((name) => {
+    const st = reportedState(r, name);
+    const shown = plain(name, 60);
+    if (!st) return `${shown}: not mapped`;
+    const { blocks, allows } = st;
+    const state = blocks && allows ? "**blocks**, allow rule too" : blocks ? "**blocks**" : allows ? "allow rule" : "not listed";
+    return `${shown}: ${state}`;
+  });
+  return `**${kind === "allow" ? "Reported lists" : "Lists in use"}:** ${parts.join(" · ")}`;
+}
+
+function regLine(x) {
+  if (!x) return null;
+  const name = hostName(x.name ?? x.query);
+  if (!x.registered && !x.expires && !x.registrar) return x.error ? `**Registration:** no RDAP data for ${code(name)}` : null;
+  const parts = [];
+  if (x.registered) parts.push(`registered ${day(x.registered)} (${age(x.registered)})`);
+  if (x.expires) parts.push(`expires ${day(x.expires)}`);
+  if (x.registrar) parts.push(`registrar ${plain(x.registrar)}`);
+  const hold = (x.status ?? []).filter((s) => /hold|redemption|pending delete/i.test(s)).map((s) => plain(s, 40));
+  if (hold.length) parts.push(`status ${hold.join(", ")}`);
+  const fresh = x.registered && now() - x.registered < NEW_DAYS * 86400 ? " ⚠️ newly registered" : "";
+  return `**Registration** (${code(name)}): ${parts.join(", ")}${fresh}`;
+}
+
+function regCell(x) {
+  if (!x?.registered) return "—";
+  return day(x.registered) + (now() - x.registered < NEW_DAYS * 86400 ? " ⚠️" : "");
+}
+
+function ruleRows(r, lists) {
+  const label = (stem) => lists[stem]?.label ?? stem;
+  const type = { block: "block", allow: "exception", whitelist: "allowlist" };
+  const pattern = String(r.display).includes("*");
+  const rows = r.rows.slice(0, ROWS_MAX).map((x) => {
+    const where = (x.files ?? []).map((f) => label(f.list) + (f.since > 0 ? ` (added ${day(f.since)})` : ""));
+    const via = matchText(r, x, pattern);
+    return `| ${cell(code(short(x.rule, 140)))} | ${type[x.kind] ?? plain(x.kind, 20)} | ${cell(where.join(", "))} | ${cell(via)} |`;
+  });
+  if (rows.length === 0) return [];
+  const more = r.rows.length - ROWS_MAX;
+  return [
+    "| Rule | Type | Lists | Match |",
+    "| --- | --- | --- | --- |",
+    ...rows,
+    ...(more > 0 ? ["", `_${more} more rule${more === 1 ? "" : "s"} not shown._`] : []),
+  ];
+}
+
+function domainBlock(r, a, ctx, reg, open) {
+  const lines = [];
+  const facts = [];
+  const rl = reportedLine(r, ctx.kind, ctx.reported);
+  if (rl) facts.push(rl);
+  const g = regLine(reg);
+  if (g) facts.push(g);
+  if (r.cname?.length) facts.push(`**CNAME chain:** ${[r.core, ...r.cname].map(code).join(" → ")}`);
+  if (r.unicode) facts.push(`**Unicode form:** ${code(r.unicode)}`);
+  if (r.lookalike) facts.push("⚠️ **Look-alike:** the Unicode form mixes scripts, a common phishing technique.");
+  if (r.removed?.length) {
+    const label = (stem) => ctx.lists[stem]?.label ?? stem;
+    const items = r.removed.slice(0, 5).map((x) => `${code(x.rule)} from ${label(x.list)} on ${day(x.removed)}`);
+    facts.push(`**Recently removed:** ${items.join("; ")}${r.removed.length > 5 ? "; …" : ""}`);
+  }
+  if (r.dead) facts.push("No DNS records (A/AAAA/NS/SOA) found; the domain may no longer exist (possible NXDOMAIN).");
+  if (r.notes?.includes("nrd")) facts.push("Listed on an NRD or DGA list (newly registered or algorithmically generated domains).");
+  if (r.notes?.includes("truncated")) facts.push("listseek found more matching rules than it returns; open listseek for the full set.");
+  if (r.incomplete) facts.push("⚠️ Lookup incomplete: not every list could be searched in time.");
+  const head = `${statusText(a.status)} · [open in listseek](${lookupUrl([r.display])})`;
+  if (ctx.collapse) {
+    lines.push(`<details${open ? " open" : ""}><summary>Rule details for <code>${html(r.display)}</code> · ${html(statusName(a.status))}</summary>`, "");
+  } else {
+    lines.push(`#### ${code(r.display)}`, "");
+  }
+  lines.push(head, "");
+  const table = ruleRows(r, ctx.lists);
+  if (table.length) lines.push(...table, "");
+  if (facts.length) lines.push(...facts.map((f) => `- ${f}`), "");
+  if (ctx.collapse) lines.push("</details>", "");
+  return lines;
+}
+
+function render(ctx, mode) {
+  const { kind, data, regs, total, checked, key } = ctx;
+  const results = data.results;
+  const analysed = results.map((r) => [r, analyse(r, data.lists)]);
+  const counts = {};
+  for (const [, a] of analysed) counts[a.status] = (counts[a.status] ?? 0) + 1;
+  const updated = Math.max(0, ...Object.values(data.lists).map((l) => l.updated ?? 0));
+  const out = [
+    `${MARKER} v1 key=${key} -->`,
+    "### listseek lookup",
+    "",
+    `Automated check of the ${results.length === 1 ? "requested domain" : `${results.length} requested domains`} against the current HaGeZi lists via [listseek](${lookupUrl(results.map((r) => r.display))}). It is meant to help with triage and does not decide on this ${kind === "allow" ? "allowlist" : "denylist"} request.`,
+    "",
+    Object.entries(counts).map(([s, n]) => `**${statusName(s)}:** ${n}`).join(" · "),
+    `Searched ${data.queried} lists including NRD/DGA${updated ? ` · lists last synced ${stamp(updated)}` : ""}`,
+    "",
+  ];
+  const warnings = [];
+  if (total > checked) warnings.push(`Only the first ${checked} of ${total} domains were checked.`);
+  if (data.partial || data.failed.size || data.missing.size)
+    warnings.push(`The lookup is incomplete${data.failed.size + data.missing.size ? ` (${data.failed.size + data.missing.size} lists could not be searched)` : ""}; some hits may be missing.`);
+  if (data.stale) warnings.push(`${data.stale} list index${data.stale === 1 ? " is" : "es are"} being rebuilt, results may lag behind the latest list update.`);
+  if (data.invalid) warnings.push(`listseek ignored ${data.invalid === 1 ? "1 entry that is not a valid domain" : `${data.invalid} entries that are not valid domains`}.`);
+  if (warnings.length) out.push("> [!WARNING]", ...warnings.map((w) => `> ${w}`), "");
+  const mapped = ctx.reported.filter((n) => REPORTED[lc(n)]);
+  const extra = [];
+  if (mapped.length) extra.push(kind === "allow" ? "Blocked in reported lists" : "Blocked in lists in use");
+  if (regs) extra.push("Registered");
+  out.push(
+    `| ${["Domain", "Status", "Blocked by", "Allow rules", ...extra].join(" | ")} |`,
+    `|${" --- |".repeat(4 + extra.length)}`,
+    ...analysed.map(([r, a]) => {
+      const cols = [code(r.display) + (r.lookalike ? " ⚠️" : ""), statusText(a.status), shortList(a.blockedBy), shortList(a.allowedBy)];
+      if (mapped.length) {
+        const hits = mapped.filter((n) => reportedState(r, n).blocks).map((n) => plain(n, 60));
+        cols.push(hits.length ? hits.join(", ") : "none");
+      }
+      if (regs) cols.push(regCell(regs.get(r.id)));
+      return `| ${cols.map(cell).join(" | ")} |`;
+    }),
+    "",
+  );
+  out.push(...secSection(ctx.sec, ctx.intel, kind));
+  if (mode === "full" && results.length <= DETAIL_MAX) {
+    // always collapsed, the summary table above already says where a domain is blocked
+    const dctx = { ...ctx, lists: data.lists, collapse: true };
+    for (const [r, a] of analysed) out.push(...domainBlock(r, a, dctx, regs?.get(r.id), false));
+  }
+  out.push(`<sub>Checked ${stamp(now())}. This comment is updated when the domain list of the issue is edited.</sub>`);
+  return out.join("\n");
+}
+
+function emptyComment(kind, key) {
+  return [
+    `${MARKER} v1 key=${key} -->`,
+    "### listseek lookup",
+    "",
+    `No domains were found in the domain field of this ${kind === "allow" ? "allowlist" : "denylist"} request. Please list the domains one per line, for example \`ads.example.com\`.`,
+    "",
+    `<sub>Checked ${stamp(now())}. This comment is updated when the domain list of the issue is edited.</sub>`,
+  ].join("\n");
+}
+
+async function main() {
+  const event = process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8")) : {};
+  const repo = process.env.GITHUB_REPOSITORY || "hagezi/dns-blocklists";
+  const manual = !event.issue;
+  const issue = event.issue ?? (await gh("GET", `/repos/${repo}/issues/${Number(process.env.ISSUE_NUMBER || event.inputs?.issue)}`));
+  if (issue.pull_request) return log("pull request, skipped");
+  if (event.action === "edited" && !event.changes?.body) return log("body unchanged, skipped");
+  const parsed = parseIssue(issue);
+  if (!parsed) return log("not an allowlist or denylist request, skipped");
+  const { kind, domains, reported, category } = parsed;
+  // allowlist: always; denylist: only for malware/phishing, ads or tracking never show up there
+  const secWanted = kind === "allow" || (kind === "deny" && SEC_DENY_CATEGORY.test(category));
+  // the key decides whether an edit needs a new lookup, so it covers everything that changes the comment
+  const key = createHash("sha256").update(JSON.stringify([kind, domains.map(lc), reported, secWanted])).digest("hex").slice(0, 16);
+  const existing = DRY && !process.env.GITHUB_TOKEN ? null : await findComment(repo, issue.number);
+  // manual runs and reopened issues always refresh, the lists may have changed since
+  const force = manual || event.action === "reopened";
+  if (!force && existing && String(existing.body).includes(`key=${key}`)) return log("domains unchanged, skipped");
+  let body;
+  let sec = null;
+  let intel = null;
+  if (domains.length === 0) {
+    if (event.action === "edited" && !existing) return log("no domains, skipped");
+    body = emptyComment(kind, key);
+  } else {
+    const use = domains.slice(0, MAX_DOMAINS);
+    let data;
+    try {
+      data = await lookup(use);
+    } catch (e) {
+      // red run instead of a silent green one, so it can be re-run once listseek is back
+      console.log(`::error::${cmd(e.message)}`);
+      process.exitCode = 1;
+      return;
+    }
+    if (secWanted) {
+      // DNS check and API lookups run side by side, VirusTotal's rate limit makes it the slowest part
+      [sec, intel] = await Promise.all([
+        SECDNS ? securityCheck(use).catch((e) => warn(`security DNS check failed: ${e.message}`) ?? null) : null,
+        threatIntel(use).catch((e) => warn(`threat intel failed: ${e.message}`) ?? null),
+      ]);
+    }
+    if (data.results.length === 0) {
+      body = emptyComment(kind, key);
+    } else {
+      const regs = await registrations(data.results);
+      const ctx = { kind, reported, data, regs, sec, intel, total: domains.length, checked: use.length, key };
+      body = render(ctx, "full");
+      if (body.length > COMMENT_LIMIT) body = render(ctx, "table");
+      if (body.length > COMMENT_LIMIT) {
+        // cut at a line break and say so, instead of ending mid-table
+        const cut = body.lastIndexOf("\n", COMMENT_LIMIT - 200);
+        body = body.slice(0, cut > 0 ? cut : COMMENT_LIMIT - 200) +
+          `\n\n_Output truncated. [Open listseek](${lookupUrl(use)}) for the full result._`;
+      }
+    }
+  }
+  if (DRY) {
+    if (process.env.DRY_OUT) await writeFile(process.env.DRY_OUT, body);
+    else log(body);
+    if (sec) log(`dry run: label ${SEC_LABEL} ${sec.blocked ? "would be set" : sec.complete ? "would be removed if present" : "unchanged (incomplete check)"}`);
+    return log(`dry run: ${existing ? "would update comment " + existing.id : "would create comment"} on #${issue.number}`);
+  }
+  if (existing) {
+    await gh("PATCH", `/repos/${repo}/issues/comments/${existing.id}`, { body });
+    log(`updated comment ${existing.id} on #${issue.number}`);
+  } else {
+    const c = await gh("POST", `/repos/${repo}/issues/${issue.number}/comments`, { body });
+    log(`created comment ${c.id} on #${issue.number}`);
+  }
+  if (sec) {
+    try {
+      await syncLabel(repo, issue, sec);
+    } catch (e) {
+      warn(`label update failed: ${e.message}`);
+    }
+  }
+}
+
+main().catch((e) => {
+  console.log(`::error::${cmd(e.message)}`);
+  process.exitCode = 1;
+});
