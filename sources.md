@@ -12,7 +12,7 @@ These are the external sources currently used as **input** for building the bloc
 >
 > We went through all blocklist sources on this page in good faith and to the best of our knowledge, aiming to use only sources with a license compatible with [GPLv3](LICENSE), the license of this project. We checked the license each source states for itself, not what a source uses internally. For combined lists and aggregators, that means only their own license was checked, not the lists they pull in. Sometimes a license can't be determined at all.
 >
-> Licenses and terms can also change after we've looked at a source. The domain rankings and reputation data aren't blocklists. The build uses them to select and check entries, and they have their own terms of use too.
+> Licenses and terms can also change after we've looked at a source. The domain rankings and reputation data aren't blocklists. The build uses them to select and check entries, their files, ranks and scores are never published, and they have their own terms of use too. Their licenses are in the [rankings table](#domain-rankings-and-reputation-data).
 >
 > The names of sources and rankings belong to their owners. Being listed here doesn't mean a source is affiliated with this project or endorses it.
 >
@@ -102,7 +102,6 @@ https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easypriva
 https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_trackingservers_mining.txt (GPL-3.0-or-later / CC-BY-SA-3.0)
 https://raw.githubusercontent.com/kalabic/dns-blocklists-share/refs/heads/main/share/ad-shield.txt (GPL-3.0)
 https://raw.githubusercontent.com/realodix/adblockid/main/dist/adblockid.adfl.txt (GPL-3.0)
-https://raw.githubusercontent.com/uBlockOrigin/uAssets//master/filters/ubol-filters.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances-cookies.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances-others.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt (GPL-3.0)
@@ -218,7 +217,6 @@ https://opendata.sukl.cz/soubory/NELEGALNI_STRANKY/Nelegalni_stranky_LP.csv (cus
 https://raw.githubusercontent.com/0xDanielLopez/TweetFeed/refs/heads/master/month.csv (CC0-1.0)
 https://raw.githubusercontent.com/0xDanielLopez/TweetFeed/refs/heads/master/week.csv (CC0-1.0)
 https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/master/generated/hosts (CC-BY-4.0)
-https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/refs/heads/master/generated/hosts (CC-BY-4.0)
 https://raw.githubusercontent.com/DNSBunker/CTI/refs/heads/main/domains.txt (CC0-1.0)
 https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareDomains.txt (Dandelicence)
 https://raw.githubusercontent.com/Inkrex-dev/SI-CERT-PiHole/refs/heads/main/blocklist_domains.txt (MIT)
@@ -235,7 +233,6 @@ https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Malwar
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Risk (Unlicense)
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Scam (Unlicense)
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Typo (Unlicense)
-https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Risk (Unlicense)
 https://raw.githubusercontent.com/ThioJoe/YT-Spam-Lists/refs/heads/main/SpamDomainsList.txt (MIT)
 https://raw.githubusercontent.com/VortexisTV/Android-Proxy-Botnet-IOC-Scanner/refs/heads/main/app/src/main/assets/iocs.json (MIT)
 https://raw.githubusercontent.com/Zaczero/pihole-phishtank/main/hosts.txt (MIT)
@@ -298,7 +295,7 @@ https://raw.githubusercontent.com/clsfo/reflect4-blocklist/refs/heads/main/refle
 https://raw.githubusercontent.com/dibdot/DoH-IP-blocklists/master/doh-domains.txt (GPL-3.0)
 https://raw.githubusercontent.com/iam-py-test/my_filters_001/main/antidynamicdns.txt (CC0-1.0)
 https://raw.githubusercontent.com/jpgpi250/piholemanual/refs/heads/master/DOH/DOHadb.txt (CC0-1.0)
-https://raw.githubusercontent.com/mthcht/dyn-dns-list/master/links.txt (Unlicense=
+https://raw.githubusercontent.com/mthcht/dyn-dns-list/master/links.txt (Unlicense)
 ```
 
 ### Gambling
@@ -365,29 +362,33 @@ https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt (MPL-2.
 https://raw.githubusercontent.com/bigdargon/hostsvn/master/hosts (MIT)
 https://raw.githubusercontent.com/hectorm/hmirror/refs/heads/master/data/molinero.dev/list.txt (MIT)
 https://raw.githubusercontent.com/privacy-protection-tools/anti-ad/master/anti-ad-domains.txt (MIT)
+https://raw.githubusercontent.com/sjhgvr/oisd/main/oisd_big.txt
+https://raw.githubusercontent.com/sjhgvr/oisd/main/oisd_small.txt
 ```
 
 ### Domain rankings and reputation data
 
 Not blocklists, but datasets the build uses to decide what belongs in a list.
 
-**Top 1M/10M rankings** are the main selection signal for the Multi tiers and the basis for Light, Pro Mini, Pro++ Mini, Ultimate Mini, and Gambling Mini. They also make it possible to turn a wildcard or regular-expression rule into concrete domains safely, see the [FAQ](FAQ.md#sources). These eight are used:
+**Top 1M/10M rankings** are the main selection signal for the Multi tiers and the basis for Light, Pro Mini, Pro++ Mini, Ultimate Mini, and Gambling Mini. They also make it possible to turn a wildcard or regular-expression rule into concrete domains safely, see the [FAQ](FAQ.md#sources).
 
-| Ranking | Download |
-|:--------|:---------|
-| Umbrella | [top-1m.csv.zip](http://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip) |
-| Cloudflare | [Cloudflare Radar top 1M](https://radar.cloudflare.com/charts/LargerTopDomainsTable/attachment?top=1000000) |
-| Tranco | [top-1m.csv.zip](https://tranco-list.eu/top-1m.csv.zip) |
-| Chrome | [current.csv.gz](https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/global/current.csv.gz) |
-| BuiltWith | [builtwith-top1m.zip](https://builtwith.com/dl/builtwith-top1m.zip) |
-| Majestic | [majestic_million.csv](https://downloads.majestic.com/majestic_million.csv) |
-| DomCop | [top10milliondomains.csv.zip](https://openpagerank.keywordseverywhere.com/downloads/top10milliondomains.csv.zip) |
-| NetAPI | [netapi_top1mln.csv](https://netapi.com/netapi_top1mln.csv) |
+The rankings never add a domain on their own. They decide which entries from the blocklist sources and our own data make it into a list, and when a wildcard or regex rule gets expanded, they only supply the matching names for a rule that's already there. Ranks, scores and the ranking files themselves never end up in the published lists or anywhere else in this repository. That's why we treat them as tools for the build rather than as sources whose content gets redistributed, so their licenses aren't held to the GPLv3 check the blocklist sources above go through. Their terms of use still apply to how the build uses them, and the build is run non-commercially. These eight are used:
+
+| Ranking | Download | License |
+|:--------|:---------|:--------|
+| Umbrella | [top-1m.csv.zip](http://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip) | No license stated, free of charge |
+| Cloudflare | [Cloudflare Radar top 1M](https://radar.cloudflare.com/charts/LargerTopDomainsTable/attachment?top=1000000) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Tranco | [top-1m.csv.zip](https://tranco-list.eu/top-1m.csv.zip) | No license stated, built from other rankings with their own terms |
+| Chrome | [current.csv.gz](https://raw.githubusercontent.com/zakird/crux-top-lists/main/data/global/current.csv.gz) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (CrUX) |
+| BuiltWith | [builtwith-top1m.zip](https://builtwith.com/dl/builtwith-top1m.zip) | No license stated, free to use, no resale |
+| Majestic | [majestic_million.csv](https://downloads.majestic.com/majestic_million.csv) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| DomCop | [top10milliondomains.csv.zip](https://openpagerank.keywordseverywhere.com/downloads/top10milliondomains.csv.zip) | No license stated |
+| NetAPI | [netapi_top1mln.csv](https://netapi.com/netapi_top1mln.csv) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 > [!NOTE]
 > NetAPI publishes both its ranking and its compromised domains feed (listed under malware and phishing above) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: [NetAPI Top 1 Million Websites](https://netapi.com/top-1-mln-websites/) and [NetAPI](https://netapi.com/).
 
 The rest of this section isn't linked, since it's reputation data or a one-off benchmark set rather than a plain download:
 
-- Reputation data from **Cloudflare Radar, Netcraft, and SpamHaus** decides which top-level domains end up on the Most Abused TLDs list.
+- Reputation data from **Cloudflare Radar, Netcraft, and SpamHaus** decides which top-level domains end up on the Most Abused TLDs list. Only the TLD names themselves make it into the list, their scores, rankings and statistics are never published. Cloudflare Radar data is under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), Netcraft and SpamHaus don't state an open license for their TLD statistics.
 - **whotracks.me** and the Cisco Umbrella ranking provide the roughly 10,000-page set the lists were tested against while they were developed, to check that normal browsing still works. That's a benchmark run, not a step in the regular build.

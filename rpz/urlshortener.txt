@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796136540 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796165220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 01 Dec 2026 14:49 UTC
-; Version: 2026.1201.1449.35
+; Last modified: 01 Dec 2026 22:47 UTC
+; Version: 2026.1201.2247.43
 ; Syntax: RPZ
-; Number of entries: 19446
+; Number of entries: 19448
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -881,6 +881,8 @@ url.ba CNAME .
 *.url.ba CNAME .
 ink.vibez.band CNAME .
 *.ink.vibez.band CNAME .
+berde.bar CNAME .
+*.berde.bar CNAME .
 vypij.bar CNAME .
 *.vypij.bar CNAME .
 1cl.be CNAME .
@@ -1853,6 +1855,8 @@ girlte.ch CNAME .
 *.girlte.ch CNAME .
 gmqr.ch CNAME .
 *.gmqr.ch CNAME .
+gowat.ch CNAME .
+*.gowat.ch CNAME .
 helvetqr.ch CNAME .
 *.helvetqr.ch CNAME .
 go.iec.ch CNAME .
@@ -18001,8 +18005,6 @@ readthis.to CNAME .
 *.readthis.to CNAME .
 reco.to CNAME .
 *.reco.to CNAME .
-reduced.to CNAME .
-*.reduced.to CNAME .
 rip.to CNAME .
 *.rip.to CNAME .
 roq.to CNAME .
