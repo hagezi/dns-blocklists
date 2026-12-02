@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796165160 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796197440 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Fake - blocks scams, traps, and fake sites!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 01 Dec 2026 22:46 UTC
-; Version: 2026.1201.2246.13
+; Last modified: 02 Dec 2026 07:44 UTC
+; Version: 2026.1202.0744.23
 ; Syntax: RPZ
-; Number of entries: 21428
+; Number of entries: 21386
 ;
 ledger.com.ag CNAME .
 *.ledger.com.ag CNAME .
@@ -32,6 +32,8 @@ sparfuchs-vergleich.base44.app CNAME .
 *.sparfuchs-vergleich.base44.app CNAME .
 bitcoinera.app CNAME .
 *.bitcoinera.app CNAME .
+cryptosimple.app CNAME .
+*.cryptosimple.app CNAME .
 cryptotrader.app CNAME .
 *.cryptotrader.app CNAME .
 spontaneous-bubblegum-6d5740.netlify.app CNAME .
@@ -1440,8 +1442,6 @@ anfinag.com CNAME .
 *.anfinag.com CNAME .
 angebotewein.com CNAME .
 *.angebotewein.com CNAME .
-angelnentdecken.com CNAME .
-*.angelnentdecken.com CNAME .
 anhaenger-geraete.com CNAME .
 *.anhaenger-geraete.com CNAME .
 anhaengerkreuter.com CNAME .
@@ -2374,12 +2374,8 @@ bmwmt2026online.com CNAME .
 *.bmwmt2026online.com CNAME .
 crypto2.bnd-group.com CNAME .
 *.crypto2.bnd-group.com CNAME .
-www.bnp-coin.com CNAME .
-*.www.bnp-coin.com CNAME .
 bnp-otc.com CNAME .
 *.bnp-otc.com CNAME .
-www.bnp-otccoin.com CNAME .
-*.www.bnp-otccoin.com CNAME .
 bnpotc.com CNAME .
 *.bnpotc.com CNAME .
 bo-bank.com CNAME .
@@ -2518,8 +2514,6 @@ brennholzhaus.com CNAME .
 *.brennholzhaus.com CNAME .
 brennholzhochwald-de.com CNAME .
 *.brennholzhochwald-de.com CNAME .
-brennholzkraft.com CNAME .
-*.brennholzkraft.com CNAME .
 brennholzmuscheid.com CNAME .
 *.brennholzmuscheid.com CNAME .
 brennholzs.com CNAME .
@@ -3298,8 +3292,6 @@ de-fahrradshop.com CNAME .
 *.de-fahrradshop.com CNAME .
 de-lumelia.com CNAME .
 *.de-lumelia.com CNAME .
-de-musicshop.com CNAME .
-*.de-musicshop.com CNAME .
 mein.lhk.de-plushilfe.com CNAME .
 *.mein.lhk.de-plushilfe.com CNAME .
 de-tonies.com CNAME .
@@ -3414,6 +3406,8 @@ dertagesreport.com CNAME .
 *.dertagesreport.com CNAME .
 dertagesspiegel.com CNAME .
 *.dertagesspiegel.com CNAME .
+dervixline.com CNAME .
+*.dervixline.com CNAME .
 desharkhelme.com CNAME .
 *.desharkhelme.com CNAME .
 designatshop.com CNAME .
@@ -3848,10 +3842,6 @@ eletro-remedios.com CNAME .
 *.eletro-remedios.com CNAME .
 elevengk.com CNAME .
 *.elevengk.com CNAME .
-www.elite-patrimoine.com CNAME .
-*.www.elite-patrimoine.com CNAME .
-cfd.eliteai-t.com CNAME .
-*.cfd.eliteai-t.com CNAME .
 eliteautosalesia.com CNAME .
 *.eliteautosalesia.com CNAME .
 ellevory.com CNAME .
@@ -4308,8 +4298,6 @@ fine-germa-furniture.com CNAME .
 *.fine-germa-furniture.com CNAME .
 finebeachwear.com CNAME .
 *.finebeachwear.com CNAME .
-www.finetero.com CNAME .
-*.www.finetero.com CNAME .
 fineweine.com CNAME .
 *.fineweine.com CNAME .
 finewineaccess.com CNAME .
@@ -4568,6 +4556,8 @@ fxr-ai.com CNAME .
 *.fxr-ai.com CNAME .
 fyregaming.com CNAME .
 *.fyregaming.com CNAME .
+ga2fcapital.com CNAME .
+*.ga2fcapital.com CNAME .
 gaborberlin.com CNAME .
 *.gaborberlin.com CNAME .
 gaiabeautyproducts.com CNAME .
@@ -5062,8 +5052,6 @@ graumarket.com CNAME .
 *.graumarket.com CNAME .
 gravelbikede.com CNAME .
 *.gravelbikede.com CNAME .
-www.gravity-market.com CNAME .
-*.www.gravity-market.com CNAME .
 graycanyon.com CNAME .
 *.graycanyon.com CNAME .
 grazapotheke.com CNAME .
@@ -5552,8 +5540,6 @@ homeloomnest.com CNAME .
 *.homeloomnest.com CNAME .
 homelyia.com CNAME .
 *.homelyia.com CNAME .
-homelyist.com CNAME .
-*.homelyist.com CNAME .
 homemerchpro.com CNAME .
 *.homemerchpro.com CNAME .
 homenestlyauralab.com CNAME .
@@ -5706,8 +5692,6 @@ igm-financial.com CNAME .
 *.igm-financial.com CNAME .
 igm-markets.com CNAME .
 *.igm-markets.com CNAME .
-www.igmholdings.com CNAME .
-*.www.igmholdings.com CNAME .
 ignitionmodelcars.com CNAME .
 *.ignitionmodelcars.com CNAME .
 ihr-kauf.com CNAME .
@@ -5766,6 +5750,8 @@ importstoree.com CNAME .
 *.importstoree.com CNAME .
 inador.com CNAME .
 *.inador.com CNAME .
+inblocks-ai.com CNAME .
+*.inblocks-ai.com CNAME .
 indiandealer.com CNAME .
 *.indiandealer.com CNAME .
 indigo-investissement.com CNAME .
@@ -6868,10 +6854,6 @@ lypgm.com CNAME .
 *.lypgm.com CNAME .
 lyveroscentrix.com CNAME .
 *.lyveroscentrix.com CNAME .
-www.lyxorassetmanagement.com CNAME .
-*.www.lyxorassetmanagement.com CNAME .
-www.lyxorpro.com CNAME .
-*.www.lyxorpro.com CNAME .
 macausauna-booking.com CNAME .
 *.macausauna-booking.com CNAME .
 macduggalstore.com CNAME .
@@ -7116,8 +7098,6 @@ member-federation.com CNAME .
 *.member-federation.com CNAME .
 memory-tee.com CNAME .
 *.memory-tee.com CNAME .
-mendoso.com CNAME .
-*.mendoso.com CNAME .
 menily.com CNAME .
 *.menily.com CNAME .
 menilyshop.com CNAME .
@@ -7258,8 +7238,6 @@ mobefind.com CNAME .
 *.mobefind.com CNAME .
 mobefind-de.com CNAME .
 *.mobefind-de.com CNAME .
-mobelbett.com CNAME .
-*.mobelbett.com CNAME .
 mobelimfreien.com CNAME .
 *.mobelimfreien.com CNAME .
 mobelmagie.com CNAME .
@@ -7304,8 +7282,6 @@ modellsupplystore.com CNAME .
 *.modellsupplystore.com CNAME .
 modellzubehor.com CNAME .
 *.modellzubehor.com CNAME .
-modeltoys-new.com CNAME .
-*.modeltoys-new.com CNAME .
 modeoutfit.com CNAME .
 *.modeoutfit.com CNAME .
 modernbedshop.com CNAME .
@@ -7740,6 +7716,8 @@ myspirituosen.com CNAME .
 *.myspirituosen.com CNAME .
 mysticdecorllc.com CNAME .
 *.mysticdecorllc.com CNAME .
+myterrox.com CNAME .
+*.myterrox.com CNAME .
 mytoysde.com CNAME .
 *.mytoysde.com CNAME .
 mytuckshop.com CNAME .
@@ -7932,8 +7910,6 @@ nookhavenz.com CNAME .
 *.nookhavenz.com CNAME .
 nookmyio.com CNAME .
 *.nookmyio.com CNAME .
-norarienshoppe.com CNAME .
-*.norarienshoppe.com CNAME .
 nord-hand.com CNAME .
 *.nord-hand.com CNAME .
 nordichomeliving.com CNAME .
@@ -9434,8 +9410,6 @@ sereneify.com CNAME .
 *.sereneify.com CNAME .
 serenitybookshop.com CNAME .
 *.serenitybookshop.com CNAME .
-serenorstock.com CNAME .
-*.serenorstock.com CNAME .
 serndalle.com CNAME .
 *.serndalle.com CNAME .
 servajeanbois.com CNAME .
@@ -9782,8 +9756,6 @@ solarytic.com CNAME .
 *.solarytic.com CNAME .
 solaryx-lumen.com CNAME .
 *.solaryx-lumen.com CNAME .
-solas-anlagen.com CNAME .
-*.solas-anlagen.com CNAME .
 solgarag.com CNAME .
 *.solgarag.com CNAME .
 solidewaren.com CNAME .
@@ -10090,8 +10062,6 @@ sukhadaonlineservices.com CNAME .
 *.sukhadaonlineservices.com CNAME .
 sunflex-de.com CNAME .
 *.sunflex-de.com CNAME .
-sunlu--resin.com CNAME .
-*.sunlu--resin.com CNAME .
 sunlu-printing.com CNAME .
 *.sunlu-printing.com CNAME .
 sunshinedecorllc.com CNAME .
@@ -10134,8 +10104,6 @@ sweetsaltysale.com CNAME .
 *.sweetsaltysale.com CNAME .
 swisscorummanagement.com CNAME .
 *.swisscorummanagement.com CNAME .
-www.swissepargne.com CNAME .
-*.www.swissepargne.com CNAME .
 swisslosonline.com CNAME .
 *.swisslosonline.com CNAME .
 swissmain.com CNAME .
@@ -10848,8 +10816,6 @@ unico-studio.com CNAME .
 *.unico-studio.com CNAME .
 union-kreditbk.com CNAME .
 *.union-kreditbk.com CNAME .
-www.uniqa-alternatives.com CNAME .
-*.www.uniqa-alternatives.com CNAME .
 uniqlo-suomi.com CNAME .
 *.uniqlo-suomi.com CNAME .
 uniqlosuomioutlet.com CNAME .
@@ -11260,6 +11226,8 @@ webermode.com CNAME .
 *.webermode.com CNAME .
 webseite-gratis.com CNAME .
 *.webseite-gratis.com CNAME .
+webtrader-ai.com CNAME .
+*.webtrader-ai.com CNAME .
 weconti.com CNAME .
 *.weconti.com CNAME .
 wegoeuro.com CNAME .
@@ -12544,8 +12512,6 @@ breitbandangebote.de CNAME .
 *.breitbandangebote.de CNAME .
 bremerholz.de CNAME .
 *.bremerholz.de CNAME .
-brenholz-karl.de CNAME .
-*.brenholz-karl.de CNAME .
 brennholz-anhaenger.de CNAME .
 *.brennholz-anhaenger.de CNAME .
 brennholz-forstservice-gilbert.de CNAME .
@@ -12882,8 +12848,6 @@ curacaoonlinecasino.de CNAME .
 *.curacaoonlinecasino.de CNAME .
 cutterfarm.de CNAME .
 *.cutterfarm.de CNAME .
-cv-tech-onlineshop.de CNAME .
-*.cv-tech-onlineshop.de CNAME .
 cyber-haus.de CNAME .
 *.cyber-haus.de CNAME .
 cynthiawelpen.de CNAME .
@@ -13700,8 +13664,6 @@ filmara.de CNAME .
 *.filmara.de CNAME .
 filzkunstwerkstatt.de CNAME .
 *.filzkunstwerkstatt.de CNAME .
-finasport.de CNAME .
-*.finasport.de CNAME .
 findaten.de CNAME .
 *.findaten.de CNAME .
 findedeinrad.de CNAME .
@@ -14628,8 +14590,6 @@ hotelaustralien.de CNAME .
 *.hotelaustralien.de CNAME .
 hotix.de CNAME .
 *.hotix.de CNAME .
-houseofbuys.de CNAME .
-*.houseofbuys.de CNAME .
 hte-handel.de CNAME .
 *.hte-handel.de CNAME .
 hubbodenpoolservice.de CNAME .
@@ -18260,6 +18220,8 @@ diamsinvest.fr CNAME .
 *.diamsinvest.fr CNAME .
 dynamictrevion.fr CNAME .
 *.dynamictrevion.fr CNAME .
+esb-boisdechauffage.fr CNAME .
+*.esb-boisdechauffage.fr CNAME .
 essor-invexaro.fr CNAME .
 *.essor-invexaro.fr CNAME .
 finconnect.fr CNAME .
@@ -18392,6 +18354,8 @@ immediatebitcoin.io CNAME .
 *.immediatebitcoin.io CNAME .
 immediategranimator.io CNAME .
 *.immediategranimator.io CNAME .
+inblocks-ai.io CNAME .
+*.inblocks-ai.io CNAME .
 iziwallet.io CNAME .
 *.iziwallet.io CNAME .
 kimonsage.io CNAME .
@@ -18404,6 +18368,8 @@ marketsview.io CNAME .
 *.marketsview.io CNAME .
 moneyo.io CNAME .
 *.moneyo.io CNAME .
+moon-x.io CNAME .
+*.moon-x.io CNAME .
 moonx.io CNAME .
 *.moonx.io CNAME .
 norvatix.io CNAME .
@@ -18432,8 +18398,6 @@ trade-pro.io CNAME .
 *.trade-pro.io CNAME .
 tradego.io CNAME .
 *.tradego.io CNAME .
-www.universaltrade.io CNAME .
-*.www.universaltrade.io CNAME .
 vuxocap-vip.io CNAME .
 *.vuxocap-vip.io CNAME .
 weareturbo.io CNAME .
@@ -18488,8 +18452,6 @@ esighteyem.lol CNAME .
 *.esighteyem.lol CNAME .
 g7shop.lol CNAME .
 *.g7shop.lol CNAME .
-mntasest.lol CNAME .
-*.mntasest.lol CNAME .
 mullvadvpn.lol CNAME .
 *.mullvadvpn.lol CNAME .
 kamagra.love CNAME .
@@ -19132,8 +19094,6 @@ levne-kamagra.online CNAME .
 *.levne-kamagra.online CNAME .
 liqourdeals.online CNAME .
 *.liqourdeals.online CNAME .
-minmayloelay.online CNAME .
-*.minmayloelay.online CNAME .
 novaoutletshopcheckout.online CNAME .
 *.novaoutletshopcheckout.online CNAME .
 novaoutletshopcheckoutpayment.online CNAME .
@@ -19250,8 +19210,6 @@ forstx.org CNAME .
 *.forstx.org CNAME .
 freevouchercode.org CNAME .
 *.freevouchercode.org CNAME .
-gamingmadarin.org CNAME .
-*.gamingmadarin.org CNAME .
 giadinh.org CNAME .
 *.giadinh.org CNAME .
 gorgeousshop.org CNAME .
@@ -19398,6 +19356,8 @@ champion-polska.pl CNAME .
 *.champion-polska.pl CNAME .
 cichypedal.pl CNAME .
 *.cichypedal.pl CNAME .
+ctbike.pl CNAME .
+*.ctbike.pl CNAME .
 max-apteka.pl CNAME .
 *.max-apteka.pl CNAME .
 skims-polska.pl CNAME .
@@ -20156,8 +20116,6 @@ lidlhh.shop CNAME .
 *.lidlhh.shop CNAME .
 likitter.shop CNAME .
 *.likitter.shop CNAME .
-liverpoolfestivalgardens.shop CNAME .
-*.liverpoolfestivalgardens.shop CNAME .
 liverpoolgear.shop CNAME .
 *.liverpoolgear.shop CNAME .
 ljpoesrd.shop CNAME .
@@ -20600,8 +20558,6 @@ sneknjvw.shop CNAME .
 *.sneknjvw.shop CNAME .
 softritualsco.shop CNAME .
 *.softritualsco.shop CNAME .
-solacebeauty.shop CNAME .
-*.solacebeauty.shop CNAME .
 sparfuchs.shop CNAME .
 *.sparfuchs.shop CNAME .
 spcxzcrc.shop CNAME .
@@ -20658,6 +20614,8 @@ tgrdgljt.shop CNAME .
 *.tgrdgljt.shop CNAME .
 dg.tgvgxa.shop CNAME .
 *.dg.tgvgxa.shop CNAME .
+th0manns0und.shop CNAME .
+*.th0manns0und.shop CNAME .
 thebigmart.shop CNAME .
 *.thebigmart.shop CNAME .
 thedailyritualscompany.shop CNAME .
@@ -20974,8 +20932,6 @@ betrendy.site CNAME .
 *.betrendy.site CNAME .
 brandclothesshop.site CNAME .
 *.brandclothesshop.site CNAME .
-buygadgets.site CNAME .
-*.buygadgets.site CNAME .
 allinstockgmbh.company.site CNAME .
 *.allinstockgmbh.company.site CNAME .
 eco-pellet.company.site CNAME .
@@ -21010,6 +20966,8 @@ remotejobseu.site CNAME .
 *.remotejobseu.site CNAME .
 shoplyo-deal.site CNAME .
 *.shoplyo-deal.site CNAME .
+tech-outlet.site CNAME .
+*.tech-outlet.site CNAME .
 miginvestgr.tiiny.site CNAME .
 *.miginvestgr.tiiny.site CNAME .
 tokbit.site CNAME .
