@@ -615,7 +615,11 @@ async function virustotal(d) {
   return { state: mal >= VT_FLAG_MIN ? "hit" : sus ? "warn" : "clean", mal, sus, total, link };
 }
 
-const secHosts = (domains) => domains.filter((d) => !d.includes("*") && !IPV4.test(d) && !d.includes(":"));
+// "*.example.com" is checked as example.com, resolvers and threat intel only know real names.
+// Other patterns (ads*.example.com), IPs and bare TLDs (*.cc) are skipped.
+const secHosts = (domains) =>
+  uniq(domains.map((d) => (d.startsWith("*.") ? d.slice(2) : d)))
+    .filter((d) => !d.includes("*") && !IPV4.test(d) && !d.includes(":") && d.includes("."));
 
 async function threatIntel(domains) {
   const useAbuse = Boolean(ABUSECH_KEY);
@@ -716,7 +720,7 @@ function secLinks(domain, f) {
 }
 
 // one table for security DNS and threat intel, one row per domain
-function secSection(sec, intel, kind) {
+function secSection(sec, intel, kind, wildcards = false) {
   if (!sec && !intel) return [];
   const domains = uniq([...(sec?.rows ?? []), ...(intel?.rows ?? [])].map((r) => r.domain));
   const icon = { ok: "✅", blocked: "⛔", nx: "➖", error: "❔" };
@@ -741,6 +745,7 @@ function secSection(sec, intel, kind) {
     (intel && intel.rows.some((r, i) => missing(r, i)));
   if (incomplete) warn("some reputation checks didn't return a result, re-run the workflow later for a complete picture");
   const legend = ["⛔ blocked or flagged · ✅ clean · ➖ unknown domain · ❔ no answer · ⏭ skipped"];
+  if (wildcards) legend.push("Wildcards are checked as their base domain (*.example.com as example.com)");
   if (intel?.useVt) legend.push("VirusTotal shows malicious verdicts out of all engines");
   if (intel?.useAbuse) legend.push("ThreatFox only covers the last 6 months");
   if (sec && sec.rows.length < sec.total) legend.push(`security DNS checked ${sec.rows.length} of ${sec.total} domains`);
@@ -975,7 +980,7 @@ function render(ctx, mode) {
     }),
     "",
   );
-  out.push(...secSection(ctx.sec, ctx.intel, kind));
+  out.push(...secSection(ctx.sec, ctx.intel, kind, ctx.wildcards));
   if (mode === "full" && results.length <= DETAIL_MAX) {
     // always collapsed, the summary table above already says where a domain is blocked
     const dctx = { ...ctx, lists: data.lists, collapse: true };
@@ -1042,7 +1047,7 @@ async function main() {
       body = emptyComment(kind, key);
     } else {
       const regs = await registrations(data.results);
-      const ctx = { kind, reported, data, regs, sec, intel, total: domains.length, checked: use.length, key };
+      const ctx = { kind, reported, data, regs, sec, intel, wildcards: use.some((d) => d.startsWith("*.")), total: domains.length, checked: use.length, key };
       body = render(ctx, "full");
       if (body.length > COMMENT_LIMIT) body = render(ctx, "table");
       if (body.length > COMMENT_LIMIT) {
