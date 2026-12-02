@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796198160 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796223480 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Badware Hoster - guards against malicious hosting services!
@@ -11,10 +11,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 02 Dec 2026 07:56 UTC
-; Version: 2026.1202.0756.42
+; Last modified: 02 Dec 2026 14:58 UTC
+; Version: 2026.1202.1458.26
 ; Syntax: RPZ
-; Number of entries: 2816
+; Number of entries: 2820
 ;
 come.ac CNAME .
 *.come.ac CNAME .
@@ -1716,6 +1716,8 @@ blogspot.hu CNAME .
 *.blogspot.hu CNAME .
 pe.hu CNAME .
 *.pe.hu CNAME .
+systemsecurenow.icu CNAME .
+*.systemsecurenow.icu CNAME .
 blogspot.id CNAME .
 *.blogspot.id CNAME .
 blogspot.co.id CNAME .
@@ -2626,6 +2628,8 @@ onlineweb.shop CNAME .
 *.onlineweb.shop CNAME .
 shohu.shop CNAME .
 *.shohu.shop CNAME .
+temu-jp.shop CNAME .
+*.temu-jp.shop CNAME .
 yuichi.shop CNAME .
 *.yuichi.shop CNAME .
 4x.si CNAME .

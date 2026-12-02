@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796197500 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796222820 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 02 Dec 2026 07:45 UTC
-; Version: 2026.1202.0745.56
+; Last modified: 02 Dec 2026 14:47 UTC
+; Version: 2026.1202.1447.57
 ; Syntax: RPZ
-; Number of entries: 19150
+; Number of entries: 19152
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -5023,6 +5023,8 @@ linkshorteners.com CNAME .
 *.linkshorteners.com CNAME .
 linkshortify.com CNAME .
 *.linkshortify.com CNAME .
+linksimples.com CNAME .
+*.linksimples.com CNAME .
 linksimplify.com CNAME .
 *.linksimplify.com CNAME .
 linkslave.com CNAME .
