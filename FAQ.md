@@ -105,9 +105,9 @@ The "risk of breakage" ratings below are a rough guide to how aggressively each 
 
 Yes for the add-on lists, no for the main tiers.
 
-The five Multi tiers (Light, Normal, Pro, Pro++, Ultimate) build on each other: each one already contains everything the tiers below it block. Subscribing to two of them adds no protection at all. It just makes your tool download, parse, and hold the same domains twice. **Pick exactly one Multi tier.**
+The five Multi tiers (Light, Normal, Pro, Pro++, Ultimate) build on each other: each one already covers everything the tiers below it block. Subscribing to two of them adds no protection at all. It just makes your tool download, parse, and hold the same domains twice. **Pick exactly one Multi tier.**
 
-The same applies to the variants of a single list. Full, medium, and mini versions are alternatives: use Pro *or* Pro Mini, TIF *or* TIF Medium *or* TIF Mini, Gambling *or* Gambling Medium *or* Gambling Mini. Running the full list next to its own mini version is pure overhead, since the mini version contains nothing the full one doesn't, see [section 5](#listrelationships).
+The same applies to the variants of a single list. Full, medium, and mini versions are alternatives: use Pro *or* Pro Mini, TIF *or* TIF Medium *or* TIF Mini, Gambling *or* Gambling Medium *or* Gambling Mini. Running the full list next to its own mini version is pure overhead, since the mini version blocks nothing the full one doesn't, see [section 5](#listrelationships).
 
 <a name="mixingtiers"></a>**What about mixing a tier with another tier's Mini, like Normal + Pro Mini?** It looks like a middle ground, but it isn't. Pro Mini brings in the Pro-only domains with real traffic, and that's where most breakage comes from, since a domain lots of sites and apps rely on is the one that breaks something when you block it. The Pro-only long tail it leaves out rarely causes trouble. So you get nearly all of Pro's breakage risk with only part of its extra protection. Wherever the two tiers differ, the stricter one wins: a broader rule in one list makes the narrower entries in the other redundant, and domains Normal deliberately leaves alone get blocked anyway. Each list is also only CNAME-optimized against itself, so the combination carries entries the stricter tier has already dropped, see [section 12](#cname). If size is the reason, use the Mini of the tier you actually want and add the standalone [Fake](README.md#fake) list or TIF Mini to get Fake back, see [section 5](#listrelationships).
 
@@ -176,7 +176,7 @@ A few lists in this collection sound similar or get recommended together, but th
 - [Light](README.md#light) is the size-optimized version of **Normal**, just not named "Normal Mini". Like Pro Mini, Pro++ Mini, and Ultimate Mini, it only carries domains that also appear on the Top 1M/10M lists, which is why the [Fake](README.md#fake) list doesn't survive into it.
 - [Pro Mini](README.md#promini), [Pro++ Mini](README.md#proplusmini), and [Ultimate Mini](README.md#ultimatemini) are each a cut of that exact tier only, limited to domains that also appear on the Umbrella, Cloudflare, Tranco, Chrome, BuiltWith, Majestic, DomCop, or NetAPI Top 1M/10M lists. They block the same kinds of things as their full tier, but categories that rarely rank there get a lot thinner. Fake shrinks the most, for the same reason it's missing from Light.
 - [TIF Mini](README.md#tifmini) is a cut of **TIF Medium**, not the full TIF list directly. Neither of them goes through the Top 1M/10M filter. TIF Medium and TIF Mini are each built from a fixed selection of common, popular threat feeds, and that selection is what sets their size. Everything added to the full TIF list by hand ends up in Medium and Mini too, and like every TIF variant they carry the full [Fake](README.md#fake) list. That's why pairing a Multi Mini with TIF Mini brings Fake coverage back.
-- [Gambling Mini](README.md#gamblingmini) is a cut of **Gambling Medium**, not the full Gambling list directly.
+- [Gambling Mini](README.md#gamblingmini) is a cut of **Gambling Medium**, not the full Gambling list directly, limited to domains that also appear on the Top 1M/10M lists.
 - Light has no further mini version of its own. It's already the leanest tier in the Multi family.
 
 <a name="parentoptimization"></a>**All size-optimized variants also use parent-domain optimization.** That covers Light, Pro Mini, Pro++ Mini, Ultimate Mini, TIF Medium, TIF Mini, Gambling Medium, and Gambling Mini. If the smaller list carries subdomains of a domain that the bigger list blocks as a whole, it takes over that parent domain instead, and the subdomains drop out. Light and the Multi Minis only take parent domains from their own full tier, so they never block anything their full tier doesn't. TIF Medium and TIF Mini both take them from TIF Full, and Gambling Medium and Gambling Mini both take them from the full Gambling list. Either way, a parent domain only ever comes from the full version of the same list, never from a different tier.
@@ -331,46 +331,52 @@ The lists are rebuilt several times a day. Every source below serves the same li
 
 These lists aren't copies of upstream blocklists. A source listed in [Sources](sources.md) is an input to the build, not something that gets pulled in whole or copied word for word into a tier.
 
-The published lists are generated from a continuously maintained domain database. That database combines evaluated upstream input with independently collected domains, project-maintained domain sets, tier-specific additions, reviewed network-log findings, and confirmed community reports. This curation helps close gaps in upstream coverage, add domains that matter at DNS level, and balance blocking coverage against compatibility.
+**The short version:** everything from the sources goes into one big, continuously maintained domain database, together with the project's own data. Every domain in there gets rated: what is it, how relevant is it, and what could break if it's blocked? That rating decides which tier a domain lands in, if any. The published lists are then generated from the database tier by tier, and cleaned up and compacted before they go out.
 
-This is a high-level overview. It doesn't document every source, rule, exception, validation method, or tier-specific decision, and the process can evolve as sources, domain data, and compatibility requirements change.
+**Why there are tiers at all.** Every blocklist is a trade-off between coverage and compatibility. The more you block, the more you catch, but the higher the chance that something people actually use stops working. No single point on that scale fits everyone. A family network with nobody around to unblock things needs something different than a setup run by someone who allowlists a domain in a minute. Each tier is a different answer to the same question: how much risk of breakage is okay here? [Section 2](#whatshouldiuse) shows who each tier is for.
 
-Here's the general process:
+This is a high-level overview. It doesn't document every source, rule, exception, validation method, or tier-specific decision, and the process can change as sources, domain data, and compatibility requirements change.
 
-1. **Use established sources as input.**
-   The maintained database is continuously informed by established upstream blocklists and privacy or security sources. Wherever possible, the project prefers the native lists maintained by their original projects, since those carry the clearest categorization and the shortest path back to whoever added an entry.
+Here's the process step by step:
 
-   Broad third-party compilations that have already merged multiple sources are used as well. They're treated as an additional signal, and entries coming from them go through the same evaluation as everything else.
+1. **Collect input from established sources.**
+   The database is fed by established upstream blocklists and privacy or security sources. Wherever possible, the project prefers the native lists maintained by their original projects, since those carry the clearest categorization and the shortest path back to whoever added an entry.
+
+   Broad third-party compilations that have already merged multiple sources are used as well. They count as an additional signal, and their entries go through the same evaluation as everything else.
 
    Nothing from a source gets included unchanged. Every entry is looked at in context, and depending on its rule type, category, observed use, likely breakage, and target tier, it may be normalized, included in one tier but not another, replaced by project-maintained data, or dropped entirely.
 
    Data on newly registered domains (NRD) and algorithmically generated domains (DGA) feeds into the build as well. Fresh registrations and random-looking machine-generated names are a strong early warning signal, since malicious infrastructure often goes live well before upstream blocklists catch up with it. This data is used to flag suspicious new domains for review, not as a bulk import. The published [NRD and DGA lists](README.md#nrd) are a separate thing you can subscribe to directly, see [section 5](#listrelationships).
 
-2. **Normalize rules that can be used at DNS level.**
-   Upstream filter lists can contain rule types that a DNS resolver can't apply directly, including URL-specific rules, cosmetic filters, exceptions, regular expressions, and wildcard patterns containing `*`.
+2. **Turn rules into plain domain names.**
+   Many upstream lists are written for browser blockers. They contain rule types a DNS resolver can't apply, like URL-specific rules, cosmetic filters, exceptions, regular expressions, and wildcard patterns containing `*`.
 
-   The database stores concrete domain names, not the original browser-filter patterns. Rules that already identify a concrete domain can be normalized and validated directly. Where a wildcard or regular-expression rule can be interpreted safely at domain level, it may be evaluated against the supported Top 1M and Top 10M domain-ranking datasets to identify matching real domains. The resulting candidates are stored as individual domain names.
+   The database stores concrete domain names, not the original browser-filter patterns. Rules that already name a concrete domain can be normalized and validated directly. Where a wildcard or regular-expression rule can be interpreted safely at domain level, it may be checked against the supported Top 1M and Top 10M domain-ranking datasets to find real domains that match. Those get stored as individual domain names.
 
-   For example, an upstream wildcard rule like `log-*.example.com` isn't stored as-is in the maintained database. Instead, the wildcard portion is checked against the Top 1M/10M ranking datasets to find real, observed subdomains that fit the pattern, for example `log-a2d72.example.com`. Only matching concrete domains that show up in that ranking data get added to the maintained database as plain domain entries; the original wildcard pattern itself is never published.
+   For example, an upstream wildcard rule like `log-*.example.com` isn't stored as-is. The wildcard part is checked against the Top 1M/10M ranking data to find real, observed subdomains that fit the pattern, for example `log-a2d72.example.com`. Only matching domains that show up in that data get added to the database as plain entries. The original wildcard pattern itself is never published.
 
    Rules that depend on URLs, paths, page context, exceptions, or ambiguous pattern logic aren't blindly converted into DNS entries, so a broad browser-filter pattern never turns into an equally broad DNS block.
 
-3. **Add and maintain project data.**
-   Upstream sources are only part of the input. Independently collected domains, project-maintained domain sets, tier-specific additions, reviewed network-log findings, and confirmed community reports go into the maintained database too.
+3. **Add the project's own data.**
+   Upstream sources are only part of the input. Independently collected domains, project-maintained domain sets, tier-specific additions, reviewed network-log findings, and confirmed community reports go into the database too.
 
    This adds DNS-relevant domains that upstream lists are missing, closes coverage gaps, and handles cases that need different treatment at DNS level than in browser-based content blockers.
 
-4. **Evaluate and categorize domains.**
-   Domains in the database are assessed by category, relevance, and expected compatibility impact. This separates domains that are safe for conservative blocking from domains that may affect website, app, or device functionality.
+4. **Rate every domain.**
+   Each domain in the database is rated by category, relevance, and what blocking it is expected to do to websites, apps, and devices. That separates the domains that are safe to block for everyone from the ones that can break something.
 
    Showing up in an external source isn't enough for inclusion. A domain's category, relevance, expected impact, and the intended tier decide whether it belongs in Light, Normal, Pro, Pro++, Ultimate, a separate list, or no published list at all.
 
-   This rating has been refined over many years and still is, and a lot of it is manual work. Sometimes a feed already sets the category or how aggressive a domain is, but much of it comes from experience: user reports, broken sites, and what turned out to be safe to block. Domains that are uncertain or hard to classify go into the aggressive tiers. They only move down to Pro or Normal once it's clear that blocking them there won't cause trouble, which is part of the regular maintenance and happens one domain at a time. That's also why Pro++ can block a whole domain while Pro only carries some of its subdomains, and why that difference can't simply be evened out automatically without making the lower tier more aggressive than it's meant to be.
+   This rating has been refined over many years and still is, and a lot of it is manual work. Sometimes a feed already sets the category or how aggressive a domain is, but much of it comes from experience: user reports, broken sites, and what turned out to be safe to block.
+
+   Domains that are uncertain or hard to classify go into the aggressive tiers. They only move down to Pro or Normal once it's clear that blocking them there won't cause trouble, which is part of the regular maintenance and happens one domain at a time. To illustrate: a domain that does nothing but tracking is an easy call and can be blocked in the lower tiers. A domain that carries tracking but may also be needed for a site or app to work is a harder one. It might be blocked as a whole only in Pro++ or Ultimate, while Pro only carries the subdomains that are clearly tracking-only.
+
+   That's why Pro++ can block a whole domain while Pro only blocks some of its subdomains. It's also why that difference can't simply be evened out automatically: passing rules down from a stricter tier would make the lower tier more aggressive than it's meant to be.
 
    NRD and DGA data also help decide where a threat-related domain ends up. Some domains from the [TIF](README.md#tif) pool that show up in that data get picked up and carried into the regular tiers, so they're blocked even without TIF subscribed. That's part of why Normal, Pro, Pro++, and Ultimate already cover some TIF domains while never carrying the full feed, see [section 2](#whatshouldiuse). This happens domain by domain after review. The NRD and DGA lists themselves are never merged into a tier, which is why the [Inclusion Matrix](CHEATSHEET.md#inclusionmatrix) shows them as not included.
 
-5. **Build each tier deliberately.**
-   Light, Normal, Pro, Pro++, and Ultimate use the same maintained database, but each one strikes a different balance between blocking coverage and compatibility. They aren't simply the same list with random chunks of entries removed.
+5. **Build each tier.**
+   Light, Normal, Pro, Pro++, and Ultimate all come from the same database, but each one strikes a different balance between blocking coverage and compatibility. They aren't simply the same list with random chunks of entries removed.
 
    For the main tiers, domains appearing in one or more supported Top 1M or Top 10M ranking datasets are a primary selection signal. These datasets help prioritize domains with broad observed use and keep the lists effective without filling them with large numbers of obscure, inactive, or low-value entries.
 
@@ -382,16 +388,30 @@ Here's the general process:
    - **Pro++** is the more aggressive sibling of Pro. It adds blocking that can cause some restrictions and is meant for more experienced users who can handle occasional false positives or manual allowlisting.
    - **Ultimate** is the most aggressive tier. It intentionally blocks additional domains, including some popular trackers, and can affect website, app, or device functionality.
 
-   Pro Mini, Pro++ Mini, and Ultimate Mini are size-optimized versions of their respective full tiers. The goal is a list that's as effective as possible with as few domains and rules as possible, so they contain only domains from the matching full tier that also appear in the supported Top 1M or Top 10M datasets. Light is already the compact version of Normal, built the same way, so it has no separate Mini variant. In all of them, categories that rarely rank in those datasets get much thinner. The fake shops and fake streaming sites from the [Fake](README.md#fake) list are the most obvious example: none of them make it into Light, and most of them drop out of Pro Mini, Pro++ Mini, and Ultimate Mini too. TIF Medium and TIF Mini are built differently. They don't use the ranking filter but a fixed selection of popular threat feeds, so they keep the full Fake list, see [section 5](#listrelationships).
+   Pro Mini, Pro++ Mini, and Ultimate Mini are size-optimized versions of their respective full tiers. The goal is a list that's as effective as possible with as few domains and rules as possible, so they contain only domains from the matching full tier that also appear in the supported Top 1M or Top 10M datasets. Light is already the compact version of Normal, built the same way, so it has no separate Mini variant.
 
-6. **Clean up and validate the output.**
-   Before publication, invalid, duplicate, and no-longer-appropriate entries are removed. Domains covered by allowlists or exclusions are left out of the relevant build output. Every tier has its own exclusion list for this, with the domains known to cause trouble at that level. It keeps known breakage out of a tier, but it never decides what else gets in, that's what the rating in step 4 is for. Issue reports, community feedback, network-log reviews, and ongoing maintenance help identify false positives and coverage gaps.
+   In all of them, categories that rarely rank in those datasets get much thinner. The fake shops and fake streaming sites from the [Fake](README.md#fake) list are the most obvious example: none of them make it into Light, and most of them drop out of Pro Mini, Pro++ Mini, and Ultimate Mini too. TIF Medium and TIF Mini are built differently. They don't use the ranking filter but a fixed selection of popular threat feeds, so they keep the full Fake list, see [section 5](#listrelationships).
 
-   The size-optimized variants also take over parent domains from their full version where that version blocks the whole domain, see [section 5](#parentoptimization).
+6. **Clean up, exclude, and compact.**
+   Before a list is published, a few more things happen:
 
-   The Multi tiers and their Mini variants also go through CNAME optimization: domains that only point to a CNAME target the same list already blocks get removed, since the target catches them anyway. [Section 12](#cname) explains how that works and what it means for browser content blockers.
+   - **Cleanup.** Invalid, duplicate, dead, and no-longer-appropriate entries are removed.
+   - **Exclusions.** Domains covered by allowlists or exclusions are left out of the relevant list. Every tier has its own exclusion list for this, with the domains known to cause trouble at that level. It keeps known breakage out of a tier, but it never decides what else gets in, that's what the rating in step 4 is for.
+   - **Parent-domain optimization.** The size-optimized variants take over parent domains from their full version where that version blocks the whole domain, and drop the subdomains it covers, see [section 5](#parentoptimization).
+   - **CNAME optimization.** In the Multi tiers and their Mini variants, domains that only point to a CNAME target the same list already blocks get removed, since the target catches them anyway. [Section 12](#cname) explains how that works and what it means for browser content blockers.
 
-The base database currently contains around 45 million domains, including historical data from the supported Top 1M and Top 10M sources going back more than 24 months. This historical data helps identify domains with observed use over time, supports the safe conversion of suitable wildcard and regular-expression rules into concrete domains, and helps pick relevant domains for the final lists. The database's size and composition change as it's maintained.
+   Issue reports, community feedback, network-log reviews, and ongoing maintenance then help find false positives and coverage gaps, which feed back into the database.
+
+Not every step applies to every list. Here's which one applies where:
+
+| Build step | Applies to |
+|:---|:---|
+| Top 1M/10M ranking filter | Light, Pro Mini, Pro++ Mini, Ultimate Mini, Gambling Mini |
+| Fixed selection of feeds instead of the ranking filter | TIF Medium, TIF Mini |
+| Parent-domain optimization | Light, Pro Mini, Pro++ Mini, Ultimate Mini, TIF Medium, TIF Mini, Gambling Medium, Gambling Mini |
+| CNAME optimization | Light, Normal, Pro, Pro++, Ultimate, Pro Mini, Pro++ Mini, Ultimate Mini |
+
+The base database currently contains around 45 million domains, including historical data from the supported Top 1M and Top 10M sources going back more than 24 months. This historical data helps identify domains with observed use over time, supports the safe conversion of suitable wildcard and regular-expression rules into concrete domains, and helps pick relevant domains for the final lists. The database's size and composition change as it's maintained. The whole build runs several times a day, see [section 10](#mirrors).
 
 Popularity data keeps the main tiers focused and reasonably sized, while maintained project data and threat data such as NRD and DGA cover gaps that upstream lists and domain rankings alone may miss.
 
@@ -403,7 +423,9 @@ Popularity data keeps the main tiers focused and reasonably sized, while maintai
 
 Some domains don't point to an IP address directly. They point to another domain through a CNAME record, and that domain leads to the actual server. Trackers use this a lot: a harmless looking subdomain of the site you're visiting quietly points to the tracker's real domain. That trick is called CNAME cloaking, see the [glossary](#gl-c).
 
-The Multi tiers are CNAME-optimized, meaning Light, Normal, Pro, Pro++, and Ultimate plus Pro Mini, Pro++ Mini, and Ultimate Mini. The other lists, including TIF, aren't. The CNAME data behind the optimization is collected after each build and used in the next one, since resolving all those names during the build itself would make it take far too long. That's fine for trackers, whose CNAME setups stay the same for years. Threat infrastructure gets repointed within hours, though, so TIF lists every malicious domain explicitly instead of relying on CNAME data that's already a few hours old. If one of these lists blocks a CNAME target, for example the real domain behind a cloaked tracker, the domains that only point to that target get removed from the list. Blocking the target already catches them, so listing them again would only make the file bigger. This only happens when the target itself is on the same list.
+CNAME optimization turns that around and uses it to keep the lists small. If a list blocks a CNAME target, for example the real domain behind a cloaked tracker, the domains that only point to that target get removed from the list. Blocking the target already catches them, so listing them again would only make the file bigger. This only happens when the target itself is on the same list.
+
+Only the Multi tiers are CNAME-optimized, meaning Light, Normal, Pro, Pro++, and Ultimate plus Pro Mini, Pro++ Mini, and Ultimate Mini. The other lists aren't, and for TIF that's on purpose. The CNAME data behind the optimization is collected after each build and used in the next one, since resolving all those names during the build itself would make it take far too long. That's fine for trackers, whose CNAME setups usually stay the same for years. Threat infrastructure can get repointed within hours, though, so TIF lists every malicious domain explicitly instead of relying on CNAME data that's already a few hours old.
 
 How much that saves depends on the tier, since a stricter tier blocks more targets. In the current builds it's roughly 20,000 domains in Normal, 100,000 in Pro, and 300,000 in Ultimate. The CNAME targets are also added to the Top 1M/10M ranking data the size-optimized lists are filtered against, so Light and the Mini variants keep them and get the same optimization, see [section 5](#listrelationships).
 
@@ -479,7 +501,7 @@ It also knows how the lists relate to each other, so you don't end up with a set
 
 Found a legitimate domain that got blocked, or spotted one that should be blocked but isn't? Report it through the [issue tracker](https://github.com/hagezi/dns-blocklists/issues) on GitHub. That's the fastest way to get a false positive fixed or a coverage gap closed. You can also reach out by email at [support@hagezi.org](mailto:support@hagezi.org).
 
-To help get your report resolved quickly, include the exact domain, which list and tier you're using (for example Pro or Ultimate), and, for a false positive, what broke (a specific site, app, or feature) so it can be reproduced and checked. If your tool keeps a query log, a quick look there can confirm the exact domain responsible before you report it, and the [Blocklist Lookup](#listlookup) tells you which lists block it and with which rule.
+To help get your report resolved quickly, include the exact domain, which list and tier you're using (for example Pro or Ultimate), and, for a false positive, what broke (a specific site, app, or feature) so it can be reproduced and checked. If your tool keeps a query log, a quick look there can confirm the exact domain responsible before you report it, and the [Blocklist Lookup](#listlookup) tells you which lists block it and with which rule. That also goes for a domain you expected on a list and can't find there: it may already be covered through a blocked parent domain or CNAME target, and the Lookup shows that, see [section 12](#cname).
 
 Got general questions or just want to chat? Head to the [GitHub Discussions](https://github.com/hagezi/dns-blocklists/discussions) page. There's also a public [Matrix support chat](https://matrix.to/#/#hagezi-support:tchncs.de?via=tchncs.de) if you'd rather talk things through directly.
 
@@ -678,6 +700,7 @@ This glossary covers unfamiliar terms from this FAQ, the [Cheat Sheet](CHEATSHEE
 
 | Term | What it means |
 |:---|:---|
+| Parent-domain optimization | A build step for the size-optimized variants. If the smaller list carries subdomains of a domain that its full version blocks as a whole, it takes over that parent domain and drops the subdomains. The parent only ever comes from the full version of the same list, never from another tier, see [section 5](#parentoptimization). |
 | Phishing | Scam attempts where fake websites or messages try to trick you into handing over passwords, banking details, or other sensitive info. |
 | Pi-hole | A popular, free, open-source tool for running your own DNS server at home that blocks ads and trackers network-wide, commonly installed on a Raspberry Pi. |
 | Preset DNS services | Free resolvers that ship these lists as a fixed combination rather than letting you pick individual versions: HaGeZi DNS (Pro + TIF, plus one TIF-only endpoint), DNSBUNKER.org and OpenBLD.net (Pro + TIF), Public RDNS (aggressive, family-safe), and RobinGroppe.de (TIF only), see [section 9](#availablelists). |
