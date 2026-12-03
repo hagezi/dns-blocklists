@@ -299,17 +299,18 @@ const SEC_MAX = 50;      // domains checked per issue
 const SEC_PAR = 5;       // domains checked in parallel
 const SEC_TIMEOUT = 8000;
 const SEC_EDE = new Set([4, 15, 16, 17]); // Extended DNS Errors: Forged Answer, Blocked, Censored, Filtered
-const UMBRELLA = {
-  "146.112.61.104": "domain list", "146.112.61.105": "C&C", "146.112.61.106": "content",
-  "146.112.61.107": "malware", "146.112.61.108": "phishing", "146.112.61.110": "security",
-};
+// Umbrella block page IPs that count as a security block, same as checkSec.sh
+// (.104 domain list, .106 content and .110 are not security verdicts and are ignored)
+const UMBRELLA = { "146.112.61.105": "C&C", "146.112.61.107": "malware", "146.112.61.108": "phishing" };
 // base = unfiltered resolver used to tell a block from a domain that really does not exist
 const SEC_RESOLVERS = [
   { name: "Quad9", url: "https://dns.quad9.net/dns-query", base: "https://dns10.quad9.net/dns-query", quad9: true,
     report: (d) => `https://quad9.net/result/?url=${encodeURIComponent(d)}` },
   { name: "Cloudflare", url: "https://security.cloudflare-dns.com/dns-query", base: "https://cloudflare-dns.com/dns-query",
     report: (d) => `https://radar.cloudflare.com/domains/domain/${encodeURIComponent(d)}` },
+  // DNS4EU (Whalebone) answers blocked domains with the IP of its warning page instead of NXDOMAIN
   { name: "DNS4EU", url: "https://protective.joindns4.eu/dns-query", base: "https://unfiltered.joindns4.eu/dns-query",
+    blockIps: new Set(["51.15.69.11"]),
     report: () => "https://joindns4.eu/for-public" },
   { name: "Umbrella", url: "https://doh.opendns.com/dns-query", base: "https://cloudflare-dns.com/dns-query",
     report: (d) => `https://talosintelligence.com/reputation_center/lookup?search=${encodeURIComponent(d)}` },
@@ -430,10 +431,12 @@ async function doh(url, name) {
 function verdict(r, f, base) {
   if (!f || f.error) return { state: "error" };
   if (f.ede.some((c) => SEC_EDE.has(c))) return { state: "blocked" };
-  const umb = f.ips.find((ip) => ip.startsWith("146.112.61."));
+  const umb = f.ips.find((ip) => ip in UMBRELLA);
   if (umb) return { state: "blocked", reason: UMBRELLA[umb] };
   const baseOk = base && !base.error;
   if (f.ips.includes("0.0.0.0") && !(baseOk && base.ips.includes("0.0.0.0"))) return { state: "blocked" };
+  // known block page IPs; if the unfiltered sibling returns the same IP it's a court-ordered block on all variants, not a security block
+  if (r.blockIps && f.ips.some((ip) => r.blockIps.has(ip)) && !(baseOk && base.ips.some((ip) => r.blockIps.has(ip)))) return { state: "blocked" };
   if (f.rcode === 0 && f.ips.length) return { state: "ok" };
   if (f.rcode === 3) {
     // Quad9 documents it: NXDOMAIN with an empty authority section is a block
@@ -458,7 +461,17 @@ async function checkDomain(display) {
     Promise.all(SEC_RESOLVERS.map((r) => doh(r.url, ascii))),
   ]);
   const byBase = new Map(bases.map((u, i) => [u, baseAnswers[i]]));
-  return { domain: display, results: SEC_RESOLVERS.map((r, i) => verdict(r, answers[i], byBase.get(r.base))) };
+  const results = SEC_RESOLVERS.map((r, i) => verdict(r, answers[i], byBase.get(r.base)));
+  // block page IPs can change: if a resolver with known block IPs answers something completely different
+  // from its unfiltered sibling, say so in the log, so a new block page IP gets noticed
+  SEC_RESOLVERS.forEach((r, i) => {
+    const f = answers[i];
+    const b = byBase.get(r.base);
+    if (r.blockIps && results[i].state === "ok" && f?.ips?.length && b?.ips?.length && !f.ips.some((ip) => b.ips.includes(ip))) {
+      warn(`${r.name} answered ${f.ips.join(", ")} for ${ascii}, its unfiltered resolver ${b.ips.join(", ")}. If that is a block page IP, add it to blockIps.`);
+    }
+  });
+  return { domain: display, results };
 }
 
 async function securityCheck(domains) {
