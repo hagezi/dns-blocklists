@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796253420 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796302020 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 02 Dec 2026 23:17 UTC
-; Version: 2026.1202.2317.29
+; Last modified: 03 Dec 2026 12:47 UTC
+; Version: 2026.1203.1247.09
 ; Syntax: RPZ
-; Number of entries: 7194
+; Number of entries: 7190
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -4421,8 +4421,6 @@ dns.paliska.net CNAME .
 *.dns.paliska.net CNAME .
 rpz-public-resolver1.rrdns.pch.net CNAME .
 *.rpz-public-resolver1.rrdns.pch.net CNAME .
-dns.pernika.net CNAME .
-*.dns.pernika.net CNAME .
 darya.persiannit.net CNAME .
 *.darya.persiannit.net CNAME .
 phantom3c.net CNAME .
@@ -6497,8 +6495,6 @@ ad.kccsl.top CNAME .
 *.ad.kccsl.top CNAME .
 blog.kimiblock.top CNAME .
 *.blog.kimiblock.top CNAME .
-2024.laijy.top CNAME .
-*.2024.laijy.top CNAME .
 lesuo.top CNAME .
 *.lesuo.top CNAME .
 10.ln7371.top CNAME .
