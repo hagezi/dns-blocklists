@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796300160 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796309220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,8 +8,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 03 Dec 2026 12:16 UTC
-; Version: 2026.1203.1216.43
+; Last modified: 03 Dec 2026 14:47 UTC
+; Version: 2026.1203.1447.23
 ; Syntax: RPZ
 ; Number of entries: 19136
 ;
@@ -1585,6 +1585,8 @@ hlink.cc CNAME .
 *.hlink.cc CNAME .
 ijg.cc CNAME .
 *.ijg.cc CNAME .
+imgo.cc CNAME .
+*.imgo.cc CNAME .
 imgus.cc CNAME .
 *.imgus.cc CNAME .
 instalinks.cc CNAME .
@@ -3089,6 +3091,8 @@ adlvy.com CNAME .
 *.adlvy.com CNAME .
 adlyshort.com CNAME .
 *.adlyshort.com CNAME .
+admediacore.com CNAME .
+*.admediacore.com CNAME .
 adobefiles.com CNAME .
 *.adobefiles.com CNAME .
 adpanel.com CNAME .
@@ -9125,8 +9129,6 @@ bpk.id CNAME .
 *.bpk.id CNAME .
 clickurl.id CNAME .
 *.clickurl.id CNAME .
-shorturl.co.id CNAME .
-*.shorturl.co.id CNAME .
 go.thamrin.co.id CNAME .
 *.go.thamrin.co.id CNAME .
 fileku.id CNAME .
@@ -10985,8 +10987,6 @@ miniurl.ir CNAME .
 *.miniurl.ir CNAME .
 modk.ir CNAME .
 *.modk.ir CNAME .
-n3y.ir CNAME .
-*.n3y.ir CNAME .
 ntbx.ir CNAME .
 *.ntbx.ir CNAME .
 onebio.ir CNAME .
@@ -11575,6 +11575,8 @@ kua.lat CNAME .
 *.kua.lat CNAME .
 mv88.lat CNAME .
 *.mv88.lat CNAME .
+tik.lat CNAME .
+*.tik.lat CNAME .
 whcs.law CNAME .
 *.whcs.law CNAME .
 1z.lc CNAME .
@@ -15699,8 +15701,6 @@ sc.org CNAME .
 *.sc.org CNAME .
 scbet88vvip.org CNAME .
 *.scbet88vvip.org CNAME .
-scbetgacorr.org CNAME .
-*.scbetgacorr.org CNAME .
 go.scify.org CNAME .
 *.go.scify.org CNAME .
 scrapcc.org CNAME .

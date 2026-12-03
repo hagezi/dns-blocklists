@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796302020 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796310900 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS/VPN/Tor/Proxy Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 03 Dec 2026 12:47 UTC
-; Version: 2026.1203.1247.17
+; Last modified: 03 Dec 2026 15:15 UTC
+; Version: 2026.1203.1515.13
 ; Syntax: RPZ
-; Number of entries: 32758
+; Number of entries: 32762
 ;
 bebra.ac CNAME .
 *.bebra.ac CNAME .
@@ -17039,6 +17039,8 @@ vpnstore.help CNAME .
 *.vpnstore.help CNAME .
 vpnt.help CNAME .
 *.vpnt.help CNAME .
+vpntype.help CNAME .
+*.vpntype.help CNAME .
 vpnunlimited.help CNAME .
 *.vpnunlimited.help CNAME .
 vvpn.help CNAME .
@@ -23877,6 +23879,8 @@ proxysitelist.net CNAME .
 *.proxysitelist.net CNAME .
 proxytime.net CNAME .
 *.proxytime.net CNAME .
+proxyzen.net CNAME .
+*.proxyzen.net CNAME .
 browser.pythonsden.net CNAME .
 *.browser.pythonsden.net CNAME .
 home.qbak.net CNAME .

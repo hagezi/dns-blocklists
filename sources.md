@@ -10,9 +10,9 @@ These are the external sources currently used as **input** for building the bloc
 >
 > Every source has its own license, which you'll find in the source file or its repository.
 >
-> We went through all blocklist sources on this page in good faith and to the best of our knowledge, aiming to use only sources with a license compatible with [GPLv3](LICENSE), the license of this project. We checked the license each source states for itself, not what a source uses internally. For combined lists and aggregators, that means only their own license was checked, not the lists they pull in. Sometimes a license can't be determined at all.
+> I went through all blocklist sources on this page in good faith and to the best of my knowledge, aiming to use only sources with a license compatible with [GPLv3](LICENSE), the license of this project. I checked the license each source states for itself, not what a source uses internally. For combined lists and aggregators, that means only their own license was checked, not the lists they pull in. Sometimes a license can't be determined at all. Licenses and terms can also change after I've looked at a source.
 >
-> Licenses and terms can also change after we've looked at a source. The domain rankings and reputation data aren't blocklists. The build uses them to select and check entries, their files, ranks and scores are never published, and they have their own terms of use too. Their licenses are in the [rankings table](#domain-rankings-and-reputation-data).
+> The domain rankings and reputation data aren't blocklists. The build uses them to select and check entries, their files, ranks and scores are never published, and they have their own terms of use too. Their licenses are in the [rankings table](#domain-rankings-and-reputation-data).
 >
 > The names of sources and rankings belong to their owners. Being listed here doesn't mean a source is affiliated with this project or endorses it.
 >
@@ -20,7 +20,7 @@ These are the external sources currently used as **input** for building the bloc
 >
 > Please don't send permission requests here. The GPLv3 already says what you can do with the lists and what it asks of you in return, and the FAQ explains it in plain words: [What does the GPL-3.0 mean for my use case?](FAQ.md#gplusecases) Questions about a specific source can only be answered by that source.
 >
-> Reports are welcome, though. If you wrote a list that's used here and its license doesn't fit GPLv3, or you spot a source that doesn't fit, [open an issue](https://github.com/hagezi/dns-blocklists/issues) or email [support@hagezi.org](mailto:support@hagezi.org). We'll check it and remove the source if it really doesn't fit.
+> Reports are welcome, though. If you wrote a list that's used here and its license doesn't fit GPLv3, or you spot a source that doesn't fit, [open an issue](https://github.com/hagezi/dns-blocklists/issues) or email [support@hagezi.org](mailto:support@hagezi.org). I'll check it and remove the source if it really doesn't fit.
 
 The grouping below is a rough guide to what each source mainly contributes. Plenty of them cover more than one category, so the group tells you the main purpose, not the only one.
 
@@ -67,7 +67,6 @@ https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/admaven-domai
 https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/admeasures-domains.txt (MIT)
 https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/bt-contentza-domains.txt (MIT)
 https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/combined-filters.txt (MIT)
-https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/cryptomining-domains.txt (MIT)
 https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/fanboy-social-no-cosmetic.txt (GPL-3.0-or-later / CC-BY-SA-3.0)
 https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/getadmiral-domains.txt (MIT)
 https://raw.githubusercontent.com/LanikSJ/ubo-filters/main/filters/hilltopads-domains.txt (MIT)
@@ -79,7 +78,6 @@ https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Ads (U
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Tracking (Unlicense)
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Wild_Ads (Unlicense)
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Wild_Tracking (Unlicense)
-https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty-regional.txt (MPL-2.0)
 https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-firstparty.txt (MPL-2.0)
 https://raw.githubusercontent.com/brave/adblock-lists/master/brave-lists/brave-ios-specific.txt (MPL-2.0)
 https://raw.githubusercontent.com/cbuijs/ut1/master/publicite/domains (CC-BY-SA-4.0)
@@ -101,10 +99,8 @@ https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easypriva
 https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_trackingservers_international.txt (GPL-3.0-or-later / CC-BY-SA-3.0)
 https://raw.githubusercontent.com/easylist/easylist/master/easyprivacy/easyprivacy_trackingservers_mining.txt (GPL-3.0-or-later / CC-BY-SA-3.0)
 https://raw.githubusercontent.com/kalabic/dns-blocklists-share/refs/heads/main/share/ad-shield.txt (GPL-3.0)
-https://raw.githubusercontent.com/realodix/adblockid/main/dist/adblockid.adfl.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances-cookies.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances-others.txt (GPL-3.0)
-https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2020.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2021.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters-2022.txt (GPL-3.0)
@@ -117,7 +113,6 @@ https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.tx
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/resource-abuse.txt (GPL-3.0)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/ubol-filters.txt (GPL-3.0)
-https://raw.githubusercontent.com/ukrainianfilters/lists/main/annoyances/annoyances.txt (GPL-3.0)
 ```
 
 ### Ads and tracking, regional and language specific
@@ -165,7 +160,6 @@ https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianExperim
 https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianExperimentalList%20alternate%20versions/NordicFiltersAdGuardHome.txt (Dandelicence)
 https://raw.githubusercontent.com/DandelionSprout/adfilt/master/SerboCroatianList.txt (Dandelicence)
 https://raw.githubusercontent.com/DeepSpaceHarbor/Macedonian-adBlock-Filters/refs/heads/master/Filters (MIT)
-https://raw.githubusercontent.com/EasyList-Lithuania/easylist_lithuania/master/easylistlithuania.txt (GPL-3.0)
 https://raw.githubusercontent.com/FilteringDev/filterslists-KO/refs/heads/master/filterslists/adblocking/filters-share/1st_domains.txt (GPL-3.0)
 https://raw.githubusercontent.com/FilteringDev/filterslists-KO/refs/heads/master/filterslists/adblocking/filters-share/3rd_domains.txt (GPL-3.0)
 https://raw.githubusercontent.com/MasterKia/PersianBlocker/main/PersianBlockerTrackers-Hosts.txt (AGPL-3.0)
@@ -359,7 +353,7 @@ https://raw.githubusercontent.com/NullAngst/Domain-Blocklists/main/Domain-Blockl
 https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts (MIT)
 https://raw.githubusercontent.com/anudeepND/blacklist/master/adservers.txt (MIT)
 https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt (MPL-2.0)
-https://raw.githubusercontent.com/bigdargon/hostsvn/master/hosts (MIT)
+https://raw.githubusercontent.com/bigdargon/hostsVN/master/hosts (MIT)
 https://raw.githubusercontent.com/hectorm/hmirror/refs/heads/master/data/molinero.dev/list.txt (MIT)
 https://raw.githubusercontent.com/privacy-protection-tools/anti-ad/master/anti-ad-domains.txt (MIT)
 https://raw.githubusercontent.com/sjhgvr/oisd/main/oisd_big.txt (GPL-3.0)
@@ -372,7 +366,7 @@ Not blocklists, but datasets the build uses to decide what belongs in a list.
 
 **Top 1M/10M rankings** are the main selection signal for the Multi tiers and the basis for Light, Pro Mini, Pro++ Mini, Ultimate Mini, Gambling Medium, and Gambling Mini. They also make it possible to turn a wildcard or regular-expression rule into concrete domains safely, see the [FAQ](FAQ.md#sources).
 
-The rankings never add a domain on their own. They decide which entries from the blocklist sources and our own data make it into a list, and when a wildcard or regex rule gets expanded, they only supply the matching names for a rule that's already there. Ranks, scores and the ranking files themselves never end up in the published lists or anywhere else in this repository. That's why we treat them as tools for the build rather than as sources whose content gets redistributed, so their licenses aren't held to the GPLv3 check the blocklist sources above go through. Their terms of use still apply to how the build uses them, and the build is run non-commercially. These eight are used:
+The rankings never add a domain on their own. They decide which entries from the blocklist sources and my own data make it into a list, and when a wildcard or regex rule gets expanded, they only supply the matching names for a rule that's already there. Ranks, scores and the ranking files themselves never end up in the published lists or anywhere else in this repository. That's why I treat them as tools for the build rather than as sources whose content gets redistributed, so their licenses aren't held to the GPLv3 check the blocklist sources above go through. Their terms of use still apply to how the build uses them, and the build is run non-commercially. These eight are used:
 
 | Ranking | Download | License |
 |:--------|:---------|:--------|
