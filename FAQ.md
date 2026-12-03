@@ -176,7 +176,7 @@ A few lists in this collection sound similar or get recommended together, but th
 - [Light](README.md#light) is the size-optimized version of **Normal**, just not named "Normal Mini". Like Pro Mini, Pro++ Mini, and Ultimate Mini, it only carries domains that also appear on the Top 1M/10M lists, which is why the [Fake](README.md#fake) list doesn't survive into it.
 - [Pro Mini](README.md#promini), [Pro++ Mini](README.md#proplusmini), and [Ultimate Mini](README.md#ultimatemini) are each a cut of that exact tier only, limited to domains that also appear on the Umbrella, Cloudflare, Tranco, Chrome, BuiltWith, Majestic, DomCop, or NetAPI Top 1M/10M lists. They block the same kinds of things as their full tier, but categories that rarely rank there get a lot thinner. Fake shrinks the most, for the same reason it's missing from Light.
 - [TIF Mini](README.md#tifmini) is a cut of **TIF Medium**, not the full TIF list directly. Neither of them goes through the Top 1M/10M filter. TIF Medium and TIF Mini are each built from a fixed selection of common, popular threat feeds, and that selection is what sets their size. Everything added to the full TIF list by hand ends up in Medium and Mini too, and like every TIF variant they carry the full [Fake](README.md#fake) list. That's why pairing a Multi Mini with TIF Mini brings Fake coverage back.
-- [Gambling Mini](README.md#gamblingmini) is a cut of **Gambling Medium**, not the full Gambling list directly, limited to domains that also appear on the Top 1M/10M lists.
+- [Gambling Medium](README.md#gamblingmedium) and [Gambling Mini](README.md#gamblingmini) go through the ranking filter too. Medium keeps the domains of the full Gambling list that appear on any of the Top 1M/10M lists the build uses. Mini is a cut of **Gambling Medium**, not the full Gambling list directly, and only keeps what appears on a smaller selection of those rankings.
 - Light has no further mini version of its own. It's already the leanest tier in the Multi family.
 
 <a name="parentoptimization"></a>**All size-optimized variants also use parent-domain optimization.** That covers Light, Pro Mini, Pro++ Mini, Ultimate Mini, TIF Medium, TIF Mini, Gambling Medium, and Gambling Mini. If the smaller list carries subdomains of a domain that the bigger list blocks as a whole, it takes over that parent domain instead, and the subdomains drop out. Light and the Multi Minis only take parent domains from their own full tier, so they never block anything their full tier doesn't. TIF Medium and TIF Mini both take them from TIF Full, and Gambling Medium and Gambling Mini both take them from the full Gambling list. Either way, a parent domain only ever comes from the full version of the same list, never from a different tier.
@@ -369,7 +369,7 @@ Here's the process step by step:
 
    This rating has been refined over many years and still is, and a lot of it is manual work. Sometimes a feed already sets the category or how aggressive a domain is, but much of it comes from experience: user reports, broken sites, and what turned out to be safe to block.
 
-   Domains that are uncertain or hard to classify go into the aggressive tiers. They only move down to Pro or Normal once it's clear that blocking them there won't cause trouble, which is part of the regular maintenance and happens one domain at a time. To illustrate: a domain that does nothing but tracking is an easy call and can be blocked in the lower tiers. A domain that carries tracking but may also be needed for a site or app to work is a harder one. It might be blocked as a whole only in Pro++ or Ultimate, while Pro only carries the subdomains that are clearly tracking-only.
+   Domains that are uncertain or hard to classify go into the aggressive tiers first, meaning Pro++, Ultimate, or both. The same goes for domains where it isn't clear yet whether blocking them breaks something. They only move down to Pro or Normal once it's clear that blocking them there won't cause trouble, which is part of the regular maintenance and happens one domain at a time. To illustrate: a domain that does nothing but tracking is an easy call and can be blocked in the lower tiers. A domain that carries tracking but may also be needed for a site or app to work is a harder one. It might be blocked as a whole only in Pro++ or Ultimate, while Pro only carries the subdomains that are clearly tracking-only.
 
    That's why Pro++ can block a whole domain while Pro only blocks some of its subdomains. It's also why that difference can't simply be evened out automatically: passing rules down from a stricter tier would make the lower tier more aggressive than it's meant to be.
 
@@ -395,7 +395,7 @@ Here's the process step by step:
 6. **Clean up, exclude, and compact.**
    Before a list is published, a few more things happen:
 
-   - **Cleanup.** Invalid, duplicate, dead, and no-longer-appropriate entries are removed.
+   - **Cleanup.** Invalid, duplicate, and no-longer-appropriate entries are removed. So are dead domains and domains that keep failing to resolve, which currently means 14 days of SERVFAIL answers in a row.
    - **Exclusions.** Domains covered by allowlists or exclusions are left out of the relevant list. Every tier has its own exclusion list for this, with the domains known to cause trouble at that level. It keeps known breakage out of a tier, but it never decides what else gets in, that's what the rating in step 4 is for.
    - **Parent-domain optimization.** The size-optimized variants take over parent domains from their full version where that version blocks the whole domain, and drop the subdomains it covers, see [section 5](#parentoptimization).
    - **CNAME optimization.** In the Multi tiers and their Mini variants, domains that only point to a CNAME target the same list already blocks get removed, since the target catches them anyway. [Section 12](#cname) explains how that works and what it means for browser content blockers.
@@ -406,7 +406,7 @@ Not every step applies to every list. Here's which one applies where:
 
 | Build step | Applies to |
 |:---|:---|
-| Top 1M/10M ranking filter | Light, Pro Mini, Pro++ Mini, Ultimate Mini, Gambling Mini |
+| Top 1M/10M ranking filter | Light, Pro Mini, Pro++ Mini, Ultimate Mini, Gambling Medium, Gambling Mini (Mini against a smaller selection of the rankings) |
 | Fixed selection of feeds instead of the ranking filter | TIF Medium, TIF Mini |
 | Parent-domain optimization | Light, Pro Mini, Pro++ Mini, Ultimate Mini, TIF Medium, TIF Mini, Gambling Medium, Gambling Mini |
 | CNAME optimization | Light, Normal, Pro, Pro++, Ultimate, Pro Mini, Pro++ Mini, Ultimate Mini |
@@ -481,7 +481,7 @@ The source is set to the build mirror by default, since that's the freshest one,
 
 It also knows how the lists relate to each other, so you don't end up with a set that works against itself:
 
-- Lists your tier already covers get greyed out. Pick Pro and the [Fake](README.md#fake) list switches off, because Pro already carries it.
+- Lists your tier already covers get greyed out. Pick Pro and the [Fake](README.md#fake) list switches off, because Pro already carries it. With Pro Mini it stays available, since most of Fake isn't in there.
 - Where the overlap is only partial it says so instead of hiding the list, for example [Pop-Up Ads](README.md#popupads) on Light or Normal.
 - [NRD and DGA](README.md#nrd) lock each other out, since you only want one of them, see [section 5](#listrelationships).
 - The two referral lists do the same, and which of them is on offer depends on your tier, see [section 7](#referral).
@@ -728,7 +728,7 @@ This glossary covers unfamiliar terms from this FAQ, the [Cheat Sheet](CHEATSHEE
 |:---|:---|
 | Safesearch | A filter built into search engines that keeps explicit results out of the result list. It can only be enforced on engines that actually support it, which is why there's a list blocking the ones that don't. |
 | Scam / fake shop | Fraudulent websites posing as fake online stores, bogus streaming sites, or hidden subscription traps, all designed to grab your money or your data. |
-| Size-optimized variant (Mini / Medium) | A smaller cut of one specific list, for tools that choke on the full version. Pro Mini, Pro++ Mini, Ultimate Mini, Gambling Mini, and Light keep only domains that also appear in the Top 1M/10M data, so categories whose domains rarely rank there, like Fake, get much thinner in them. TIF Medium and TIF Mini work differently: they're built from a fixed selection of popular threat feeds and keep the full Fake list. All of them also take over parent domains from their full version where it blocks the whole domain, which keeps them compact. These are alternatives to their full list, never something you run alongside it, and each one belongs to exactly one list, see [section 5](#listrelationships). |
+| Size-optimized variant (Mini / Medium) | A smaller cut of one specific list, for tools that choke on the full version. Light, Pro Mini, Pro++ Mini, Ultimate Mini, Gambling Medium, and Gambling Mini keep only domains that also appear in the Top 1M/10M data, so categories whose domains rarely rank there, like Fake, get much thinner in them. TIF Medium and TIF Mini work differently: they're built from a fixed selection of popular threat feeds and keep the full Fake list. All of them also take over parent domains from their full version where it blocks the whole domain, which keeps them compact. These are alternatives to their full list, never something you run alongside it, and each one belongs to exactly one list, see [section 5](#listrelationships). |
 | Stamus Labs | A threat-research team whose data feeds this project's NRD and DGA (Newly Registered Domain / Domain Generation Algorithm) lists, and which is also used as a signal inside the build, see [section 11](#sources). They don't guarantee same-day updates, so the underlying data can occasionally lag by a few days. |
 | Subdomain | The part in front of a domain, like `shop` in `shop.example.com`. Wildcard formats cover every subdomain of a listed domain automatically; the legacy formats have to spell each one out, which is why they always have gaps, see [section 4](#formats). |
 

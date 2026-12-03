@@ -64,7 +64,7 @@ Like this project? If it's helped you out, drop a :star: (top right) and join th
 
 This is an all-in-one DNS blocklist that comes in **several versions (light, normal, pro, pro++, and ultimate)**. You can run it standalone, and it works for any region. It blocks ads, trackers, metrics, telemetry, fake sites, phishing, malware, scams, cryptojacking, and other junk. It starts from [various source blocklists](sources.md), which are then optimized and extended with my own additions.
 
-Curious about the sources? Check out: [Which sources are used for the lists and how are they compiled?](FAQ.md#sources)
+Curious about the sources? Check out: [Where does the data come from, and how are the lists built?](FAQ.md#sources)
 
 #### **Blocklist versions at a glance:** <a name="inclusion-matrix"></a>
 
@@ -88,6 +88,9 @@ For a full inclusion matrix that also covers the standalone lists, see the [Chea
 | :closed_lock_with_key:[TIF](#tif)  | Threats only        | Low              | 878024      | Medium: 385013<br>Mini: 166978 |
 
 The first five build on each other, so pick exactly one of them. TIF works differently: it's an add-on covering malware, phishing, and other live threats, and it's worth running alongside any tier. The size-optimized versions are alternatives to their full list, never something you add on top. Entry counts change with every build.
+
+> [!NOTE]
+> **All Multi lists are CNAME-optimized.** That's Light, Normal, Pro, Pro++, and Ultimate plus Pro Mini, Pro++ Mini, and Ultimate Mini. A domain that only points to a CNAME target the same list already blocks gets removed, since a DNS filter catches it through the target anyway. Network-wide DNS filters like Pi-hole, AdGuard Home, and TechnitiumDNS follow CNAME chains, so nothing changes there. Most browser content blockers don't, so a few of those domains can get through if you use a Multi list in the browser only. Details in the [FAQ](FAQ.md#cname).
 
 > [!TIP]
 > :information_desk_person: [Not sure which version fits you? Check this out.](FAQ.md#whatshouldiuse)
@@ -164,6 +167,8 @@ Big broom edition. Cleans up the internet and protects your privacy. Blocks ads,
 #### :ledger: **Multi PRO mini (best for browser/mobile ad blockers)** <a name="promini"></a>
 
 A size-optimized version made for DNS or browser blockers on devices with limited RAM. This only contains domains from the full Pro list that appear on Top 1M/10M lists (Umbrella, Cloudflare, Tranco, Chrome, BuiltWith, Majestic, DomCop, NetAPI). Most of the Fake list doesn't make the cut, since fake shops and fake streaming sites rarely rank there.
+
+Like every Multi list it's CNAME-optimized, so in a browser blocker a few domains can get through that a DNS filter would catch, see the [FAQ](FAQ.md#cname).
 
 | Entries | Adblock | DNSMasq | Wildcard<br>Asterisk | Wildcard<br>Domains | RPZ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -494,7 +499,7 @@ Blocks gambling-related sites.
 
 #### :slot_machine: **Gambling, medium version** <a name="gamblingmedium"></a>
 
-A medium-sized version for ad blockers that have trouble with the full gambling list.
+A medium-sized version for ad blockers that have trouble with the full gambling list. Only contains domains from the full list that appear on Top 1M/10M lists (Umbrella, Cloudflare, Tranco, Chrome, BuiltWith, Majestic, DomCop, NetAPI).
 
 | Entries | Adblock | DNSMasq | Wildcard<br>Asterisk | Wildcard<br>Domains | RPZ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -502,7 +507,7 @@ A medium-sized version for ad blockers that have trouble with the full gambling 
 
 #### :slot_machine: **Gambling, mini version** <a name="gamblingmini"></a>
 
-A size-optimized version of the Gambling Medium list. Only contains domains that appear on Top 1M/10M lists (Umbrella, Cloudflare, Tranco, Chrome, BuiltWith, Majestic, DomCop, NetAPI).
+A size-optimized version of the Gambling Medium list. Built the same way, but against a smaller selection of the Top 1M/10M lists.
 
 | Entries | Adblock | DNSMasq | Wildcard<br>Asterisk | Wildcard<br>Domains | RPZ |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -601,6 +606,8 @@ For network-wide DNS blocking, I'd recommend [AdGuard Home](https://adguard.com)
 DNS blockers do a great job protecting your privacy by cutting off trackers, metrics, and telemetry. They can also block most ads, malware, scams, and fake sites, but they can't catch everything since some of that stuff doesn't work through DNS.
 
 That's why I **also** recommend pairing this with a browser content blocker like [AdGuard](https://adguard.com), [uBlock Origin](https://github.com/uBlockOrigin/), or [Ghostery](https://www.ghostery.com/).
+
+If you use the Multi lists in a content blocker, run a DNS filter alongside it whenever you can. The Multi lists are CNAME-optimized, and most content blockers don't follow CNAMEs, see the [FAQ](FAQ.md#cname).
 
 Check out Yokoffing's [Recommended Filters for uBlock Origin](https://github.com/yokoffing/filterlists) for good content blocker filter lists.
 
@@ -745,7 +752,7 @@ Built with :heartbeat: for a safer, cleaner internet.
 
 While the lists were being developed, each version was tested against 10,000 websites from the Cisco Umbrella Top 1 million list. I checked whether pages loaded properly, content displayed correctly, navigation worked, images loaded, videos played, and so on. That was a one-off benchmark run rather than something that repeats with every build.
 
-Want to know how the sources are combined and optimized? See: [Which sources are used and how are the lists compiled?](FAQ.md#sources)
+Want to know how the sources are combined and optimized? See: [Where does the data come from, and how are the lists built?](FAQ.md#sources)
 
 Here's how each version performed in that run against the same 10,000-page set, which is also cross-referenced through [whotracks.me](https://whotracks.me/websites.html). All pages were opened and fully loaded in batch via Edge with privacy features turned off, and cookies accepted. The numbers are a snapshot from that benchmark, not live figures from the current build.
 

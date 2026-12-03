@@ -362,15 +362,15 @@ https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt (MPL-2.
 https://raw.githubusercontent.com/bigdargon/hostsvn/master/hosts (MIT)
 https://raw.githubusercontent.com/hectorm/hmirror/refs/heads/master/data/molinero.dev/list.txt (MIT)
 https://raw.githubusercontent.com/privacy-protection-tools/anti-ad/master/anti-ad-domains.txt (MIT)
-https://raw.githubusercontent.com/sjhgvr/oisd/main/oisd_big.txt
-https://raw.githubusercontent.com/sjhgvr/oisd/main/oisd_small.txt
+https://raw.githubusercontent.com/sjhgvr/oisd/main/oisd_big.txt (GPL-3.0)
+https://raw.githubusercontent.com/sjhgvr/oisd/main/oisd_small.txt (GPL-3.0)
 ```
 
 ### Domain rankings and reputation data
 
 Not blocklists, but datasets the build uses to decide what belongs in a list.
 
-**Top 1M/10M rankings** are the main selection signal for the Multi tiers and the basis for Light, Pro Mini, Pro++ Mini, Ultimate Mini, and Gambling Mini. They also make it possible to turn a wildcard or regular-expression rule into concrete domains safely, see the [FAQ](FAQ.md#sources).
+**Top 1M/10M rankings** are the main selection signal for the Multi tiers and the basis for Light, Pro Mini, Pro++ Mini, Ultimate Mini, Gambling Medium, and Gambling Mini. They also make it possible to turn a wildcard or regular-expression rule into concrete domains safely, see the [FAQ](FAQ.md#sources).
 
 The rankings never add a domain on their own. They decide which entries from the blocklist sources and our own data make it into a list, and when a wildcard or regex rule gets expanded, they only supply the matching names for a rule that's already there. Ranks, scores and the ranking files themselves never end up in the published lists or anywhere else in this repository. That's why we treat them as tools for the build rather than as sources whose content gets redistributed, so their licenses aren't held to the GPLv3 check the blocklist sources above go through. Their terms of use still apply to how the build uses them, and the build is run non-commercially. These eight are used:
 

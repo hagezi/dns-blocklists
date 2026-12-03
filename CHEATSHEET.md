@@ -8,7 +8,7 @@
 
 A quick, scannable reference for every list in this collection: what it blocks, who it's best suited for, what to watch out for, and the actual file name. Click a list name to jump to its full section in the [README](README.md). The two referral lists are the exception, they're documented in the [FAQ](FAQ.md#referral).
 
-**Related FAQ sections:** [quick setup](FAQ.md#quicksetup) · [can I use more than one list?](FAQ.md#combining) · [which format for my tool](FAQ.md#formats) · [get the download links](FAQ.md#linkgenerator) · [check a single domain or IP](FAQ.md#listlookup) · [glossary of terms](FAQ.md#glossary)
+**Related FAQ sections:** [quick setup](FAQ.md#quicksetup) · [can I use more than one list?](FAQ.md#combining) · [which format for my tool](FAQ.md#formats) · [get the download links](FAQ.md#linkgenerator) · [check a single domain or IP](FAQ.md#listlookup) · [how the lists are built](FAQ.md#sources) · [CNAME optimization](FAQ.md#cname) · [glossary of terms](FAQ.md#glossary)
 
 ## :bookmark_tabs: Table of Contents <a name="toc"></a>
 
@@ -108,6 +108,9 @@ Which lists are already included (fully or partially) in each Multi tier, and ho
 | [Multi Ultimate](README.md#ultimate) | Strict cleanup, including some popular trackers | Aggressive / High | Very experienced users with an admin available | :warning: Some non-link-tracking referral domains blocked, see [FAQ](FAQ.md#referral). Can affect Facebook/WhatsApp, Microsoft/Xbox, and IP-based site behavior | `ultimate.txt` |
 | [Multi Ultimate Mini](README.md#ultimatemini) | Same categories as Ultimate | Aggressive / High | Ultimate-level protection on limited hardware | Size-optimized: Top 1M/10M domains only, so Fake coverage is much thinner than in Ultimate | `ultimate.mini.txt` |
 
+> [!NOTE]
+> All eight Multi lists are CNAME-optimized: a domain that only points to a CNAME target the same list already blocks gets removed. DNS filters like Pi-hole, AdGuard Home, and TechnitiumDNS follow CNAME chains, so nothing changes there. Most browser content blockers don't, so a few of those domains can get through if you use a Multi list in the browser only, see [FAQ](FAQ.md#cname). Light and the three Minis also use parent-domain optimization, see [FAQ](FAQ.md#parentoptimization).
+
 **[Back to top](#toc)**
 
 ---
@@ -156,8 +159,8 @@ Which lists are already included (fully or partially) in each Multi tier, and ho
 |:-----|:----------------|:---------|:--------|:---------------------|
 | [Anti Piracy](README.md#piracy) | Piracy and illegal streaming or download sites | Network-wide piracy filtering | None | `anti.piracy.txt` |
 | [Gambling](README.md#gambling) | Gambling sites and content | Parental or workplace filtering | None | `gambling.txt` |
-| [Gambling Medium](README.md#gamblingmedium) | Same as Gambling, trimmed down | Setups that can't handle the full list | Reduced coverage compared with the full list | `gambling.medium.txt` |
-| [Gambling Mini](README.md#gamblingmini) | Same as Gambling Medium, trimmed further (not the full list directly) | Setups that can't handle Gambling Medium | Reduced coverage: Top 1M/10M domains only | `gambling.mini.txt` |
+| [Gambling Medium](README.md#gamblingmedium) | Same as Gambling, trimmed down | Setups that can't handle the full list | Reduced coverage: only domains that appear on the Top 1M/10M lists | `gambling.medium.txt` |
+| [Gambling Mini](README.md#gamblingmini) | Same as Gambling Medium, trimmed further (not the full list directly) | Setups that can't handle Gambling Medium | Reduced coverage: only domains on a smaller selection of the Top 1M/10M lists | `gambling.mini.txt` |
 | [Social Networks](README.md#social) | Facebook, Instagram, TikTok, X, Snapchat | Digital detox and focus filtering | Doesn't touch WhatsApp or Twitch | `social.txt` |
 | [NSFW](README.md#nsfw) | Adult content | Workplace and school networks | None | `nsfw.txt` |
 
