@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796309220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796338200 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 03 Dec 2026 14:47 UTC
-; Version: 2026.1203.1447.23
+; Last modified: 03 Dec 2026 22:50 UTC
+; Version: 2026.1203.2250.20
 ; Syntax: RPZ
-; Number of entries: 19136
+; Number of entries: 19142
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -12511,6 +12511,8 @@ tuckers.link CNAME .
 *.tuckers.link CNAME .
 tunl.link CNAME .
 *.tunl.link CNAME .
+tweetable.link CNAME .
+*.tweetable.link CNAME .
 ubidata.link CNAME .
 *.ubidata.link CNAME .
 ubnt.link CNAME .
@@ -14051,6 +14053,8 @@ yogh.me CNAME .
 *.yogh.me CNAME .
 yoiz.me CNAME .
 *.yoiz.me CNAME .
+youfap.me CNAME .
+*.youfap.me CNAME .
 go.yusufipek.me CNAME .
 *.go.yusufipek.me CNAME .
 zapurl.me CNAME .
@@ -16189,6 +16193,8 @@ t111.pro CNAME .
 *.t111.pro CNAME .
 tinurl.pro CNAME .
 *.tinurl.pro CNAME .
+tinygo.pro CNAME .
+*.tinygo.pro CNAME .
 titly.pro CNAME .
 *.titly.pro CNAME .
 tnyurl.pro CNAME .
