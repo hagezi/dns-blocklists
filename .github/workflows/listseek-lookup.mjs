@@ -305,15 +305,17 @@ const UMBRELLA = { "146.112.61.105": "C&C", "146.112.61.107": "malware", "146.11
 // base = unfiltered resolver used to tell a block from a domain that really does not exist
 const SEC_RESOLVERS = [
   { name: "Quad9", url: "https://dns.quad9.net/dns-query", base: "https://dns10.quad9.net/dns-query", quad9: true,
-    report: (d) => `https://quad9.net/result/?url=${encodeURIComponent(d)}` },
+    report: (d) => `https://quad9.net/result/?url=${encodeURIComponent(d)}#domain-tester` },
   { name: "Cloudflare", url: "https://security.cloudflare-dns.com/dns-query", base: "https://cloudflare-dns.com/dns-query",
-    report: (d) => `https://radar.cloudflare.com/domains/domain/${encodeURIComponent(d)}` },
+    // feedback page shows the categorization and has the form to dispute it
+    report: (d) => `https://radar.cloudflare.com/domains/feedback/${encodeURIComponent(d)}` },
   // DNS4EU (Whalebone) answers blocked domains with the IP of its warning page instead of NXDOMAIN
   { name: "DNS4EU", url: "https://protective.joindns4.eu/dns-query", base: "https://unfiltered.joindns4.eu/dns-query",
     blockIps: new Set(["51.15.69.11"]),
-    report: () => "https://joindns4.eu/for-public" },
+    report: () => "https://joindns4.eu/for-public#report-a-site" },
   { name: "Umbrella", url: "https://doh.opendns.com/dns-query", base: "https://cloudflare-dns.com/dns-query",
-    report: (d) => `https://talosintelligence.com/reputation_center/lookup?search=${encodeURIComponent(d)}` },
+    // Umbrella security categories are disputed via a Talos web reputation ticket
+    report: (d) => `https://talosintelligence.com/reputation_center/web_reputation?domain=${encodeURIComponent(d)}&type=domain` },
 ];
 
 function dnsQuery(name) {
@@ -719,7 +721,7 @@ function findingLines(domains, f, withAbuse) {
   ];
 }
 
-function secLinks(domain, f) {
+function secLinks(domain, f, kind = "allow") {
   const d = domainToASCII(domain) || domain;
   const checks = [
     `[Google Safe Browsing](https://transparencyreport.google.com/safe-browsing/search?url=${encodeURIComponent(d)})`,
@@ -728,8 +730,11 @@ function secLinks(domain, f) {
     `[urlscan.io](https://urlscan.io/search/#page.domain:${encodeURIComponent(d)})`,
     `[URLhaus](https://urlhaus.abuse.ch/host/${encodeURIComponent(d)}/)`,
   ].join(" · ");
+  // vendors that block the domain come first, that's where a removal is requested
   const vendors = f.dns.map((v) => `[${v.name}](${v.report(d)})`).join(" · ");
-  return `- ${code(domain)}: ${vendors ? `${vendors} · ` : ""}${checks}`;
+  // allowlist: the reporter asks the vendor for removal; denylist: the block backs up the request
+  const lead = kind === "allow" ? "request removal at" : "blocked by";
+  return `- ${code(domain)}: ${vendors ? `${lead} ${vendors} · ` : ""}check ${checks}`;
 }
 
 // one table for security DNS and threat intel, one row per domain
@@ -792,7 +797,7 @@ function secSection(sec, intel, kind, wildcards = false) {
   // denylist: any hit backs up the request, the links help with the review
   const findings = findingLines(domains, f, true);
   if (findings.length) out.push("> [!NOTE]", "> These findings back up this request:", ">", ...findings.slice(0, -1), "");
-  out.push("<details><summary>Reputation checks</summary>", "", ...domains.slice(0, DETAIL_MAX).map((d) => secLinks(d, f.get(d))), "", "</details>", "");
+  out.push("<details><summary>Reputation checks</summary>", "", ...domains.slice(0, DETAIL_MAX).map((d) => secLinks(d, f.get(d), "deny")), "", "</details>", "");
   return out;
 }
 
