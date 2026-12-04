@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1795818660 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796340840 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's OPPO & Realme Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,8 +9,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 27 Nov 2026 22:31 UTC
-; Version: 2026.1127.2231.52
+; Last modified: 03 Dec 2026 23:34 UTC
+; Version: 2026.1203.2334.01
 ; Syntax: RPZ
 ; Number of entries: 1070
 ;
@@ -834,6 +834,8 @@ cloudconf-app-lb.heytapmobile.com CNAME .
 *.cloudconf-app-lb.heytapmobile.com CNAME .
 cloudconf-app-lk.heytapmobile.com CNAME .
 *.cloudconf-app-lk.heytapmobile.com CNAME .
+cloudconf-app-lu.heytapmobile.com CNAME .
+*.cloudconf-app-lu.heytapmobile.com CNAME .
 cloudconf-app-ly.heytapmobile.com CNAME .
 *.cloudconf-app-ly.heytapmobile.com CNAME .
 cloudconf-app-ma.heytapmobile.com CNAME .
@@ -1074,8 +1076,6 @@ dhfs-th.oppomobile.com CNAME .
 *.dhfs-th.oppomobile.com CNAME .
 dhfs-vn.oppomobile.com CNAME .
 *.dhfs-vn.oppomobile.com CNAME .
-dhfsf.oppomobile.com CNAME .
-*.dhfsf.oppomobile.com CNAME .
 adx-ads.realmemobile.com CNAME .
 *.adx-ads.realmemobile.com CNAME .
 adx-in-ads.realmemobile.com CNAME .

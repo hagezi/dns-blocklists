@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796338200 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796370420 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 03 Dec 2026 22:50 UTC
-; Version: 2026.1203.2250.20
+; Last modified: 04 Dec 2026 07:47 UTC
+; Version: 2026.1204.0747.42
 ; Syntax: RPZ
-; Number of entries: 19142
+; Number of entries: 19140
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -9497,6 +9497,8 @@ cutly.in CNAME .
 *.cutly.in CNAME .
 cutts.in CNAME .
 *.cutts.in CNAME .
+cyte.in CNAME .
+*.cyte.in CNAME .
 dainik-b.in CNAME .
 *.dainik-b.in CNAME .
 miniurl.dayanandgawade.in CNAME .
@@ -15399,8 +15401,6 @@ urlbit.online CNAME .
 *.urlbit.online CNAME .
 vibegaming.online CNAME .
 *.vibegaming.online CNAME .
-witly.online CNAME .
-*.witly.online CNAME .
 wplinks.online CNAME .
 *.wplinks.online CNAME .
 xboys.online CNAME .
@@ -15511,8 +15511,6 @@ findmylink.org CNAME .
 *.findmylink.org CNAME .
 folm.org CNAME .
 *.folm.org CNAME .
-gacortexas.org CNAME .
-*.gacortexas.org CNAME .
 gbod.org CNAME .
 *.gbod.org CNAME .
 givecharleston.org CNAME .
