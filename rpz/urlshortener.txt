@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796370420 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796395620 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 07:47 UTC
-; Version: 2026.1204.0747.42
+; Last modified: 04 Dec 2026 14:47 UTC
+; Version: 2026.1204.1447.16
 ; Syntax: RPZ
-; Number of entries: 19140
+; Number of entries: 19136
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -3379,8 +3379,6 @@ bigolink.com CNAME .
 *.bigolink.com CNAME .
 biibly.com CNAME .
 *.biibly.com CNAME .
-s.bimoweb.com CNAME .
-*.s.bimoweb.com CNAME .
 binbucks.com CNAME .
 *.binbucks.com CNAME .
 bioandlink.com CNAME .
@@ -3635,6 +3633,8 @@ cdwus.com CNAME .
 *.cdwus.com CNAME .
 c.centralretail.com CNAME .
 *.c.centralretail.com CNAME .
+centratag.com CNAME .
+*.centratag.com CNAME .
 cesinthi.com CNAME .
 *.cesinthi.com CNAME .
 cgatx.com CNAME .
@@ -5759,6 +5759,8 @@ qcdffa.com CNAME .
 *.qcdffa.com CNAME .
 qclickbio.com CNAME .
 *.qclickbio.com CNAME .
+qeejx.com CNAME .
+*.qeejx.com CNAME .
 url.qhon.com CNAME .
 *.url.qhon.com CNAME .
 qicute.com CNAME .
@@ -5787,8 +5789,6 @@ qr4pro.com CNAME .
 *.qr4pro.com CNAME .
 qraus.com CNAME .
 *.qraus.com CNAME .
-qrbiolink.com CNAME .
-*.qrbiolink.com CNAME .
 qrcaard.com CNAME .
 *.qrcaard.com CNAME .
 qrcin.com CNAME .
@@ -6205,6 +6205,8 @@ shortifylinks.com CNAME .
 *.shortifylinks.com CNAME .
 shortifyme.com CNAME .
 *.shortifyme.com CNAME .
+shortingo.com CNAME .
+*.shortingo.com CNAME .
 shortiny.com CNAME .
 *.shortiny.com CNAME .
 shortlinc.com CNAME .
@@ -9769,8 +9771,6 @@ sinyi.in CNAME .
 *.sinyi.in CNAME .
 skro.in CNAME .
 *.skro.in CNAME .
-skru.in CNAME .
-*.skru.in CNAME .
 slas.in CNAME .
 *.slas.in CNAME .
 slimu.in CNAME .
@@ -14221,8 +14221,6 @@ wkf.ms CNAME .
 *.wkf.ms CNAME .
 yc.ms CNAME .
 *.yc.ms CNAME .
-zt.ms CNAME .
-*.zt.ms CNAME .
 in.mt CNAME .
 *.in.mt CNAME .
 b.mw CNAME .
@@ -15533,8 +15531,6 @@ ingatdomainku.org CNAME .
 *.ingatdomainku.org CNAME .
 inspiredbydreams.org CNAME .
 *.inspiredbydreams.org CNAME .
-intrescom.org CNAME .
-*.intrescom.org CNAME .
 ipgrab.org CNAME .
 *.ipgrab.org CNAME .
 ipkill.org CNAME .

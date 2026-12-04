@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796309820 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796396220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Badware Hoster - guards against malicious hosting services!
@@ -11,10 +11,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 03 Dec 2026 14:57 UTC
-; Version: 2026.1203.1457.14
+; Last modified: 04 Dec 2026 14:57 UTC
+; Version: 2026.1204.1457.11
 ; Syntax: RPZ
-; Number of entries: 2824
+; Number of entries: 2786
 ;
 come.ac CNAME .
 *.come.ac CNAME .
@@ -400,8 +400,6 @@ wapka.co CNAME .
 *.9down.com CNAME .
 9k.com CNAME .
 *.9k.com CNAME .
-9vpsta1.com CNAME .
-*.9vpsta1.com CNAME .
 ac-page.com CNAME .
 *.ac-page.com CNAME .
 admarketlocation.com CNAME .
@@ -444,8 +442,6 @@ beplaced.com CNAME .
 *.beplaced.com CNAME .
 bestsharing.com CNAME .
 *.bestsharing.com CNAME .
-bidiurl.com CNAME .
-*.bidiurl.com CNAME .
 billblett.com CNAME .
 *.billblett.com CNAME .
 free.bizhat.com CNAME .
@@ -542,8 +538,6 @@ sitebeat.crazydomains.com CNAME .
 *.sitebeat.crazydomains.com CNAME .
 ctempurl.com CNAME .
 *.ctempurl.com CNAME .
-curryfielddistribution.com CNAME .
-*.curryfielddistribution.com CNAME .
 cutedrive.com CNAME .
 *.cutedrive.com CNAME .
 cyberbree.com CNAME .
@@ -858,8 +852,6 @@ mywebsitetransfer.com CNAME .
 *.mywebsitetransfer.com CNAME .
 nexgenelectricct.com CNAME .
 *.nexgenelectricct.com CNAME .
-nexmicrosystems.com CNAME .
-*.nexmicrosystems.com CNAME .
 qr.nikastic.com CNAME .
 *.qr.nikastic.com CNAME .
 nofeeshost.com CNAME .
@@ -946,8 +938,6 @@ site44.com CNAME .
 *.site44.com CNAME .
 sitepalace.com CNAME .
 *.sitepalace.com CNAME .
-snifferip.com CNAME .
-*.snifferip.com CNAME .
 socialsmp.com CNAME .
 *.socialsmp.com CNAME .
 solidwebhost.com CNAME .
@@ -1014,8 +1004,6 @@ via0.com CNAME .
 *.via0.com CNAME .
 vuzelia.com CNAME .
 *.vuzelia.com CNAME .
-w0of-woof.com CNAME .
-*.w0of-woof.com CNAME .
 w3spaces.com CNAME .
 *.w3spaces.com CNAME .
 webaccess-alert.com CNAME .
@@ -1386,8 +1374,6 @@ zustimmen.de CNAME .
 *.zustimmen.de CNAME .
 zx9.de CNAME .
 *.zx9.de CNAME .
-asset-cdn.dev CNAME .
-*.asset-cdn.dev CNAME .
 delegated-ipfs.dev CNAME .
 *.delegated-ipfs.dev CNAME .
 edgeone.dev CNAME .
@@ -1404,8 +1390,6 @@ ipfs.orbitor.dev CNAME .
 *.ipfs.orbitor.dev CNAME .
 latam.orbitor.dev CNAME .
 *.latam.orbitor.dev CNAME .
-wavesnetwork.dev CNAME .
-*.wavesnetwork.dev CNAME .
 webwave.dev CNAME .
 *.webwave.dev CNAME .
 elcano-ipfs.workers.dev CNAME .
@@ -1716,8 +1700,6 @@ blogspot.hu CNAME .
 *.blogspot.hu CNAME .
 pe.hu CNAME .
 *.pe.hu CNAME .
-systemsecurenow.icu CNAME .
-*.systemsecurenow.icu CNAME .
 blogspot.id CNAME .
 *.blogspot.id CNAME .
 blogspot.co.id CNAME .
@@ -1788,8 +1770,6 @@ seite.info CNAME .
 *.seite.info CNAME .
 ipfs.ink CNAME .
 *.ipfs.ink CNAME .
-lnk.ink CNAME .
-*.lnk.ink CNAME .
 42web.io CNAME .
 *.42web.io CNAME .
 4everland.io CNAME .
@@ -1900,8 +1880,6 @@ kro.kr CNAME .
 *.kro.kr CNAME .
 me2.kr CNAME .
 *.me2.kr CNAME .
-moy.kr CNAME .
-*.moy.kr CNAME .
 n-e.kr CNAME .
 *.n-e.kr CNAME .
 o-r.kr CNAME .
@@ -2036,8 +2014,6 @@ eshop-ya.life CNAME .
 *.eshop-ya.life CNAME .
 lhr.life CNAME .
 *.lhr.life CNAME .
-compact.link CNAME .
-*.compact.link CNAME .
 dweb.link CNAME .
 *.dweb.link CNAME .
 fukt.link CNAME .
@@ -2088,8 +2064,6 @@ online.ly CNAME .
 *.online.ly CNAME .
 blogspot.md CNAME .
 *.blogspot.md CNAME .
-os.md CNAME .
-*.os.md CNAME .
 078.me CNAME .
 *.078.me CNAME .
 cebol.me CNAME .
@@ -2120,8 +2094,6 @@ page4.me CNAME .
 *.page4.me CNAME .
 pxlme.me CNAME .
 *.pxlme.me CNAME .
-santuy.me CNAME .
-*.santuy.me CNAME .
 shorter.me CNAME .
 *.shorter.me CNAME .
 site123.me CNAME .
@@ -2138,8 +2110,6 @@ unesa.me CNAME .
 *.unesa.me CNAME .
 urle.me CNAME .
 *.urle.me CNAME .
-urlto.me CNAME .
-*.urlto.me CNAME .
 www4.me CNAME .
 *.www4.me CNAME .
 zya.me CNAME .
@@ -2354,8 +2324,6 @@ azl.one CNAME .
 *.azl.one CNAME .
 trim.one CNAME .
 *.trim.one CNAME .
-unl.one CNAME .
-*.unl.one CNAME .
 webpages.one CNAME .
 *.webpages.one CNAME .
 22web.org CNAME .
@@ -2434,8 +2402,6 @@ netfast.org CNAME .
 *.netfast.org CNAME .
 nichesite.org CNAME .
 *.nichesite.org CNAME .
-oundhertobeconsist.org CNAME .
-*.oundhertobeconsist.org CNAME .
 prohosts.org CNAME .
 *.prohosts.org CNAME .
 rumahweb.org CNAME .
@@ -2504,8 +2470,6 @@ cloudns.pro CNAME .
 *.cloudns.pro CNAME .
 hostland.pro CNAME .
 *.hostland.pro CNAME .
-imrobpolit.pro CNAME .
-*.imrobpolit.pro CNAME .
 site.pro CNAME .
 *.site.pro CNAME .
 biz.ps CNAME .
@@ -2626,6 +2590,8 @@ gakken.shop CNAME .
 *.gakken.shop CNAME .
 harise.shop CNAME .
 *.harise.shop CNAME .
+nikoha.shop CNAME .
+*.nikoha.shop CNAME .
 nokojp.shop CNAME .
 *.nokojp.shop CNAME .
 onlineweb.shop CNAME .
@@ -2740,8 +2706,6 @@ llink.to CNAME .
 *.llink.to CNAME .
 moneyash.top CNAME .
 *.moneyash.top CNAME .
-o-link.top CNAME .
-*.o-link.top CNAME .
 spaceplay.top CNAME .
 *.spaceplay.top CNAME .
 wapka.top CNAME .
@@ -2786,8 +2750,6 @@ cloudns.us CNAME .
 *.cloudns.us CNAME .
 f11.us CNAME .
 *.f11.us CNAME .
-fwb4me.us CNAME .
-*.fwb4me.us CNAME .
 lovelocals.us CNAME .
 *.lovelocals.us CNAME .
 my-place.us CNAME .
