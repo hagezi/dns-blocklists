@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796395620 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796422440 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 14:47 UTC
-; Version: 2026.1204.1447.16
+; Last modified: 04 Dec 2026 22:14 UTC
+; Version: 2026.1204.2214.48
 ; Syntax: RPZ
-; Number of entries: 19136
+; Number of entries: 19138
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -817,6 +817,8 @@ go.scotsalbury.nsw.edu.au CNAME .
 *.go.scotsalbury.nsw.edu.au CNAME .
 weflex.net.au CNAME .
 *.weflex.net.au CNAME .
+newquote.au CNAME .
+*.newquote.au CNAME .
 npath.au CNAME .
 *.npath.au CNAME .
 gracepoint.org.au CNAME .
@@ -3071,6 +3073,8 @@ accutics.com CNAME .
 *.accutics.com CNAME .
 acessaurl.com CNAME .
 *.acessaurl.com CNAME .
+acquaintjokinglyscoring.com CNAME .
+*.acquaintjokinglyscoring.com CNAME .
 act.com CNAME .
 *.act.com CNAME .
 adbaw.com CNAME .
@@ -4277,6 +4281,8 @@ g-linkly.com CNAME .
 *.g-linkly.com CNAME .
 gacortangandewa.com CNAME .
 *.gacortangandewa.com CNAME .
+gajukogyxywahu.com CNAME .
+*.gajukogyxywahu.com CNAME .
 gamegta.com CNAME .
 *.gamegta.com CNAME .
 gamerzchoices.com CNAME .
@@ -14087,8 +14093,6 @@ enjaz.media CNAME .
 *.enjaz.media CNAME .
 nnd.media CNAME .
 *.nnd.media CNAME .
-s.rin.media CNAME .
-*.s.rin.media CNAME .
 seagate.media CNAME .
 *.seagate.media CNAME .
 theorist.media CNAME .
@@ -17221,8 +17225,6 @@ dogelexusin.store CNAME .
 *.dogelexusin.store CNAME .
 pedalhub.store CNAME .
 *.pedalhub.store CNAME .
-situsslotzeus.store CNAME .
-*.situsslotzeus.store CNAME .
 tj-bet88.store CNAME .
 *.tj-bet88.store CNAME .
 xlcsk.store CNAME .

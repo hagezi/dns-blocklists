@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1795818660 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796422980 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Vivo Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 27 Nov 2026 22:31 UTC
-; Version: 2026.1127.2231.25
+; Last modified: 04 Dec 2026 22:23 UTC
+; Version: 2026.1204.2223.23
 ; Syntax: RPZ
-; Number of entries: 608
+; Number of entries: 610
 ;
 h4g3z1-native-vivo.web.app CNAME .
 *.h4g3z1-native-vivo.web.app CNAME .
@@ -336,6 +336,10 @@ in-prt-stsdk.vivoglobal.com CNAME .
 *.in-prt-stsdk.vivoglobal.com CNAME .
 in-rt-stsdk.vivoglobal.com CNAME .
 *.in-rt-stsdk.vivoglobal.com CNAME .
+in-st-exappupgrade.vivoglobal.com CNAME .
+*.in-st-exappupgrade.vivoglobal.com CNAME .
+in-stsdk.vivoglobal.com CNAME .
+*.in-stsdk.vivoglobal.com CNAME .
 in-third-appstore.vivoglobal.com CNAME .
 *.in-third-appstore.vivoglobal.com CNAME .
 in-timesync.vivoglobal.com CNAME .
@@ -508,8 +512,6 @@ ru-prt-stsdk.vivoglobal.com CNAME .
 *.ru-prt-stsdk.vivoglobal.com CNAME .
 ru-romsp-unifyconfig.vivoglobal.com CNAME .
 *.ru-romsp-unifyconfig.vivoglobal.com CNAME .
-ru-rt-stsdk.vivoglobal.com CNAME .
-*.ru-rt-stsdk.vivoglobal.com CNAME .
 ru-st-exappupgrade.vivoglobal.com CNAME .
 *.ru-st-exappupgrade.vivoglobal.com CNAME .
 ru-st-sl.vivoglobal.com CNAME .

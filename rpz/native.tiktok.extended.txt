@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796028300 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796422920 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's TikTok Extended Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,8 +9,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 30 Nov 2026 08:45 UTC
-; Version: 2026.1130.0845.16
+; Last modified: 04 Dec 2026 22:22 UTC
+; Version: 2026.1204.2222.55
 ; Syntax: RPZ
 ; Number of entries: 2030
 ;
@@ -370,6 +370,8 @@ xlog.snssdk.com CNAME .
 *.xlog.snssdk.com CNAME .
 mon16-normal-alisg.tiktokv.com.www.sterenwifi.com CNAME .
 *.mon16-normal-alisg.tiktokv.com.www.sterenwifi.com CNAME .
+rtlog17-normal-alisg.tiktokv.com.www.sterenwifi.com CNAME .
+*.rtlog17-normal-alisg.tiktokv.com.www.sterenwifi.com CNAME .
 ads.tiktok.com CNAME .
 *.ads.tiktok.com CNAME .
 ads-api.tiktok.com CNAME .
@@ -420,8 +422,6 @@ ads.in.tiktok.com CNAME .
 *.ads.in.tiktok.com CNAME .
 location.tiktok.com CNAME .
 *.location.tiktok.com CNAME .
-location-i18n.tiktok.com CNAME .
-*.location-i18n.tiktok.com CNAME .
 mcs-i18n.tiktok.com CNAME .
 *.mcs-i18n.tiktok.com CNAME .
 mcs-sg.tiktok.com CNAME .
