@@ -801,20 +801,41 @@ function secSection(sec, intel, kind, wildcards = false) {
   return out;
 }
 
-async function syncLabel(repo, issue, sec) {
-  const has = (issue.labels ?? []).some((l) => lc(typeof l === "string" ? l : l.name) === SEC_LABEL);
-  if (sec.blocked && !has) {
-    try {
-      await gh("POST", `/repos/${repo}/labels`, { name: SEC_LABEL, color: SEC_COLOR, description: "Blocked by at least one security DNS resolver" });
-    } catch (e) {
-      if (!/: 422 /.test(e.message)) throw e; // 422 = label exists already
+const VT_LABEL = "flagged-by-security-vendor";
+const VT_COLOR = "ff8c00";
+
+// which labels the checks call for; on = should be set, sure = the check was complete,
+// a label is only removed after a complete check, a timeout or a used up quota must not drop it
+function labelStates(sec, intel) {
+  const out = [];
+  if (sec) out.push({ name: SEC_LABEL, color: SEC_COLOR, description: "Blocked by at least one security DNS resolver", on: sec.blocked, sure: sec.complete });
+  if (intel?.useVt) {
+    const checked = intel.rows.slice(0, VT_MAX);
+    out.push({
+      name: VT_LABEL, color: VT_COLOR, description: "Flagged as malicious by security vendors on VirusTotal",
+      on: checked.some((r) => r.vt?.state === "hit"),
+      sure: !intel.vtLimited && checked.every((r) => ["hit", "warn", "clean", "unknown"].includes(r.vt?.state)),
+    });
+  }
+  return out;
+}
+
+async function syncLabels(repo, issue, states) {
+  const current = new Set((issue.labels ?? []).map((l) => lc(typeof l === "string" ? l : l.name)));
+  for (const st of states) {
+    const has = current.has(st.name);
+    if (st.on && !has) {
+      try {
+        await gh("POST", `/repos/${repo}/labels`, { name: st.name, color: st.color, description: st.description });
+      } catch (e) {
+        if (!/: 422 /.test(e.message)) throw e; // 422 = label exists already
+      }
+      await gh("POST", `/repos/${repo}/issues/${issue.number}/labels`, { labels: [st.name] });
+      log(`added label ${st.name}`);
+    } else if (!st.on && st.sure && has) {
+      await gh("DELETE", `/repos/${repo}/issues/${issue.number}/labels/${encodeURIComponent(st.name)}`);
+      log(`removed label ${st.name}`);
     }
-    await gh("POST", `/repos/${repo}/issues/${issue.number}/labels`, { labels: [SEC_LABEL] });
-    log(`added label ${SEC_LABEL}`);
-  } else if (!sec.blocked && sec.complete && has) {
-    // only removed after a complete check, a timeout must not drop the label
-    await gh("DELETE", `/repos/${repo}/issues/${issue.number}/labels/${encodeURIComponent(SEC_LABEL)}`);
-    log(`removed label ${SEC_LABEL}`);
   }
 }
 
@@ -1079,7 +1100,7 @@ async function main() {
   if (DRY) {
     if (process.env.DRY_OUT) await writeFile(process.env.DRY_OUT, body);
     else log(body);
-    if (sec) log(`dry run: label ${SEC_LABEL} ${sec.blocked ? "would be set" : sec.complete ? "would be removed if present" : "unchanged (incomplete check)"}`);
+    for (const st of labelStates(sec, intel)) log(`dry run: label ${st.name} ${st.on ? "would be set" : st.sure ? "would be removed if present" : "unchanged (incomplete check)"}`);
     return log(`dry run: ${existing ? "would update comment " + existing.id : "would create comment"} on #${issue.number}`);
   }
   if (existing) {
@@ -1089,13 +1110,15 @@ async function main() {
     const c = await gh("POST", `/repos/${repo}/issues/${issue.number}/comments`, { body });
     log(`created comment ${c.id} on #${issue.number}`);
   }
-  if (sec) {
+  const labels = labelStates(sec, intel);
+  if (labels.length) {
     try {
-      await syncLabel(repo, issue, sec);
+      await syncLabels(repo, issue, labels);
     } catch (e) {
       warn(`label update failed: ${e.message}`);
     }
   }
+
 }
 
 main().catch((e) => {
