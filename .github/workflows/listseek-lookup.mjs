@@ -16,6 +16,7 @@ const ROWS_MAX = 12;
 const SUMMARY_LISTS = 6;
 const COMMENT_LIMIT = 64000;
 const NEW_DAYS = 30;
+const RECHECK_MIN_S = 3600; // a comment on a flagged issue triggers a new check at most this often
 // overall time budget, stays below the job's timeout-minutes so a comment still gets written
 const DEADLINE = Date.now() + (Number(process.env.TIME_BUDGET_S) || 420) * 1000;
 const RESERVE = 45000; // kept free for reading/writing the comment
@@ -595,6 +596,28 @@ async function threatfox(d) {
   return { state: "hit", count: hits.length, families, link: `https://threatfox.abuse.ch/ioc/${Number(hits[0].id)}/` };
 }
 
+// NetAPI compromised-check: free, works without a key (30/min, 1000/day), a key raises it to 60/min, 5000/day.
+// Data is CC BY 4.0, the legend credits NetAPI. NETAPI=0 switches it off.
+const NETAPI = process.env.NETAPI !== "0";
+const NETAPI_KEY = process.env.NETAPI_KEY || "";
+const NETAPI_MAX = 30;
+
+async function netapi(d) {
+  const { status, data } = await apiJsonRetry(`https://netapi.com/api-json/?method=compromised-check&value=${encodeURIComponent(d)}`, {
+    headers: NETAPI_KEY ? { authorization: `Bearer ${NETAPI_KEY}` } : {},
+  });
+  keyCheck("NetAPI", status);
+  const x = data?.result ?? data?.data ?? data;
+  if (status !== 200 || !x || typeof x !== "object") return { state: "error" };
+  // only link to netapi.com, never to whatever URL the answer carries
+  const page = typeof x.lists?.page === "string" && x.lists.page.startsWith("https://netapi.com/") ? x.lists.page : "https://netapi.com/compromised-urls/";
+  const matched = x.matched_value ? lc(x.matched_value) : null;
+  if (x.listed_now === true) return { state: "hit", type: plain(x.threat_type || x.block_reason || "", 30), matched: matched && matched !== d ? matched : null, link: page };
+  if (x.listed_ever === true) return { state: "past", link: page };
+  if (x.listed_now === false) return { state: "clean" };
+  return { state: "error" };
+}
+
 const vtTimes = [];
 let vtStopped = false;
 async function vtSlot() {
@@ -639,8 +662,9 @@ const secHosts = (domains) =>
 async function threatIntel(domains) {
   const useAbuse = Boolean(ABUSECH_KEY);
   const useVt = Boolean(VT_KEY);
+  const useNetapi = NETAPI;
   const names = secHosts(domains).slice(0, SEC_MAX);
-  if ((!useAbuse && !useVt) || names.length === 0) return null;
+  if ((!useAbuse && !useVt && !useNetapi) || names.length === 0) return null;
   const rows = names.map((domain) => ({ domain, ascii: domainToASCII(domain) || domain }));
   const safe = (p) => p.catch((e) => {
     warn(`threat intel lookup failed: ${e.message}`);
@@ -662,8 +686,17 @@ async function threatIntel(domains) {
       for (const r of rows.slice(0, VT_MAX)) r.vt = await safe(virustotal(r.ascii));
     })());
   }
+  if (useNetapi) {
+    jobs.push((async () => {
+      const todo = rows.slice(0, NETAPI_MAX);
+      for (let i = 0; i < todo.length; i += INTEL_PAR) {
+        if (left() - RESERVE < 20000) break;
+        await Promise.all(todo.slice(i, i + INTEL_PAR).map(async (r) => { r.netapi = await safe(netapi(r.ascii)); }));
+      }
+    })());
+  }
   await Promise.all(jobs);
-  return { rows, useAbuse, useVt, vtLimited: rows.length > VT_MAX };
+  return { rows, useAbuse, useVt, useNetapi, vtLimited: rows.length > VT_MAX, netapiLimited: rows.length > NETAPI_MAX };
 }
 
 function intelCells(r, intel) {
@@ -690,6 +723,13 @@ function intelCells(r, intel) {
     else if (t.state === "hit") cells.push(`[⛔ ${t.families.length === 1 ? t.families[0] : `${t.count} IOC${t.count === 1 ? "" : "s"}`}](${t.link})`);
     else cells.push(t.state === "clean" ? "✅" : "❔");
   }
+  if (intel.useNetapi) {
+    const n = r?.netapi;
+    if (!n) cells.push("⏭");
+    else if (n.state === "hit") cells.push(`[⛔ ${n.type || "listed"}${n.matched ? ` via ${n.matched}` : ""}](${n.link})`);
+    else if (n.state === "past") cells.push(`[⚠️ earlier](${n.link})`);
+    else cells.push(n.state === "clean" ? "✅" : "❔");
+  }
   return cells;
 }
 
@@ -701,6 +741,7 @@ function flags(domain, sec, intel) {
     vt: i?.vt?.state === "hit" ? i.vt : null,
     urlhaus: i?.urlhaus?.state === "hit" ? i.urlhaus : null,
     threatfox: i?.threatfox?.state === "hit" ? i.threatfox : null,
+    netapi: i?.netapi?.state === "hit" ? i.netapi : null,
   };
 }
 
@@ -716,6 +757,8 @@ function findingLines(domains, f, withAbuse) {
             [x.urlhaus.count ? `${x.urlhaus.count} URL${x.urlhaus.count === 1 ? "" : "s"}` : "", x.urlhaus.dbl ? "Spamhaus DBL" : ""].filter(Boolean).join(", ")),
           ...line("Listed on ThreatFox", domains.filter((d) => f.get(d).threatfox), (x) =>
             x.threatfox.families.length ? x.threatfox.families.join(", ") : `${x.threatfox.count} IOC${x.threatfox.count === 1 ? "" : "s"}`),
+          ...line("Listed on NetAPI", domains.filter((d) => f.get(d).netapi), (x) =>
+            [x.netapi.type || "compromised", x.netapi.matched ? `via ${x.netapi.matched}` : ""].filter(Boolean).join(", ")),
         ]
       : []),
   ];
@@ -746,6 +789,7 @@ function secSection(sec, intel, kind, wildcards = false) {
     ...(sec ? SEC_RESOLVERS.map((r) => r.name) : []),
     ...(intel?.useVt ? ["VirusTotal"] : []),
     ...(intel?.useAbuse ? ["URLhaus", "ThreatFox"] : []),
+    ...(intel?.useNetapi ? ["NetAPI"] : []),
   ];
   const rows = domains.map((d) => {
     const s = sec?.rows.find((x) => x.domain === d);
@@ -756,6 +800,7 @@ function secSection(sec, intel, kind, wildcards = false) {
   // VirusTotal rows past VT_MAX are skipped on purpose, the legend explains that, so they don't count here
   const missing = (r, i) => {
     if (intel.useVt && i < VT_MAX && (!r.vt || ["error", "skipped"].includes(r.vt.state))) return true;
+    if (intel.useNetapi && i < NETAPI_MAX && (!r.netapi || r.netapi.state === "error")) return true;
     return intel.useAbuse && [r.urlhaus, r.threatfox].some((x) => !x || x.state === "error");
   };
   const incomplete =
@@ -766,6 +811,8 @@ function secSection(sec, intel, kind, wildcards = false) {
   if (wildcards) legend.push("Wildcards are checked as their base domain (*.example.com as example.com)");
   if (intel?.useVt) legend.push("VirusTotal shows malicious verdicts out of all engines");
   if (intel?.useAbuse) legend.push("ThreatFox only covers the last 6 months");
+  if (intel?.useNetapi) legend.push("NetAPI ⚠️ means listed earlier, compromised domain data by NetAPI (CC BY 4.0)");
+  if (intel?.useNetapi && intel.netapiLimited) legend.push(`NetAPI checked the first ${NETAPI_MAX} domains`);
   if (sec && sec.rows.length < sec.total) legend.push(`security DNS checked ${sec.rows.length} of ${sec.total} domains`);
   if (intel?.useVt && intel.vtLimited) legend.push(`VirusTotal checked the first ${VT_MAX} domains, the free API allows 4 lookups per minute`);
   const out = [
@@ -787,7 +834,8 @@ function secSection(sec, intel, kind, wildcards = false) {
     if (!dnsHits.length && !vtHits.length) return out;
     out.push("> [!CAUTION]", ...findingLines(domains, f, false));
     out.push(
-      "> Please ask the vendors to review and remove the block or flag first, then comment here once it's gone.",
+      // most reporters are users, not site owners, only the owner can get a vendor block lifted
+      "> If you run this site, please ask the vendors to review and remove the block or flag (links below), then comment here once it's gone. If you don't, the best way forward is to let the site owner know, only they can get it lifted.",
       ">",
       ...uniq([...dnsHits, ...vtHits]).map((d) => `> ${secLinks(d, f.get(d))}`),
       "",
@@ -809,12 +857,16 @@ const VT_COLOR = "ff8c00";
 function labelStates(sec, intel) {
   const out = [];
   if (sec) out.push({ name: SEC_LABEL, color: SEC_COLOR, description: "Blocked by at least one security DNS resolver", on: sec.blocked, sure: sec.complete });
-  if (intel?.useVt) {
-    const checked = intel.rows.slice(0, VT_MAX);
+  // VirusTotal (malicious verdict) and NetAPI (listed right now) both count as a vendor flag
+  if (intel?.useVt || intel?.useNetapi) {
+    const vtRows = intel.useVt ? intel.rows.slice(0, VT_MAX) : [];
+    const naRows = intel.useNetapi ? intel.rows.slice(0, NETAPI_MAX) : [];
     out.push({
-      name: VT_LABEL, color: VT_COLOR, description: "Flagged as malicious by security vendors on VirusTotal",
-      on: checked.some((r) => r.vt?.state === "hit"),
-      sure: !intel.vtLimited && checked.every((r) => ["hit", "warn", "clean", "unknown"].includes(r.vt?.state)),
+      name: VT_LABEL, color: VT_COLOR, description: "Flagged as malicious by security vendors (VirusTotal, NetAPI)",
+      on: vtRows.some((r) => r.vt?.state === "hit") || naRows.some((r) => r.netapi?.state === "hit"),
+      sure:
+        (!intel.useVt || (!intel.vtLimited && vtRows.every((r) => ["hit", "warn", "clean", "unknown"].includes(r.vt?.state)))) &&
+        (!intel.useNetapi || (!intel.netapiLimited && naRows.every((r) => ["hit", "past", "clean"].includes(r.netapi?.state)))),
     });
   }
   return out;
@@ -1056,7 +1108,18 @@ async function main() {
   const key = createHash("sha256").update(JSON.stringify([kind, domains.map(lc), reported, secWanted])).digest("hex").slice(0, 16);
   const existing = DRY && !process.env.GITHUB_TOKEN ? null : await findComment(repo, issue.number);
   // manual runs and reopened issues always refresh, the lists may have changed since
-  const force = manual || event.action === "reopened";
+  // a comment on a flagged issue asks for a fresh check, at most once an hour per issue
+  const recheck = Boolean(event.comment) && event.action === "created";
+  if (recheck) {
+    if (event.comment.user?.type === "Bot") return log("bot comment, skipped");
+    const flagged = (issue.labels ?? []).some((l) => [SEC_LABEL, VT_LABEL].includes(lc(typeof l === "string" ? l : l.name)));
+    if (!flagged) return log("comment on an issue without security labels, skipped");
+    if (!existing) return log("no lookup comment yet, skipped");
+    const age = Date.now() - Date.parse(existing.updated_at);
+    if (age < RECHECK_MIN_S * 1000) return log(`last check ${Math.round(age / 60000)} min ago, re-check skipped (once per ${RECHECK_MIN_S / 60} min)`);
+    log("re-check requested by a comment");
+  }
+  const force = manual || event.action === "reopened" || recheck;
   if (!force && existing && String(existing.body).includes(`key=${key}`)) return log("domains unchanged, skipped");
   let body;
   let sec = null;

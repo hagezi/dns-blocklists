@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796382840 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796458800 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 11:14 UTC
-; Version: 2026.1204.1114.25
+; Last modified: 05 Dec 2026 08:20 UTC
+; Version: 2026.1205.0820.54
 ; Syntax: RPZ
-; Number of entries: 7254
+; Number of entries: 7260
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -1919,6 +1919,8 @@ dns.umbrella.com CNAME .
 *.dns.umbrella.com CNAME .
 doh.umbrella.com CNAME .
 *.doh.umbrella.com CNAME .
+xyz01-srv.unrulycitizen.com CNAME .
+*.xyz01-srv.unrulycitizen.com CNAME .
 doh.unveildns.com CNAME .
 *.doh.unveildns.com CNAME .
 dns.uplenk.com CNAME .
@@ -2535,6 +2537,8 @@ dns.tesem.dog CNAME .
 *.dns.tesem.dog CNAME .
 ns.solutics.ec CNAME .
 *.ns.solutics.ec CNAME .
+imaal.byu.edu CNAME .
+*.imaal.byu.edu CNAME .
 cluster-0.gac.edu CNAME .
 *.cluster-0.gac.edu CNAME .
 cluster-1.gac.edu CNAME .
@@ -2951,6 +2955,8 @@ mail.data.haus CNAME .
 *.mail.data.haus CNAME .
 ns.data.haus CNAME .
 *.ns.data.haus CNAME .
+doh.haus CNAME .
+*.doh.haus CNAME .
 adguard.yare.hk CNAME .
 *.adguard.yare.hk CNAME .
 adguard01.colocity.host CNAME .
@@ -4295,8 +4301,6 @@ adguard2.leadmon.net CNAME .
 *.adguard2.leadmon.net CNAME .
 dns.liberador.net CNAME .
 *.dns.liberador.net CNAME .
-adgaurd.lingmont.net CNAME .
-*.adgaurd.lingmont.net CNAME .
 africadns1.liquidtelecom.net CNAME .
 *.africadns1.liquidtelecom.net CNAME .
 africadns2.liquidtelecom.net CNAME .
@@ -5163,6 +5167,8 @@ akhilkalwakurthy.dyndns.org CNAME .
 *.akhilkalwakurthy.dyndns.org CNAME .
 ueni.dyndns.org CNAME .
 *.ueni.dyndns.org CNAME .
+dyne.org CNAME .
+*.dyne.org CNAME .
 dns.electrotm.org CNAME .
 *.dns.electrotm.org CNAME .
 ad-blocking.eu.org CNAME .
@@ -6447,6 +6453,8 @@ ib.systems CNAME .
 *.ib.systems CNAME .
 3jjxxl.tech CNAME .
 *.3jjxxl.tech CNAME .
+dns.conversoempire.tech CNAME .
+*.dns.conversoempire.tech CNAME .
 dns.cybertonic.tech CNAME .
 *.dns.cybertonic.tech CNAME .
 dns.daarrk.tech CNAME .
@@ -7175,8 +7183,6 @@ adg.lintasjrg.xyz CNAME .
 *.adg.lintasjrg.xyz CNAME .
 lukscasino-542-tr.xyz CNAME .
 *.lukscasino-542-tr.xyz CNAME .
-lukscasino-929-tr.xyz CNAME .
-*.lukscasino-929-tr.xyz CNAME .
 dns.maolaohei.xyz CNAME .
 *.dns.maolaohei.xyz CNAME .
 maqgie.xyz CNAME .
