@@ -746,21 +746,11 @@ function flags(domain, sec, intel) {
 }
 
 // one line per source, so it's clear who blocks or flags what
-function findingLines(domains, f, withAbuse) {
-  const line = (label, hits, detail) => (hits.length ? [`> **${label}:** ${hits.map((d) => `${code(d)} (${detail(f.get(d))})`).join(", ")}`, ">"] : []);
+function findingLines(domains, f) {
+  const line = (label, hits, detail) => (hits.length ? [`**${label}:** ${hits.map((d) => `${code(d)} (${detail(f.get(d))})`).join(", ")}`, ""] : []);
   return [
     ...line("Blocked by security DNS", domains.filter((d) => f.get(d).dns.length), (x) => x.dns.map((v) => v.name).join(", ")),
     ...line("Flagged on VirusTotal", domains.filter((d) => f.get(d).vt), (x) => `${x.vt.mal} of ${x.vt.total} engines`),
-    ...(withAbuse
-      ? [
-          ...line("Listed on URLhaus", domains.filter((d) => f.get(d).urlhaus), (x) =>
-            [x.urlhaus.count ? `${x.urlhaus.count} URL${x.urlhaus.count === 1 ? "" : "s"}` : "", x.urlhaus.dbl ? "Spamhaus DBL" : ""].filter(Boolean).join(", ")),
-          ...line("Listed on ThreatFox", domains.filter((d) => f.get(d).threatfox), (x) =>
-            x.threatfox.families.length ? x.threatfox.families.join(", ") : `${x.threatfox.count} IOC${x.threatfox.count === 1 ? "" : "s"}`),
-          ...line("Listed on NetAPI", domains.filter((d) => f.get(d).netapi), (x) =>
-            [x.netapi.type || "compromised", x.netapi.matched ? `via ${x.netapi.matched}` : ""].filter(Boolean).join(", ")),
-        ]
-      : []),
   ];
 }
 
@@ -781,9 +771,71 @@ function secLinks(domain, f, kind = "allow") {
 }
 
 // one table for security DNS and threat intel, one row per domain
-function secSection(sec, intel, kind, wildcards = false) {
-  if (!sec && !intel) return [];
+// reputation of the requested domains in three parts:
+// summary = one line per domain with the hits, details = full table (collapsed), items = entries for the one callout
+function reputation(sec, intel, kind, wildcards = false) {
+  if (!sec && !intel) return { summary: [], details: [], items: [] };
   const domains = uniq([...(sec?.rows ?? []), ...(intel?.rows ?? [])].map((r) => r.domain));
+  const f = new Map(domains.map((d) => [d, flags(d, sec, intel)]));
+
+  // --- one line per domain: what flags it, what is clean, what didn't answer
+  const summary = ["**Reputation**", ""];
+  for (const d of domains) {
+    const s = sec?.rows.find((x) => x.domain === d);
+    const i = intel?.rows.find((x) => x.domain === d);
+    const hit = [];
+    const clean = [];
+    const open = [];
+    let gone = false;
+    if (sec) {
+      const dnsClean = [];
+      SEC_RESOLVERS.forEach((v, n) => {
+        const st = s?.results[n];
+        if (!st) open.push(v.name);
+        else if (st.state === "blocked") hit.push(`**${v.name}**${st.reason ? ` (${st.reason})` : ""}`);
+        else if (st.state === "ok" || st.state === "nx") dnsClean.push(v.name);
+        else open.push(v.name);
+      });
+      gone = Boolean(s) && s.results.every((x) => x.state === "nx");
+      if (gone) {
+        // nothing to block or flag at the resolvers, the name simply doesn't resolve
+      } else if (dnsClean.length === SEC_RESOLVERS.length) clean.push(`${SEC_RESOLVERS.length} DNS resolvers`);
+      else clean.push(...dnsClean);
+    }
+    if (intel?.useVt) {
+      const v = i?.vt;
+      if (v?.state === "hit") hit.push(`**VirusTotal** (${v.mal}/${v.total}${v.sus ? `, +${v.sus} suspicious` : ""})`);
+      else if (v?.state === "warn") hit.push(`**VirusTotal** (${v.sus} suspicious)`);
+      else if (v?.state === "clean" || v?.state === "unknown") clean.push("VirusTotal");
+      else if (v || domains.indexOf(d) < VT_MAX) open.push("VirusTotal");
+    }
+    if (intel?.useAbuse) {
+      const u = i?.urlhaus;
+      if (u?.state === "hit") hit.push(`**URLhaus** (${[u.count ? `${u.count} URL${u.count === 1 ? "" : "s"}` : "", u.dbl ? "Spamhaus DBL" : ""].filter(Boolean).join(", ")})`);
+      else if (u?.state === "clean") clean.push("URLhaus");
+      else open.push("URLhaus");
+      const t = i?.threatfox;
+      if (t?.state === "hit") hit.push(`**ThreatFox** (${t.families.length ? t.families.join(", ") : `${t.count} IOC${t.count === 1 ? "" : "s"}`})`);
+      else if (t?.state === "clean") clean.push("ThreatFox");
+      else open.push("ThreatFox");
+    }
+    if (intel?.useNetapi) {
+      const n = i?.netapi;
+      if (n?.state === "hit") hit.push(`**NetAPI** (${[n.type || "listed", n.matched ? `via ${n.matched}` : ""].filter(Boolean).join(", ")})`);
+      else if (n?.state === "past" || n?.state === "clean") clean.push(n.state === "past" ? "NetAPI (listed earlier)" : "NetAPI");
+      else if (n || domains.indexOf(d) < NETAPI_MAX) open.push("NetAPI");
+    }
+    const parts = [];
+    if (gone) parts.push("➖ domain does not exist");
+    if (hit.length) parts.push(`⛔ ${hit.join(", ")}`);
+    if (clean.length) parts.push(hit.length || open.length || gone ? `✅ clean on ${clean.join(", ")}` : "✅ clean on all checks");
+    if (open.length) parts.push(`❔ no result from ${open.join(", ")}`);
+    summary.push(`- ${code(d)} · ${parts.join(" · ")}`);
+  }
+  if (wildcards) summary.push("", "<sub>Wildcards are checked as their base domain (*.example.com as example.com).</sub>");
+  summary.push("");
+
+  // --- full table, collapsed
   const icon = { ok: "✅", blocked: "⛔", nx: "➖", error: "❔" };
   const heads = [
     ...(sec ? SEC_RESOLVERS.map((r) => r.name) : []),
@@ -797,6 +849,30 @@ function secSection(sec, intel, kind, wildcards = false) {
     const intelRow = intel?.rows.find((x) => x.domain === d);
     return `| ${[code(d), ...dns, ...(intel ? intelCells(intelRow, intel) : [])].map(cell).join(" | ")} |`;
   });
+  const legend = ["⛔ blocked or flagged · ✅ clean · ➖ domain does not exist or is not known · ❔ no answer · ⏭ skipped"];
+  if (intel?.useVt) legend.push("VirusTotal shows malicious verdicts out of all engines");
+  if (intel?.useAbuse) legend.push("ThreatFox only covers the last 6 months");
+  if (intel?.useNetapi) legend.push("NetAPI ⚠️ means listed earlier, compromised domain data by NetAPI (CC BY 4.0)");
+  if (intel?.useNetapi && intel.netapiLimited) legend.push(`NetAPI checked the first ${NETAPI_MAX} domains`);
+  if (sec && sec.rows.length < sec.total) legend.push(`security DNS checked ${sec.rows.length} of ${sec.total} domains`);
+  if (intel?.useVt && intel.vtLimited) legend.push(`VirusTotal checked the first ${VT_MAX} domains, the free API allows 4 lookups per minute`);
+  const details = [
+    "<details><summary>Reputation details</summary>",
+    "",
+    `| Domain | ${heads.join(" | ")} |`,
+    `|${" --- |".repeat(heads.length + 1)}`,
+    ...rows,
+    "",
+    `<sub>${legend.join(". ")}.</sub>`,
+    "",
+    // links for a manual check of every domain (flagged domains of allowlist requests also have them in the callout)
+    "**Check yourself**", "", ...domains.slice(0, DETAIL_MAX).map((d) => secLinks(d, f.get(d), kind)), "",
+    "</details>",
+    "",
+  ];
+
+  // --- callout entries
+  const items = [];
   // VirusTotal rows past VT_MAX are skipped on purpose, the legend explains that, so they don't count here
   const missing = (r, i) => {
     if (intel.useVt && i < VT_MAX && (!r.vt || ["error", "skipped"].includes(r.vt.state))) return true;
@@ -807,46 +883,46 @@ function secSection(sec, intel, kind, wildcards = false) {
     (sec && (sec.rows.length < sec.total || sec.rows.some((r) => r.results.some((x) => x.state === "error")))) ||
     (intel && intel.rows.some((r, i) => missing(r, i)));
   if (incomplete) warn("some reputation checks didn't return a result, re-run the workflow later for a complete picture");
-  const legend = ["⛔ blocked or flagged · ✅ clean · ➖ unknown domain · ❔ no answer · ⏭ skipped"];
-  if (wildcards) legend.push("Wildcards are checked as their base domain (*.example.com as example.com)");
-  if (intel?.useVt) legend.push("VirusTotal shows malicious verdicts out of all engines");
-  if (intel?.useAbuse) legend.push("ThreatFox only covers the last 6 months");
-  if (intel?.useNetapi) legend.push("NetAPI ⚠️ means listed earlier, compromised domain data by NetAPI (CC BY 4.0)");
-  if (intel?.useNetapi && intel.netapiLimited) legend.push(`NetAPI checked the first ${NETAPI_MAX} domains`);
-  if (sec && sec.rows.length < sec.total) legend.push(`security DNS checked ${sec.rows.length} of ${sec.total} domains`);
-  if (intel?.useVt && intel.vtLimited) legend.push(`VirusTotal checked the first ${VT_MAX} domains, the free API allows 4 lookups per minute`);
-  const out = [
-    "#### Reputation",
-    "",
-    `| Domain | ${heads.join(" | ")} |`,
-    `|${" --- |".repeat(heads.length + 1)}`,
-    ...rows,
-    "",
-    `<sub>${legend.join(". ")}.</sub>`,
-    "",
-    ...(incomplete ? ["_Some checks didn't return a result (❔ ⏭), so this picture may be incomplete._", ""] : []),
-  ];
-  const f = new Map(domains.map((d) => [d, flags(d, sec, intel)]));
+
   if (kind === "allow") {
-    // allowlist: the reporter has to clear blocks and flags with the vendors first
+    // allowlist: blocked by security DNS or flagged on VirusTotal, the site owner has to clear it with the vendors first
     const dnsHits = domains.filter((d) => f.get(d).dns.length);
     const vtHits = domains.filter((d) => f.get(d).vt);
-    if (!dnsHits.length && !vtHits.length) return out;
-    out.push("> [!CAUTION]", ...findingLines(domains, f, false));
-    out.push(
-      // most reporters are users, not site owners, only the owner can get a vendor block lifted
-      "> If you run this site, please ask the vendors to review and remove the block or flag (links below), then comment here once it's gone. If you don't, the best way forward is to let the site owner know, only they can get it lifted.",
-      ">",
-      ...uniq([...dnsHits, ...vtHits]).map((d) => `> ${secLinks(d, f.get(d))}`),
-      "",
-    );
-    return out;
+    if (dnsHits.length || vtHits.length) {
+      items.push({
+        level: 3,
+        lines: [
+          ...findingLines(domains, f),
+          // most reporters are users, not site owners, only the owner can get a vendor block lifted
+          "If you run this site, please ask the vendors to review and remove the block or flag (links below), then comment here once it's gone. If you don't, the best way forward is to let the site owner know, only they can get it lifted.",
+          "",
+          ...uniq([...dnsHits, ...vtHits]).map((d) => secLinks(d, f.get(d))),
+        ],
+      });
+    }
+  } else {
+    // denylist: any hit backs up the request
+    const backed = domains
+      .map((d) => {
+        const x = f.get(d);
+        const src = [...x.dns.map((v) => v.name), ...(x.vt ? ["VirusTotal"] : []), ...(x.urlhaus ? ["URLhaus"] : []), ...(x.threatfox ? ["ThreatFox"] : []), ...(x.netapi ? ["NetAPI"] : [])];
+        return src.length ? `${code(d)} (${src.join(", ")})` : null;
+      })
+      .filter(Boolean);
+    if (backed.length) items.push({ level: 1, lines: [`**Backed up by reputation checks:** ${backed.join(", ")}`] });
   }
-  // denylist: any hit backs up the request, the links help with the review
-  const findings = findingLines(domains, f, true);
-  if (findings.length) out.push("> [!NOTE]", "> These findings back up this request:", ">", ...findings.slice(0, -1), "");
-  out.push("<details><summary>Reputation checks</summary>", "", ...domains.slice(0, DETAIL_MAX).map((d) => secLinks(d, f.get(d), "deny")), "", "</details>", "");
-  return out;
+  if (incomplete) items.push({ level: 1, lines: ["Some reputation checks didn't return a result (❔), so this picture may be incomplete."] });
+  return { summary, details, items };
+}
+
+// all hints in one callout, its type follows the most serious entry (1 note, 2 warning, 3 caution)
+function callout(items) {
+  if (!items.length) return [];
+  const level = Math.max(...items.map((x) => x.level));
+  const type = { 1: "NOTE", 2: "WARNING", 3: "CAUTION" }[level];
+  const sorted = [...items].sort((a, b) => b.level - a.level); // most serious first, sort is stable
+  const lines = sorted.flatMap((x, n) => [...(n ? [""] : []), ...x.lines]);
+  return [`> [!${type}]`, ...lines.map((l) => (l ? `> ${l}` : ">")), ""];
 }
 
 const VT_LABEL = "flagged-by-security-vendor";
@@ -854,8 +930,10 @@ const VT_COLOR = "ff8c00";
 
 // which labels the checks call for; on = should be set, sure = the check was complete,
 // a label is only removed after a complete check, a timeout or a used up quota must not drop it
-function labelStates(sec, intel) {
+function labelStates(sec, intel, nl = null) {
   const out = [];
+  // allowlist requests only: set when no requested domain is on the lists, removed only after a complete lookup
+  if (nl) out.push({ name: NL_LABEL, color: NL_COLOR, description: "None of the requested domains is on the HaGeZi lists", on: nl.all, sure: nl.complete });
   if (sec) out.push({ name: SEC_LABEL, color: SEC_COLOR, description: "Blocked by at least one security DNS resolver", on: sec.blocked, sure: sec.complete });
   // VirusTotal (malicious verdict) and NetAPI (listed right now) both count as a vendor flag
   if (intel?.useVt || intel?.useNetapi) {
@@ -912,10 +990,49 @@ function analyse(r, lists) {
   };
 }
 
-function shortList(labels) {
-  if (labels.length === 0) return "—";
-  const head = labels.slice(0, SUMMARY_LISTS).join(", ");
-  return labels.length > SUMMARY_LISTS ? `${head} +${labels.length - SUMMARY_LISTS} more` : head;
+// allowlist requests: requested domains that no HaGeZi list blocks, NRD/DGA lists included
+const NL_LABEL = "not-listed";
+const NL_COLOR = "bfbfbf";
+function notListed(data) {
+  const rows = data.results.map((r) => [r.display, analyse(r, data.lists)]);
+  const free = rows.filter(([, a]) => a.blockedBy.length === 0).map(([d]) => d);
+  return { free, all: rows.length > 0 && free.length === rows.length, complete: !(data.partial || data.failed.size || data.missing.size) };
+}
+
+function notListedItem(nl) {
+  if (!nl?.free.length) return null;
+  const incomplete = "";
+  if (nl.all) {
+    return {
+      level: 1,
+      lines: [`**Not on the HaGeZi lists:** ${nl.free.length === 1 ? "the requested domain isn't" : "none of the requested domains are"} blocked by the current HaGeZi lists. The block most likely comes from another blocklist, a browser add-on or an outdated list version in your setup. The query log of your DNS filter usually shows which list blocked it.${incomplete}`],
+    };
+  }
+  return {
+    level: 1,
+    lines: [`**Not on the HaGeZi lists:** ${nl.free.map(code).join(", ")}. ${nl.free.length === 1 ? "This domain isn't" : "These domains aren't"} blocked by the current HaGeZi lists, so there is nothing to unblock here.${incomplete}`],
+  };
+}
+
+// "TIF - Full", "TIF - Medium" -> **TIF** (Full, Medium); "Multi PRO", "Multi ULTIMATE" -> **Multi** (PRO, ULTIMATE);
+// more than two lists of one family are counted instead of listed
+function groupLists(labels) {
+  const fams = new Map();
+  for (const l of labels) {
+    const name = plain(l, 60);
+    const m = name.match(/^(.+?) - (.+)$/) ?? name.match(/^(Multi) (.+)$/);
+    const fam = m ? m[1] : name;
+    if (!fams.has(fam)) fams.set(fam, []);
+    fams.get(fam).push(m ? m[2] : null);
+  }
+  const parts = [...fams.entries()].map(([fam, vs]) => {
+    const named = vs.filter(Boolean);
+    if (!named.length) return `**${fam}**`;
+    if (vs.length <= 2 && named.length === vs.length) return `**${fam}** (${named.join(", ")})`;
+    return `**${fam}** (${vs.length} lists)`;
+  });
+  if (parts.length === 0) return "—";
+  return parts.length > SUMMARY_LISTS ? `${parts.slice(0, SUMMARY_LISTS).join(" · ")} · +${parts.length - SUMMARY_LISTS} more` : parts.join(" · ");
 }
 
 function statusText(s) {
@@ -970,11 +1087,6 @@ function regLine(x) {
   if (hold.length) parts.push(`status ${hold.join(", ")}`);
   const fresh = x.registered && now() - x.registered < NEW_DAYS * 86400 ? " ⚠️ newly registered" : "";
   return `**Registration** (${code(name)}): ${parts.join(", ")}${fresh}`;
-}
-
-function regCell(x) {
-  if (!x?.registered) return "—";
-  return day(x.registered) + (now() - x.registered < NEW_DAYS * 86400 ? " ⚠️" : "");
 }
 
 function ruleRows(r, lists) {
@@ -1036,59 +1148,83 @@ function render(ctx, mode) {
   const counts = {};
   for (const [, a] of analysed) counts[a.status] = (counts[a.status] ?? 0) + 1;
   const updated = Math.max(0, ...Object.values(data.lists).map((l) => l.updated ?? 0));
-  const out = [
-    `${MARKER} v1 key=${key} -->`,
-    "### listseek lookup",
-    "",
-    `Automated check of the ${results.length === 1 ? "requested domain" : `${results.length} requested domains`} against the current HaGeZi lists via [listseek](${lookupUrl(results.map((r) => r.display))}). It is meant to help with triage and does not decide on this ${kind === "allow" ? "allowlist" : "denylist"} request.`,
-    "",
-    Object.entries(counts).map(([s, n]) => `**${statusName(s)}:** ${n}`).join(" · "),
-    `Searched ${data.queried} lists including NRD/DGA${updated ? ` · lists last synced ${stamp(updated)}` : ""}`,
-    "",
+
+  // a) one short head line
+  const head = [
+    ...Object.entries(counts).map(([s, n]) => `**${statusName(s)}:** ${n}`),
+    `${data.queried} lists searched incl. NRD/DGA`,
+    ...(updated ? [`synced ${stamp(updated)}`] : []),
   ];
-  const warnings = [];
-  if (total > checked) warnings.push(`Only the first ${checked} of ${total} domains were checked.`);
-  if (data.partial || data.failed.size || data.missing.size)
-    warnings.push(`The lookup is incomplete${data.failed.size + data.missing.size ? ` (${data.failed.size + data.missing.size} lists could not be searched)` : ""}; some hits may be missing.`);
-  if (data.stale) warnings.push(`${data.stale} list index${data.stale === 1 ? " is" : "es are"} being rebuilt, results may lag behind the latest list update.`);
-  if (data.invalid) warnings.push(`listseek ignored ${data.invalid === 1 ? "1 entry that is not a valid domain" : `${data.invalid} entries that are not valid domains`}.`);
-  if (warnings.length) out.push("> [!WARNING]", ...warnings.map((w) => `> ${w}`), "");
+  const out = [`${MARKER} v1 key=${key} -->`, "### Domain check", "", head.join(" · "), ""];
+
+  // b) summary table: empty columns dropped, reported lists in the status, new registrations at the domain
   const mapped = ctx.reported.filter((n) => REPORTED[lc(n)]);
-  const extra = [];
-  if (mapped.length) extra.push(kind === "allow" ? "Blocked in reported lists" : "Blocked in lists in use");
-  if (regs) extra.push("Registered");
+  const anyAllow = analysed.some(([, a]) => a.allowedBy.length);
+  const isNew = (r) => {
+    const x = regs?.get(r.id);
+    return Boolean(x?.registered) && now() - x.registered < NEW_DAYS * 86400;
+  };
+  const statusCell = (r, a) => {
+    let t = statusText(a.status);
+    if (mapped.length) {
+      const hits = mapped.filter((n) => reportedState(r, n).blocks);
+      const what = kind === "allow" ? "the reported lists" : "your lists";
+      if (hits.length) t += ` · ✓ in ${what}`;
+      else if (a.blockedBy.length) t += ` · not in ${what}`;
+    }
+    return t;
+  };
   out.push(
-    `| ${["Domain", "Status", "Blocked by", "Allow rules", ...extra].join(" | ")} |`,
-    `|${" --- |".repeat(4 + extra.length)}`,
+    `| ${["Domain", "Status", "Blocked by", ...(anyAllow ? ["Allow rules"] : [])].join(" | ")} |`,
+    `|${" --- |".repeat(anyAllow ? 4 : 3)}`,
     ...analysed.map(([r, a]) => {
-      const cols = [code(r.display) + (r.lookalike ? " ⚠️" : ""), statusText(a.status), shortList(a.blockedBy), shortList(a.allowedBy)];
-      if (mapped.length) {
-        const hits = mapped.filter((n) => reportedState(r, n).blocks).map((n) => plain(n, 60));
-        cols.push(hits.length ? hits.join(", ") : "none");
-      }
-      if (regs) cols.push(regCell(regs.get(r.id)));
+      const dom = code(r.display) + (r.lookalike ? " ⚠️ look-alike" : "") + (isNew(r) ? " ⚠️ newly registered" : "");
+      const cols = [dom, statusCell(r, a), groupLists(a.blockedBy), ...(anyAllow ? [groupLists(a.allowedBy)] : [])];
       return `| ${cols.map(cell).join(" | ")} |`;
     }),
     "",
   );
-  out.push(...secSection(ctx.sec, ctx.intel, kind, ctx.wildcards));
+
+  // c) reputation as one line per domain, the full table goes into the details
+  const rep = reputation(ctx.sec, ctx.intel, kind, ctx.wildcards);
+  out.push(...rep.summary);
+
+  // d) one callout for everything that needs attention
+  const items = [];
+  const warnings = [];
+  if (total > checked) warnings.push(`Only the first ${checked} of ${total} domains were checked.`);
+  if (data.partial || data.failed.size || data.missing.size)
+    warnings.push(`The lookup is incomplete${data.failed.size + data.missing.size ? ` (${data.failed.size + data.missing.size} lists could not be searched)` : ""}, some hits may be missing.`);
+  if (data.stale) warnings.push(`${data.stale} list index${data.stale === 1 ? " is" : "es are"} being rebuilt, results may lag behind the latest list update.`);
+  if (data.invalid) warnings.push(`listseek ignored ${data.invalid === 1 ? "1 entry that is not a valid domain" : `${data.invalid} entries that are not valid domains`}.`);
+  if (warnings.length) items.push({ level: 2, lines: [`**Lookup:** ${warnings.join(" ")}`] });
+  if (kind === "allow") {
+    const nl = notListedItem(ctx.notListed);
+    if (nl) items.push(nl);
+  }
+  items.push(...rep.items);
+  out.push(...callout(items));
+
+  // details, all collapsed
+  out.push(...rep.details);
   if (mode === "full" && results.length <= DETAIL_MAX) {
-    // always collapsed, the summary table above already says where a domain is blocked
     const dctx = { ...ctx, lists: data.lists, collapse: true };
     for (const [r, a] of analysed) out.push(...domainBlock(r, a, dctx, regs?.get(r.id), false));
   }
-  out.push(`<sub>Checked ${stamp(now())}. This comment is updated when the domain list of the issue is edited.</sub>`);
+  out.push(
+    `<sub>Automated triage via [listseek](${lookupUrl(results.map((r) => r.display))}), it doesn't decide on this ${kind === "allow" ? "allowlist" : "denylist"} request. Checked ${stamp(now())}, updated when the domain list changes.</sub>`,
+  );
   return out.join("\n");
 }
 
 function emptyComment(kind, key) {
   return [
     `${MARKER} v1 key=${key} -->`,
-    "### listseek lookup",
+    "### Domain check",
     "",
     `No domains were found in the domain field of this ${kind === "allow" ? "allowlist" : "denylist"} request. Please list the domains one per line, for example \`ads.example.com\`.`,
     "",
-    `<sub>Checked ${stamp(now())}. This comment is updated when the domain list of the issue is edited.</sub>`,
+    `<sub>Checked ${stamp(now())}, updated when the domain list changes.</sub>`,
   ].join("\n");
 }
 
@@ -1124,6 +1260,7 @@ async function main() {
   let body;
   let sec = null;
   let intel = null;
+  let nl = null;
   if (domains.length === 0) {
     if (event.action === "edited" && !existing) return log("no domains, skipped");
     body = emptyComment(kind, key);
@@ -1145,11 +1282,12 @@ async function main() {
         threatIntel(use).catch((e) => warn(`threat intel failed: ${e.message}`) ?? null),
       ]);
     }
+    if (kind === "allow" && data.results.length) nl = notListed(data);
     if (data.results.length === 0) {
       body = emptyComment(kind, key);
     } else {
       const regs = await registrations(data.results);
-      const ctx = { kind, reported, data, regs, sec, intel, wildcards: use.some((d) => d.startsWith("*.")), total: domains.length, checked: use.length, key };
+      const ctx = { kind, reported, data, regs, sec, intel, notListed: nl, wildcards: use.some((d) => d.startsWith("*.")), total: domains.length, checked: use.length, key };
       body = render(ctx, "full");
       if (body.length > COMMENT_LIMIT) body = render(ctx, "table");
       if (body.length > COMMENT_LIMIT) {
@@ -1163,7 +1301,7 @@ async function main() {
   if (DRY) {
     if (process.env.DRY_OUT) await writeFile(process.env.DRY_OUT, body);
     else log(body);
-    for (const st of labelStates(sec, intel)) log(`dry run: label ${st.name} ${st.on ? "would be set" : st.sure ? "would be removed if present" : "unchanged (incomplete check)"}`);
+    for (const st of labelStates(sec, intel, nl)) log(`dry run: label ${st.name} ${st.on ? "would be set" : st.sure ? "would be removed if present" : "unchanged (incomplete check)"}`);
     return log(`dry run: ${existing ? "would update comment " + existing.id : "would create comment"} on #${issue.number}`);
   }
   if (existing) {
@@ -1173,7 +1311,7 @@ async function main() {
     const c = await gh("POST", `/repos/${repo}/issues/${issue.number}/comments`, { body });
     log(`created comment ${c.id} on #${issue.number}`);
   }
-  const labels = labelStates(sec, intel);
+  const labels = labelStates(sec, intel, nl);
   if (labels.length) {
     try {
       await syncLabels(repo, issue, labels);
@@ -1181,7 +1319,6 @@ async function main() {
       warn(`label update failed: ${e.message}`);
     }
   }
-
 }
 
 main().catch((e) => {
