@@ -40,12 +40,12 @@ jobs:
             // ---------- settings ----------
             const MARKER = '<!-- related-issues-bot -->';
             const MAX_DOMAINS = 25;           // domains taken from one issue
-            const MAX_QUERIES = 40;           // search API allows 30 requests/min
+            const MAX_QUERIES = 40;           // searches per run, domains and their parents together
             const MAX_PER_TERM = 10;          // issues listed per domain
             const MAX_COMMENT_FETCHES = 40;   // protects the REST budget (1000 req/h for GITHUB_TOKEN)
             const SEARCH_PARENT = true;       // also search the parent domain (sub.example.com -> example.com)
             const POST_IF_EMPTY = false;      // post a comment even if nothing was found
-            const QUERY_DELAY_MS = 2200;      // keeps us under the search rate limit
+            const QUERY_DELAY_MS = 2200;      // the search API allows 30 requests per minute
             const DEADLINE = Date.now() + 7 * 60 * 1000; // stop searching in time, the job timeout is 10 min
             const IGNORE = new Set(['example.com', 'example.org', 'example.net', 'a.example.org', 'a.b.example.net']);
             // second-level labels that form a public suffix with a 2-letter TLD (co.uk, com.au, ...)
@@ -57,6 +57,11 @@ jobs:
               'weebly.com', 'azurewebsites.net', 'cloudfront.net', 'amazonaws.com', 'appspot.com',
               'r2.dev', 'replit.app', 'fly.dev', 'surge.sh', 'ngrok.io', 'ngrok-free.app',
             ]);
+            const SKIP = new Set(['0.0.0.0', '127.0.0.1', '255.255.255.255']); // hosts file leftovers
+            const IPV4 = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
+            const sleep = ms => new Promise(r => setTimeout(r, ms));
+            const esc = s => s.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&');
+            const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
             const { owner, repo } = context.repo;
             let issue = context.payload.issue;
@@ -66,12 +71,8 @@ jobs:
               issue = (await github.rest.issues.get({ owner, repo, issue_number: n })).data;
               if (issue.pull_request) { core.info('That is a pull request, skipped.'); return; }
             }
-            const SKIP = new Set(['0.0.0.0', '127.0.0.1', '255.255.255.255']);
-            const IPV4 = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
-            const sleep = ms => new Promise(r => setTimeout(r, ms));
-            const esc = s => s.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&');
 
-            // ---------- 0. undo defanging ----------
+            // ---------- undo defanging ----------
             // evil[.]com, evil(.)com, evil{.}com, evil[dot]com, evil\.com, hxxps[:]//evil[.]com
             function refang(t) {
               return (t || '')
@@ -83,7 +84,7 @@ jobs:
                 .replace(/\[\s*\/\s*\]/g, '/');
             }
 
-            // ---------- 1. pull domains out of the form field ----------
+            // ---------- pull domains out of the form field ----------
             // Works for both templates:
             //   "### Which domain(s) need to be unblocked?"
             //   "### Which domain(s) should be blocked?"
@@ -157,7 +158,7 @@ jobs:
               return reCache.get(term).test(refang(text));
             }
 
-            // ---------- 2. helpers for the API ----------
+            // ---------- API helpers ----------
             function isRateLimit(e) {
               if (e.status === 429) return true;
               if (e.status !== 403) return false;
@@ -208,7 +209,7 @@ jobs:
             }
 
             // The search is fuzzy, so every hit gets double-checked against title, body and comments.
-            // Bot comments are ignored (this one and the listseek lookup), otherwise issues would
+            // Bot comments are ignored (this one and the domain check), otherwise issues would
             // match via CNAME chains or rule lists the bots posted, not via what people wrote.
             async function whereMentioned(item, term) {
               const where = [];
@@ -239,7 +240,7 @@ jobs:
               }
             }
 
-            // ---------- 3. run ----------
+            // ---------- search ----------
             let domains = extractDomains(issue.body);
             if (domains === null) { core.info('No domain field in this issue, nothing to do.'); return; }
 
@@ -268,12 +269,12 @@ jobs:
               const found = [];
               for (const it of items) {
                 if (it.number === issue.number || it.pull_request) continue;
-                if (Date.now() > DEADLINE) break;
+                if (Date.now() > DEADLINE) { timedOut = runQueries.length - i; break; }
                 const where = await whereMentioned(it, q.term);
                 if (where.length) found.push({ item: it, where });
               }
               hits.set(q.term, found);
-              core.info(`${q.term}: ${found.length} related issue(s)`);
+              core.info(`${q.term}: ${plural(found.length, 'related issue')}`);
             }
 
             // an issue already listed under an exact domain is not repeated under the parent
@@ -288,7 +289,7 @@ jobs:
             const total = new Set([...hits.values()].flat().map(h => h.item.number)).size;
             const existing = await findOwnComment();
 
-            // ---------- 4. build the comment ----------
+            // ---------- build the comment ----------
             const badge = it => it.state === 'open' ? '🟢 open'
               : it.state_reason === 'not_planned' ? '⚪ closed (not planned)'
               : '🟣 closed (completed)';
@@ -307,17 +308,19 @@ jobs:
               `https://github.com/${owner}/${repo}/issues?q=${encodeURIComponent(`is:issue "${term}"`)}`;
 
             const notes = [];
+            const skipped = queries.length - runQueries.length;
+            const these = domains.length === 1 ? 'this domain' : 'these domains';
             if (truncated) notes.push(`Only the first ${MAX_DOMAINS} domains were checked.`);
-            if (queries.length > runQueries.length) notes.push(`Search limit reached, ${queries.length - runQueries.length} lookup(s) skipped.`);
-            if (timedOut) notes.push(`Time limit reached, ${timedOut} lookup(s) skipped.`);
-            if (failedQueries) notes.push(`${failedQueries} search(es) failed, the list might be incomplete.`);
-            if (commentFetches >= MAX_COMMENT_FETCHES) notes.push('Not all comments of the found issues were checked.');
+            if (queries.length > runQueries.length) notes.push(`Search limit reached, ${skipped === 1 ? '1 search was' : `${skipped} searches were`} skipped.`);
+            if (timedOut) notes.push('Time limit reached, so the list may be incomplete.');
+            if (failedQueries) notes.push(`${failedQueries === 1 ? '1 search' : `${failedQueries} searches`} failed, so the list may be incomplete.`);
+            if (commentFetches >= MAX_COMMENT_FETCHES) notes.push('Not every comment of the found issues was checked.');
             const noteBlock = notes.length ? `\n\n> [!NOTE]\n> ${notes.join(' ')}` : '';
 
             if (total === 0) {
               // nothing found: only touch the issue if we commented before (or POST_IF_EMPTY is on)
               if (existing || (POST_IF_EMPTY && domains.length)) {
-                await writeComment(existing, `${MARKER}\n### 🔗 Related issues\n\nNo earlier issues found for the domain(s) in this request.${noteBlock}`);
+                await writeComment(existing, `${MARKER}\n### Related issues\n\nNo earlier issues mention ${these}.${noteBlock}`);
               } else {
                 core.info('Nothing found, no comment posted.');
               }
@@ -326,9 +329,9 @@ jobs:
 
             const lines = [
               MARKER,
-              '### 🔗 Related issues',
+              '### Related issues',
               '',
-              `Found ${total} earlier issue${total === 1 ? '' : 's'} mentioning the same domain(s). Worth a quick look, the domain might have been handled or declined before.`,
+              `${total === 1 ? '1 earlier issue mentions' : `${total} earlier issues mention`} ${these}. Worth a quick look, the request may have been handled or declined before.`,
               '',
             ];
 
@@ -339,7 +342,7 @@ jobs:
               lines.push(`**\`${q.term}\`**${label}`);
               for (const { item, where } of found.slice(0, MAX_PER_TERM)) {
                 const labels = (item.labels || []).map(l => `\`${l.name}\``).join(' ');
-                lines.push(`- [#${item.number}](${item.html_url}) ${cleanTitle(item.title)} · ${badge(item)}${labels ? ' · ' + labels : ''} · _${where.join(', ')}_`);
+                lines.push(`- [#${item.number}](${item.html_url}) ${cleanTitle(item.title)} · ${badge(item)}${labels ? ' · ' + labels : ''} · in ${where.join(', ')}`);
               }
               if (found.length > MAX_PER_TERM) {
                 lines.push(`- ...and ${found.length - MAX_PER_TERM} more, [see all](${searchUrl(q.term)})`);
@@ -347,6 +350,8 @@ jobs:
               lines.push('');
             }
 
-            lines.push('<sub>This comment updates itself when the issue gets edited.</sub>' + noteBlock);
+            // notes go above the footer, the footer stays the last line
+            if (notes.length) lines.push('> [!NOTE]', `> ${notes.join(' ')}`, '');
+            lines.push('<sub>Automated search of earlier issues, updated when the issue is edited.</sub>');
 
             await writeComment(existing, lines.join('\n'));
