@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796526900 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796598900 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's DynDNS - guards against dynamic DNS abuse!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 06 Dec 2026 03:15 UTC
-; Version: 2026.1206.0315.49
+; Last modified: 06 Dec 2026 23:15 UTC
+; Version: 2026.1206.2315.36
 ; Syntax: RPZ
-; Number of entries: 3894
+; Number of entries: 3892
 ;
 120v.ac CNAME .
 *.120v.ac CNAME .
@@ -1254,8 +1254,6 @@ knabrub.com CNAME .
 *.knabrub.com CNAME .
 kozow.com CNAME .
 *.kozow.com CNAME .
-kvrddns.com CNAME .
-*.kvrddns.com CNAME .
 labradapr.com CNAME .
 *.labradapr.com CNAME .
 laketahoesue.com CNAME .
