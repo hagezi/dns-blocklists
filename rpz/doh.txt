@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796512560 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796526900 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 05 Dec 2026 23:16 UTC
-; Version: 2026.1205.2316.08
+; Last modified: 06 Dec 2026 03:15 UTC
+; Version: 2026.1206.0315.54
 ; Syntax: RPZ
-; Number of entries: 7258
+; Number of entries: 7256
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -1629,8 +1629,6 @@ dns.p55k.com CNAME .
 *.dns.p55k.com CNAME .
 dns.pacificmonster.com CNAME .
 *.dns.pacificmonster.com CNAME .
-pashagame456.com CNAME .
-*.pashagame456.com CNAME .
 dns.paxavemedia.com CNAME .
 *.dns.paxavemedia.com CNAME .
 dns.periactes.com CNAME .
@@ -5307,6 +5305,8 @@ dart.kpsn.org CNAME .
 *.dart.kpsn.org CNAME .
 pips.kpsn.org CNAME .
 *.pips.kpsn.org CNAME .
+doh.libredns.org CNAME .
+*.doh.libredns.org CNAME .
 doh.dns1.lonet.org CNAME .
 *.doh.dns1.lonet.org CNAME .
 doh.phdns1.lonet.org CNAME .
@@ -6353,8 +6353,6 @@ dns.labnekotest.site CNAME .
 *.dns.labnekotest.site CNAME .
 doh.mochou.site CNAME .
 *.doh.mochou.site CNAME .
-s1.s2.shahramv1.site CNAME .
-*.s1.s2.shahramv1.site CNAME .
 agha.sunryu.site CNAME .
 *.agha.sunryu.site CNAME .
 vtcuong.site CNAME .

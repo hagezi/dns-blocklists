@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796482680 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796525820 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Badware Hoster - guards against malicious hosting services!
@@ -11,10 +11,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 05 Dec 2026 14:58 UTC
-; Version: 2026.1205.1458.28
+; Last modified: 06 Dec 2026 02:57 UTC
+; Version: 2026.1206.0257.44
 ; Syntax: RPZ
-; Number of entries: 2822
+; Number of entries: 2826
 ;
 come.ac CNAME .
 *.come.ac CNAME .
@@ -956,6 +956,8 @@ somee.com CNAME .
 *.somee.com CNAME .
 spruz.com CNAME .
 *.spruz.com CNAME .
+stormhoster.com CNAME .
+*.stormhoster.com CNAME .
 stormloader.com CNAME .
 *.stormloader.com CNAME .
 stormpages.com CNAME .
@@ -974,6 +976,8 @@ tinyupload.com CNAME .
 *.tinyupload.com CNAME .
 top8.com CNAME .
 *.top8.com CNAME .
+trackfinanceworld.com CNAME .
+*.trackfinanceworld.com CNAME .
 tribalpages.com CNAME .
 *.tribalpages.com CNAME .
 tripod.com CNAME .
