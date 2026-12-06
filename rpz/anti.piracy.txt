@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796545320 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796569980 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Anti-Piracy - blocks piracy sites!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 06 Dec 2026 08:22 UTC
-; Version: 2026.1206.0822.20
+; Last modified: 06 Dec 2026 15:13 UTC
+; Version: 2026.1206.1513.07
 ; Syntax: RPZ
-; Number of entries: 128014
+; Number of entries: 128052
 ;
 futemax.abogado CNAME .
 *.futemax.abogado CNAME .
@@ -284,6 +284,8 @@ allstreaming.app CNAME .
 *.allstreaming.app CNAME .
 animefire.app CNAME .
 *.animefire.app CNAME .
+animeunity.app CNAME .
+*.animeunity.app CNAME .
 audiobookbay.app CNAME .
 *.audiobookbay.app CNAME .
 azmovies.app CNAME .
@@ -2272,6 +2274,10 @@ lordfilme.beer CNAME .
 *.lordfilme.beer CNAME .
 lordfilmlune.beer CNAME .
 *.lordfilmlune.beer CNAME .
+lordfilmnyxen.beer CNAME .
+*.lordfilmnyxen.beer CNAME .
+lordfilmoryn.beer CNAME .
+*.lordfilmoryn.beer CNAME .
 lordfilmq.beer CNAME .
 *.lordfilmq.beer CNAME .
 lordfilmru.beer CNAME .
@@ -2532,6 +2538,10 @@ lordfilmdrox.best CNAME .
 *.lordfilmdrox.best CNAME .
 lordfilmkrex.best CNAME .
 *.lordfilmkrex.best CNAME .
+lordfilmnoryx.best CNAME .
+*.lordfilmnoryx.best CNAME .
+lordfilmpyra.best CNAME .
+*.lordfilmpyra.best CNAME .
 lordfilmss.best CNAME .
 *.lordfilmss.best CNAME .
 mamahd.best CNAME .
@@ -18784,6 +18794,8 @@ tracker.0x7c0.com CNAME .
 *.123moviesok.com CNAME .
 123moviesonline4u.com CNAME .
 *.123moviesonline4u.com CNAME .
+123moviesonlines.com CNAME .
+*.123moviesonlines.com CNAME .
 123moviesonly.com CNAME .
 *.123moviesonly.com CNAME .
 123moviesott.com CNAME .
@@ -19418,6 +19430,8 @@ animeflax.com CNAME .
 *.animeflax.com CNAME .
 animeflvnet.com CNAME .
 *.animeflvnet.com CNAME .
+animeforests.com CNAME .
+*.animeforests.com CNAME .
 animegojoo.com CNAME .
 *.animegojoo.com CNAME .
 animegojos.com CNAME .
@@ -24208,6 +24222,8 @@ tracker2.indowebster.com CNAME .
 *.tracker2.indowebster.com CNAME .
 inflact.com CNAME .
 *.inflact.com CNAME .
+infocusstreaming.com CNAME .
+*.infocusstreaming.com CNAME .
 infolinkbd.com CNAME .
 *.infolinkbd.com CNAME .
 infotelematico.com CNAME .
@@ -26862,6 +26878,8 @@ tracker.paradise-tracker.com CNAME .
 *.tracker.paradise-tracker.com CNAME .
 paranetinfo.com CNAME .
 *.paranetinfo.com CNAME .
+pasaportefutbolero.com CNAME .
+*.pasaportefutbolero.com CNAME .
 pasiondefutboll.com CNAME .
 *.pasiondefutboll.com CNAME .
 pasthatpingkeepitpingingpasthatstreamkeepitstreaming.com CNAME .
@@ -28048,6 +28066,8 @@ socolivetvbf.com CNAME .
 *.socolivetvbf.com CNAME .
 socolivetvvnzl.com CNAME .
 *.socolivetvvnzl.com CNAME .
+socolivetvvnzn.com CNAME .
+*.socolivetvvnzn.com CNAME .
 socolivetvzad.com CNAME .
 *.socolivetvzad.com CNAME .
 soft-z.com CNAME .
@@ -28652,6 +28672,8 @@ taraftarium24bjk28.com CNAME .
 *.taraftarium24bjk28.com CNAME .
 taraftarium24bjk31.com CNAME .
 *.taraftarium24bjk31.com CNAME .
+taraftarium24bjk36.com CNAME .
+*.taraftarium24bjk36.com CNAME .
 taraftarium24bjk4.com CNAME .
 *.taraftarium24bjk4.com CNAME .
 taraftarium24fb.com CNAME .
@@ -28668,6 +28690,8 @@ taraftarium24turkiyetv.com CNAME .
 *.taraftarium24turkiyetv.com CNAME .
 taraftarium24xytr.com CNAME .
 *.taraftarium24xytr.com CNAME .
+taraftarium24yayin.com CNAME .
+*.taraftarium24yayin.com CNAME .
 taraftarium60.com CNAME .
 *.taraftarium60.com CNAME .
 taraftariumtv32.com CNAME .
@@ -36668,6 +36692,8 @@ fmovies.gold CNAME .
 *.fmovies.gold CNAME .
 frenchstream.gold CNAME .
 *.frenchstream.gold CNAME .
+megakino.gold CNAME .
+*.megakino.gold CNAME .
 motchill.gold CNAME .
 *.motchill.gold CNAME .
 motchilltv.gold CNAME .
@@ -41372,8 +41398,6 @@ kinox.co.in CNAME .
 *.kinox.co.in CNAME .
 mkvcinema.co.in CNAME .
 *.mkvcinema.co.in CNAME .
-movie2k.co.in CNAME .
-*.movie2k.co.in CNAME .
 movierulz2.co.in CNAME .
 *.movierulz2.co.in CNAME .
 multimovies.co.in CNAME .
@@ -44498,8 +44522,6 @@ lordfilm8re.lat CNAME .
 *.lordfilm8re.lat CNAME .
 lordfilm90d.lat CNAME .
 *.lordfilm90d.lat CNAME .
-lordfilm934.lat CNAME .
-*.lordfilm934.lat CNAME .
 lordfilm96.lat CNAME .
 *.lordfilm96.lat CNAME .
 lordfilm96g.lat CNAME .
@@ -48698,6 +48720,8 @@ lordfilmoqhj.lat CNAME .
 *.lordfilmoqhj.lat CNAME .
 lordfilmoqmg.lat CNAME .
 *.lordfilmoqmg.lat CNAME .
+lordfilmorix.lat CNAME .
+*.lordfilmorix.lat CNAME .
 lordfilmoro.lat CNAME .
 *.lordfilmoro.lat CNAME .
 lordfilmorxo.lat CNAME .
@@ -51918,6 +51942,8 @@ readcomiconline.li CNAME .
 *.readcomiconline.li CNAME .
 streamingcommunity.li CNAME .
 *.streamingcommunity.li CNAME .
+streamingcommunityz.li CNAME .
+*.streamingcommunityz.li CNAME .
 torrent411.li CNAME .
 *.torrent411.li CNAME .
 chihaya.toss.li CNAME .
@@ -54052,6 +54078,8 @@ italia-film.lifestyle CNAME .
 *.italia-film.lifestyle CNAME .
 kinox.lifestyle CNAME .
 *.kinox.lifestyle CNAME .
+livetv.lifestyle CNAME .
+*.livetv.lifestyle CNAME .
 lookmovie.lifestyle CNAME .
 *.lookmovie.lifestyle CNAME .
 losmovies.lifestyle CNAME .
@@ -56244,6 +56272,8 @@ yomovies.locker CNAME .
 *.18megakino.lol CNAME .
 19megakino.lol CNAME .
 *.19megakino.lol CNAME .
+1hdfilme.lol CNAME .
+*.1hdfilme.lol CNAME .
 1jour1film.lol CNAME .
 *.1jour1film.lol CNAME .
 1jour1film0926b.lol CNAME .
@@ -65652,6 +65682,8 @@ sportsurge.love CNAME .
 *.sportsurge.love CNAME .
 streaming-community.love CNAME .
 *.streaming-community.love CNAME .
+streamingcommunityz.love CNAME .
+*.streamingcommunityz.love CNAME .
 unblocked.love CNAME .
 *.unblocked.love CNAME .
 vegamovies.love CNAME .
@@ -66752,8 +66784,6 @@ showbox.media CNAME .
 *.showbox.media CNAME .
 streaming-community.media CNAME .
 *.streaming-community.media CNAME .
-tantifilm.media CNAME .
-*.tantifilm.media CNAME .
 torrent.media CNAME .
 *.torrent.media CNAME .
 torrented.media CNAME .
@@ -71086,6 +71116,8 @@ taraftarium.net CNAME .
 *.taraftarium.net CNAME .
 taraftarium24turkiye.net CNAME .
 *.taraftarium24turkiye.net CNAME .
+taraftarium24xytr.net CNAME .
+*.taraftarium24xytr.net CNAME .
 taringa.net CNAME .
 *.taringa.net CNAME .
 tazz-tv.net CNAME .
@@ -73908,6 +73940,8 @@ soap2day-soap2day-soap2day.online CNAME .
 *.soap2day-soap2day-soap2day.online CNAME .
 soap2day-to.online CNAME .
 *.soap2day-to.online CNAME .
+soap2day-us.online CNAME .
+*.soap2day-us.online CNAME .
 soap2dayalternative.online CNAME .
 *.soap2dayalternative.online CNAME .
 soap2dayapk.online CNAME .
@@ -127770,6 +127804,8 @@ z-library.xyz CNAME .
 *.z-library.xyz CNAME .
 tracker.zaluan.xyz CNAME .
 *.tracker.zaluan.xyz CNAME .
+zhibook.xyz CNAME .
+*.zhibook.xyz CNAME .
 zlib.xyz CNAME .
 *.zlib.xyz CNAME .
 zlib101.xyz CNAME .
@@ -127960,6 +127996,8 @@ multicanaishd.zip CNAME .
 *.multicanaishd.zip CNAME .
 primewire.zip CNAME .
 *.primewire.zip CNAME .
+redecanais.zip CNAME .
+*.redecanais.zip CNAME .
 redecanaistv.zip CNAME .
 *.redecanaistv.zip CNAME .
 soap2day.zip CNAME .
