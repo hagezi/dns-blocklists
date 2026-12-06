@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796525220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796543640 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 06 Dec 2026 02:47 UTC
-; Version: 2026.1206.0247.41
+; Last modified: 06 Dec 2026 07:54 UTC
+; Version: 2026.1206.0754.34
 ; Syntax: RPZ
-; Number of entries: 19146
+; Number of entries: 19140
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -1743,8 +1743,6 @@ uich.cc CNAME .
 *.uich.cc CNAME .
 uos.cc CNAME .
 *.uos.cc CNAME .
-urlbox.cc CNAME .
-*.urlbox.cc CNAME .
 urlday.cc CNAME .
 *.urlday.cc CNAME .
 urlf.cc CNAME .
@@ -6863,8 +6861,6 @@ trymongodb.com CNAME .
 *.trymongodb.com CNAME .
 trynggi.com CNAME .
 *.trynggi.com CNAME .
-sc.ts460.com CNAME .
-*.sc.ts460.com CNAME .
 tsmlink.com CNAME .
 *.tsmlink.com CNAME .
 ttbad.com CNAME .
@@ -16985,8 +16981,6 @@ reive.site CNAME .
 *.reive.site CNAME .
 rj99.site CNAME .
 *.rj99.site CNAME .
-rsurl.site CNAME .
-*.rsurl.site CNAME .
 rtfo.site CNAME .
 *.rtfo.site CNAME .
 sdr168.site CNAME .

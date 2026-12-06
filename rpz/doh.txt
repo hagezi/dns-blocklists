@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796526900 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796545440 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 06 Dec 2026 03:15 UTC
-; Version: 2026.1206.0315.54
+; Last modified: 06 Dec 2026 08:24 UTC
+; Version: 2026.1206.0824.33
 ; Syntax: RPZ
-; Number of entries: 7256
+; Number of entries: 7260
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -525,6 +525,8 @@ dns.baishiyuan.cn CNAME .
 *.dns.baishiyuan.cn CNAME .
 dns.beardic.cn CNAME .
 *.dns.beardic.cn CNAME .
+adguard.beliefanx.cn CNAME .
+*.adguard.beliefanx.cn CNAME .
 dns.weixin.qq.com.cn CNAME .
 *.dns.weixin.qq.com.cn CNAME .
 gc.cyberbeta.cn CNAME .
@@ -3417,6 +3419,8 @@ free.shecan.ir CNAME .
 *.free.shecan.ir CNAME .
 pro.shecan.ir CNAME .
 *.pro.shecan.ir CNAME .
+dns.theazizi.ir CNAME .
+*.dns.theazizi.ir CNAME .
 dns.virtual-qr.ir CNAME .
 *.dns.virtual-qr.ir CNAME .
 cryptostorm.is CNAME .
@@ -4793,6 +4797,8 @@ dns.dhemant.observer CNAME .
 *.dns.dhemant.observer CNAME .
 comss.one CNAME .
 *.comss.one CNAME .
+dns.cooldns.one CNAME .
+*.dns.cooldns.one CNAME .
 dns.hakim.one CNAME .
 *.dns.hakim.one CNAME .
 ag.iyn.one CNAME .
@@ -5059,8 +5065,6 @@ mipelinusa.duckdns.org CNAME .
 *.mipelinusa.duckdns.org CNAME .
 morgenegg.duckdns.org CNAME .
 *.morgenegg.duckdns.org CNAME .
-murzmdns.duckdns.org CNAME .
-*.murzmdns.duckdns.org CNAME .
 mycactus.duckdns.org CNAME .
 *.mycactus.duckdns.org CNAME .
 mycloud-dns.duckdns.org CNAME .

@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796526960 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796545440 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS/VPN/Tor/Proxy Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 06 Dec 2026 03:16 UTC
-; Version: 2026.1206.0316.02
+; Last modified: 06 Dec 2026 08:24 UTC
+; Version: 2026.1206.0824.41
 ; Syntax: RPZ
-; Number of entries: 32844
+; Number of entries: 32854
 ;
 bebra.ac CNAME .
 *.bebra.ac CNAME .
@@ -2269,6 +2269,8 @@ ghyust.baodacn.cn CNAME .
 *.ghyust.baodacn.cn CNAME .
 dns.beardic.cn CNAME .
 *.dns.beardic.cn CNAME .
+adguard.beliefanx.cn CNAME .
+*.adguard.beliefanx.cn CNAME .
 bhcci.cn CNAME .
 *.bhcci.cn CNAME .
 bhkdk.cn CNAME .
@@ -7923,6 +7925,8 @@ adg-nl.h4nt3r.com CNAME .
 *.adg-nl.h4nt3r.com CNAME .
 adguard.h4nt3r.com CNAME .
 *.adguard.h4nt3r.com CNAME .
+hackkcah.com CNAME .
+*.hackkcah.com CNAME .
 haffnetworkam.com CNAME .
 *.haffnetworkam.com CNAME .
 haffnetworkat.com CNAME .
@@ -12691,6 +12695,10 @@ squidproxyserver.com CNAME .
 *.squidproxyserver.com CNAME .
 squirrelvpn.com CNAME .
 *.squirrelvpn.com CNAME .
+flout.sr3z.com CNAME .
+*.flout.sr3z.com CNAME .
+gagdet.sr3z.com CNAME .
+*.gagdet.sr3z.com CNAME .
 sieze.sr3z.com CNAME .
 *.sieze.sr3z.com CNAME .
 srlvptke.com CNAME .
@@ -18925,6 +18933,8 @@ pro.shecan.ir CNAME .
 *.pro.shecan.ir CNAME .
 studebaker.ir CNAME .
 *.studebaker.ir CNAME .
+dns.theazizi.ir CNAME .
+*.dns.theazizi.ir CNAME .
 dns.virtual-qr.ir CNAME .
 *.dns.virtual-qr.ir CNAME .
 xqnetwork.ir CNAME .
@@ -24737,6 +24747,8 @@ changjinglu.one CNAME .
 *.changjinglu.one CNAME .
 comss.one CNAME .
 *.comss.one CNAME .
+dns.cooldns.one CNAME .
+*.dns.cooldns.one CNAME .
 dukadi.one CNAME .
 *.dukadi.one CNAME .
 freevpn.one CNAME .
@@ -26155,8 +26167,6 @@ mipelinusa.duckdns.org CNAME .
 *.mipelinusa.duckdns.org CNAME .
 morgenegg.duckdns.org CNAME .
 *.morgenegg.duckdns.org CNAME .
-murzmdns.duckdns.org CNAME .
-*.murzmdns.duckdns.org CNAME .
 mycactus.duckdns.org CNAME .
 *.mycactus.duckdns.org CNAME .
 mycloud-dns.duckdns.org CNAME .
