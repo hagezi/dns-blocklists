@@ -342,6 +342,10 @@ const SEC_RESOLVERS = [
   { name: "Umbrella", url: "https://doh.opendns.com/dns-query", base: "https://cloudflare-dns.com/dns-query",
     // Umbrella security categories are disputed via a Talos web reputation ticket
     report: (d) => `https://talosintelligence.com/reputation_center/web_reputation?domain=${encodeURIComponent(d)}&type=domain` },
+  // CleanBrowsing security filter (phishing, spam and malicious domains) blocks with NXDOMAIN and has no unfiltered sibling
+  { name: "CleanBrowsing", url: "https://doh.cleanbrowsing.org/doh/security-filter/", base: "https://cloudflare-dns.com/dns-query",
+    // Categorify is CleanBrowsing's lookup tool, it shows the categories and takes recategorization requests
+    report: (d) => `https://categorify.org/?website=${encodeURIComponent(d)}` },
 ];
 
 // "*.example.com" is checked as example.com, resolvers and threat intel only know real names.
@@ -590,9 +594,11 @@ async function urlhausHost(d) {
   if (data.query_status !== "ok") return { state: "error" };
   const urls = Array.isArray(data.urls) ? data.urls : [];
   const count = Number(data.url_count) || urls.length;
+  // URLhaus reports the Spamhaus DBL and SURBL status of hosts it knows
   const dbl = Boolean(data.blacklists?.spamhaus_dbl) && data.blacklists.spamhaus_dbl !== "not listed";
-  if (!count && !dbl) return { state: "clean" };
-  return { state: "hit", count, online: urls.filter((u) => u.url_status === "online").length, dbl, link: `https://urlhaus.abuse.ch/host/${encodeURIComponent(d)}/` };
+  const surbl = data.blacklists?.surbl === "listed";
+  if (!count && !dbl && !surbl) return { state: "clean" };
+  return { state: "hit", count, online: urls.filter((u) => u.url_status === "online").length, dbl, surbl, link: `https://urlhaus.abuse.ch/host/${encodeURIComponent(d)}/` };
 }
 
 function iocHost(ioc, type) {
@@ -740,7 +746,7 @@ function intelCells(r, intel) {
     const u = r?.urlhaus;
     if (!u) cells.push("⏭");
     else if (u.state === "hit") {
-      cells.push(`[⛔ ${[u.count ? plural(u.count, "URL") : "", u.dbl ? "DBL" : ""].filter(Boolean).join(" · ")}](${u.link})`);
+      cells.push(`[⛔ ${[u.count ? plural(u.count, "URL") : "", u.dbl ? "DBL" : "", u.surbl ? "SURBL" : ""].filter(Boolean).join(" · ")}](${u.link})`);
     } else cells.push(u.state === "clean" ? "✅" : "❔");
     const t = r?.threatfox;
     if (!t) cells.push("⏭");
@@ -824,7 +830,7 @@ function repLine(d, n, sec, intel) {
   }
   if (intel?.useAbuse) {
     const u = i?.urlhaus;
-    if (u?.state === "hit") hit.push(`**URLhaus** (${[u.count ? plural(u.count, "URL") : "", u.online ? `${u.online} online` : "", u.dbl ? "Spamhaus DBL" : ""].filter(Boolean).join(", ")})`);
+    if (u?.state === "hit") hit.push(`**URLhaus** (${[u.count ? plural(u.count, "URL") : "", u.online ? `${u.online} online` : "", u.dbl ? "Spamhaus DBL" : "", u.surbl ? "SURBL" : ""].filter(Boolean).join(", ")})`);
     else if (u?.state === "clean") clean.push("URLhaus");
     else open.push("URLhaus");
     const t = i?.threatfox;
@@ -865,7 +871,7 @@ function repDetails(domains, f, sec, intel, kind) {
   });
   const legend = ["⛔ blocked or flagged · ✅ clean · ➖ domain does not exist or is not known · ❔ no answer · ⏭ skipped"];
   if (intel?.useVt) legend.push("VirusTotal shows malicious verdicts out of all engines");
-  if (intel?.useAbuse) legend.push("ThreatFox only covers the last 6 months");
+  if (intel?.useAbuse) legend.push("URLhaus also shows Spamhaus DBL and SURBL listings for hosts it knows. ThreatFox only covers the last 6 months");
   if (intel?.useNetapi) legend.push("NetAPI ⚠️ means listed earlier, compromised domain data by NetAPI (CC BY 4.0)");
   if (intel?.useNetapi && intel.netapiLimited) legend.push(`NetAPI checked the first ${NETAPI_MAX} domains`);
   if (sec && sec.rows.length < sec.total) legend.push(`security DNS checked ${sec.rows.length} of ${sec.total} domains`);
