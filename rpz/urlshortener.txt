@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796597160 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796628480 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 06 Dec 2026 22:46 UTC
-; Version: 2026.1206.2246.47
+; Last modified: 07 Dec 2026 07:28 UTC
+; Version: 2026.1207.0728.00
 ; Syntax: RPZ
-; Number of entries: 19142
+; Number of entries: 19146
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -5797,6 +5797,8 @@ qr4pro.com CNAME .
 *.qr4pro.com CNAME .
 qraus.com CNAME .
 *.qraus.com CNAME .
+qrbiolink.com CNAME .
+*.qrbiolink.com CNAME .
 qrcaard.com CNAME .
 *.qrcaard.com CNAME .
 qrcin.com CNAME .
@@ -13811,8 +13813,6 @@ shmz.me CNAME .
 *.shmz.me CNAME .
 short-link.me CNAME .
 *.short-link.me CNAME .
-short-me.me CNAME .
-*.short-me.me CNAME .
 shortenedurl.me CNAME .
 *.shortenedurl.me CNAME .
 shortenfor.me CNAME .
@@ -13863,6 +13863,8 @@ sniplify.me CNAME .
 *.sniplify.me CNAME .
 sniply.me CNAME .
 *.sniply.me CNAME .
+snipurl.me CNAME .
+*.snipurl.me CNAME .
 sorkale.me CNAME .
 *.sorkale.me CNAME .
 sotly.me CNAME .
@@ -16837,6 +16839,8 @@ purefla.sh CNAME .
 *.purefla.sh CNAME .
 qtr.sh CNAME .
 *.qtr.sh CNAME .
+rtr.sh CNAME .
+*.rtr.sh CNAME .
 skl.sh CNAME .
 *.skl.sh CNAME .
 smr.sh CNAME .
