@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796340840 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796648340 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's OPPO & Realme Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 03 Dec 2026 23:34 UTC
-; Version: 2026.1203.2334.01
+; Last modified: 07 Dec 2026 12:59 UTC
+; Version: 2026.1207.1259.02
 ; Syntax: RPZ
-; Number of entries: 1070
+; Number of entries: 1028
 ;
 h4g3z1-native-oppo-realme.web.app CNAME .
 *.h4g3z1-native-oppo-realme.web.app CNAME .
@@ -34,36 +34,6 @@ classify-app-us.allawnos.com CNAME .
 *.classify-app-us.allawnos.com CNAME .
 opex-service-eu-allawna-e3dde.fr-w01.cngw.allawnos.com CNAME .
 *.opex-service-eu-allawna-e3dde.fr-w01.cngw.allawnos.com CNAME .
-conn-service-eu-03.allawnos.com CNAME .
-*.conn-service-eu-03.allawnos.com CNAME .
-conn-service-eu-04.allawnos.com CNAME .
-*.conn-service-eu-04.allawnos.com CNAME .
-conn-service-eu-05.allawnos.com CNAME .
-*.conn-service-eu-05.allawnos.com CNAME .
-conn-service-eu-07.allawnos.com CNAME .
-*.conn-service-eu-07.allawnos.com CNAME .
-conn-service-eu-08.allawnos.com CNAME .
-*.conn-service-eu-08.allawnos.com CNAME .
-conn-service-in-03.allawnos.com CNAME .
-*.conn-service-in-03.allawnos.com CNAME .
-conn-service-in-04.allawnos.com CNAME .
-*.conn-service-in-04.allawnos.com CNAME .
-conn-service-in-05.allawnos.com CNAME .
-*.conn-service-in-05.allawnos.com CNAME .
-conn-service-in-07.allawnos.com CNAME .
-*.conn-service-in-07.allawnos.com CNAME .
-conn-service-in-08.allawnos.com CNAME .
-*.conn-service-in-08.allawnos.com CNAME .
-conn-service-us-03.allawnos.com CNAME .
-*.conn-service-us-03.allawnos.com CNAME .
-conn-service-us-04.allawnos.com CNAME .
-*.conn-service-us-04.allawnos.com CNAME .
-conn-service-us-05.allawnos.com CNAME .
-*.conn-service-us-05.allawnos.com CNAME .
-conn-service-us-07.allawnos.com CNAME .
-*.conn-service-us-07.allawnos.com CNAME .
-conn-service-us-08.allawnos.com CNAME .
-*.conn-service-us-08.allawnos.com CNAME .
 cota-service-sg.allawnos.com CNAME .
 *.cota-service-sg.allawnos.com CNAME .
 crypto-dsf-fr.allawnos.com CNAME .
@@ -188,18 +158,6 @@ zen-core-sg.allawnos.com CNAME .
 *.zen-core-sg.allawnos.com CNAME .
 zen-core-us.allawnos.com CNAME .
 *.zen-core-us.allawnos.com CNAME .
-conn-service-cn-03.allawntech.com CNAME .
-*.conn-service-cn-03.allawntech.com CNAME .
-conn-service-cn-04.allawntech.com CNAME .
-*.conn-service-cn-04.allawntech.com CNAME .
-conn-service-cn-05.allawntech.com CNAME .
-*.conn-service-cn-05.allawntech.com CNAME .
-conn-service-cn-07.allawntech.com CNAME .
-*.conn-service-cn-07.allawntech.com CNAME .
-conn-service-cn-08.allawntech.com CNAME .
-*.conn-service-cn-08.allawntech.com CNAME .
-conn-service-gl-01.allawntech.com CNAME .
-*.conn-service-gl-01.allawntech.com CNAME .
 smartcard.apps.coloros.com CNAME .
 *.smartcard.apps.coloros.com CNAME .
 smartcardf.apps.coloros.com CNAME .

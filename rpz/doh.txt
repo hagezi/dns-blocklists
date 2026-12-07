@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796598900 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796656620 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 06 Dec 2026 23:15 UTC
-; Version: 2026.1206.2315.45
+; Last modified: 07 Dec 2026 15:17 UTC
+; Version: 2026.1207.1517.00
 ; Syntax: RPZ
-; Number of entries: 7258
+; Number of entries: 7238
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -123,8 +123,6 @@ dns.netraptor.com.au CNAME .
 *.dns.netraptor.com.au CNAME .
 wandana.franklinfamily.au CNAME .
 *.wandana.franklinfamily.au CNAME .
-xfer.au CNAME .
-*.xfer.au CNAME .
 adg.dz.ax CNAME .
 *.adg.dz.ax CNAME .
 dns.rewire.bd CNAME .
@@ -345,8 +343,6 @@ dns.keithdns.sryze.cc CNAME .
 *.dns.keithdns.sryze.cc CNAME .
 adguard.tammi.cc CNAME .
 *.adguard.tammi.cc CNAME .
-dns.vemo.cc CNAME .
-*.dns.vemo.cc CNAME .
 dns.vlo.cc CNAME .
 *.dns.vlo.cc CNAME .
 xenergy.cc CNAME .
@@ -1011,8 +1007,6 @@ ns2.recursive.dnsbycomodo.com CNAME .
 *.ns2.recursive.dnsbycomodo.com CNAME .
 2.dnscrypt-cert.shield-2.dnsbycomodo.com CNAME .
 *.2.dnscrypt-cert.shield-2.dnsbycomodo.com CNAME .
-dnsenc.com CNAME .
-*.dnsenc.com CNAME .
 doh-lb-atl.dnsflex.com CNAME .
 *.doh-lb-atl.dnsflex.com CNAME .
 doh-lb-br.dnsflex.com CNAME .
@@ -2713,10 +2707,6 @@ doh.sa-sa.eu CNAME .
 *.doh.sa-sa.eu CNAME .
 dns.safko.eu CNAME .
 *.dns.safko.eu CNAME .
-ads-doh.securedns.eu CNAME .
-*.ads-doh.securedns.eu CNAME .
-doh.securedns.eu CNAME .
-*.doh.securedns.eu CNAME .
 dns.skrep.eu CNAME .
 *.dns.skrep.eu CNAME .
 svg33.eu CNAME .
@@ -3393,8 +3383,6 @@ panel.abolisub.ir CNAME .
 *.panel.abolisub.ir CNAME .
 de.deghy.ir CNAME .
 *.de.deghy.ir CNAME .
-th1.dnsfinder.ir CNAME .
-*.th1.dnsfinder.ir CNAME .
 docker-hub.ir CNAME .
 *.docker-hub.ir CNAME .
 eymg5h77lfs6zhwzmv47gkh0a4r1f1ydfprzxidk.ir CNAME .
@@ -5045,8 +5033,6 @@ kalwat.duckdns.org CNAME .
 *.kalwat.duckdns.org CNAME .
 kiwifunke.duckdns.org CNAME .
 *.kiwifunke.duckdns.org CNAME .
-kolobok2.duckdns.org CNAME .
-*.kolobok2.duckdns.org CNAME .
 krafty31.duckdns.org CNAME .
 *.krafty31.duckdns.org CNAME .
 krtekvpn.duckdns.org CNAME .
@@ -6165,8 +6151,6 @@ bobr.netphoenix.ru CNAME .
 *.bobr.netphoenix.ru CNAME .
 rockstars.netphoenix.ru CNAME .
 *.rockstars.netphoenix.ru CNAME .
-download.nightfoxi.ru CNAME .
-*.download.nightfoxi.ru CNAME .
 dns.omee4.ru CNAME .
 *.dns.omee4.ru CNAME .
 dns.pastorov.ru CNAME .
@@ -7187,8 +7171,6 @@ maqgie.xyz CNAME .
 *.maqgie.xyz CNAME .
 dns.mh4ckt3mh4ckt1c4s.xyz CNAME .
 *.dns.mh4ckt3mh4ckt1c4s.xyz CNAME .
-mikezhang.xyz CNAME .
-*.mikezhang.xyz CNAME .
 mysolod.xyz CNAME .
 *.mysolod.xyz CNAME .
 nickcan.xyz CNAME .
@@ -7205,8 +7187,6 @@ pm7051-br.xyz CNAME .
 *.pm7051-br.xyz CNAME .
 adguard.pmoebi.xyz CNAME .
 *.adguard.pmoebi.xyz CNAME .
-dns.propheci.xyz CNAME .
-*.dns.propheci.xyz CNAME .
 azure.razor1911.xyz CNAME .
 *.azure.razor1911.xyz CNAME .
 dns.sainternet.xyz CNAME .

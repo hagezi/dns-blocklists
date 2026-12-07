@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796569020 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796655360 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Badware Hoster - guards against malicious hosting services!
@@ -11,10 +11,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 06 Dec 2026 14:57 UTC
-; Version: 2026.1206.1457.33
+; Last modified: 07 Dec 2026 14:56 UTC
+; Version: 2026.1207.1456.51
 ; Syntax: RPZ
-; Number of entries: 2828
+; Number of entries: 2796
 ;
 come.ac CNAME .
 *.come.ac CNAME .
@@ -322,8 +322,6 @@ wapka.co CNAME .
 *.000nethost.com CNAME .
 000space.com CNAME .
 *.000space.com CNAME .
-000webapp.com CNAME .
-*.000webapp.com CNAME .
 000webhost.com CNAME .
 *.000webhost.com CNAME .
 000webhostapp.com CNAME .
@@ -382,8 +380,6 @@ wapka.co CNAME .
 *.20m.com CNAME .
 350.com CNAME .
 *.350.com CNAME .
-3blogger.com CNAME .
-*.3blogger.com CNAME .
 42t.com CNAME .
 *.42t.com CNAME .
 50webs.com CNAME .
@@ -392,8 +388,6 @@ wapka.co CNAME .
 *.5gbfree.com CNAME .
 66ghz.com CNAME .
 *.66ghz.com CNAME .
-741.com CNAME .
-*.741.com CNAME .
 81x.com CNAME .
 *.81x.com CNAME .
 9down.com CNAME .
@@ -408,8 +402,6 @@ admarketlocation.com CNAME .
 *.admarketlocation.com CNAME .
 ag0rcgwjv5.com CNAME .
 *.ag0rcgwjv5.com CNAME .
-airset.com CNAME .
-*.airset.com CNAME .
 alavps.com CNAME .
 *.alavps.com CNAME .
 alboompro.com CNAME .
@@ -422,8 +414,6 @@ appbitly.com CNAME .
 *.appbitly.com CNAME .
 arcadepages.com CNAME .
 *.arcadepages.com CNAME .
-atsnx.com CNAME .
-*.atsnx.com CNAME .
 atspace.com CNAME .
 *.atspace.com CNAME .
 atwebpages.com CNAME .
@@ -432,8 +422,6 @@ axifile.com CNAME .
 *.axifile.com CNAME .
 b12sites.com CNAME .
 *.b12sites.com CNAME .
-bakoweb.com CNAME .
-*.bakoweb.com CNAME .
 bandungberita.com CNAME .
 *.bandungberita.com CNAME .
 bappy.com CNAME .
@@ -452,8 +440,6 @@ free.bizhat.com CNAME .
 *.free.bizhat.com CNAME .
 blackapplehost.com CNAME .
 *.blackapplehost.com CNAME .
-blatnet.com CNAME .
-*.blatnet.com CNAME .
 blinkweb.com CNAME .
 *.blinkweb.com CNAME .
 blltly.com CNAME .
@@ -586,8 +572,6 @@ ecrater.com CNAME .
 *.ecrater.com CNAME .
 edoctransfer.com CNAME .
 *.edoctransfer.com CNAME .
-educatorpage.com CNAME .
-*.educatorpage.com CNAME .
 educatorpages.com CNAME .
 *.educatorpages.com CNAME .
 ehaitao.com CNAME .
@@ -604,8 +588,6 @@ enterprisedeliveries.com CNAME .
 *.enterprisedeliveries.com CNAME .
 epizy.com CNAME .
 *.epizy.com CNAME .
-events-games.com CNAME .
-*.events-games.com CNAME .
 exactpages.com CNAME .
 *.exactpages.com CNAME .
 ezyro.com CNAME .
@@ -640,8 +622,6 @@ flazio.com CNAME .
 *.flazio.com CNAME .
 formbuddy.com CNAME .
 *.formbuddy.com CNAME .
-forumil.com CNAME .
-*.forumil.com CNAME .
 freecities.com CNAME .
 *.freecities.com CNAME .
 freehomepage.com CNAME .
@@ -784,8 +764,6 @@ kesug.com CNAME .
 *.kesug.com CNAME .
 kiluweb.com CNAME .
 *.kiluweb.com CNAME .
-kraftonevent.com CNAME .
-*.kraftonevent.com CNAME .
 launchaco.com CNAME .
 *.launchaco.com CNAME .
 leaguelineup.com CNAME .
@@ -826,8 +804,6 @@ microsoftaistories.com CNAME .
 *.microsoftaistories.com CNAME .
 mihanblog.com CNAME .
 *.mihanblog.com CNAME .
-mindnmagick.com CNAME .
-*.mindnmagick.com CNAME .
 mirorii.com CNAME .
 *.mirorii.com CNAME .
 mixturecloud.com CNAME .
@@ -972,6 +948,8 @@ teamzonesports.com CNAME .
 *.teamzonesports.com CNAME .
 tempisite.com CNAME .
 *.tempisite.com CNAME .
+the-finance-world.com CNAME .
+*.the-finance-world.com CNAME .
 timeforchangecounselling.com CNAME .
 *.timeforchangecounselling.com CNAME .
 tinyupload.com CNAME .
@@ -1430,8 +1408,6 @@ paste.ee CNAME .
 *.paste.ee CNAME .
 blogspot.com.eg CNAME .
 *.blogspot.com.eg CNAME .
-blogspot.es CNAME .
-*.blogspot.es CNAME .
 blogspot.com.es CNAME .
 *.blogspot.com.es CNAME .
 24.org.es CNAME .
@@ -1448,8 +1424,6 @@ absichern.eu CNAME .
 *.absichern.eu CNAME .
 blog-online.eu CNAME .
 *.blog-online.eu CNAME .
-blogspot.eu CNAME .
-*.blogspot.eu CNAME .
 ch2.eu CNAME .
 *.ch2.eu CNAME .
 cloudns.eu CNAME .
@@ -1720,8 +1694,6 @@ blogspot.hu CNAME .
 *.blogspot.hu CNAME .
 pe.hu CNAME .
 *.pe.hu CNAME .
-systemsecurenow.icu CNAME .
-*.systemsecurenow.icu CNAME .
 blogspot.id CNAME .
 *.blogspot.id CNAME .
 blogspot.co.id CNAME .
@@ -2224,8 +2196,6 @@ freeasphost.net CNAME .
 *.freeasphost.net CNAME .
 getenjoyment.net CNAME .
 *.getenjoyment.net CNAME .
-graffiti.net CNAME .
-*.graffiti.net CNAME .
 great-site.net CNAME .
 *.great-site.net CNAME .
 hotshare.net CNAME .
@@ -2742,8 +2712,6 @@ welt.tl CNAME .
 *.welt.tl CNAME .
 llink.to CNAME .
 *.llink.to CNAME .
-moneyash.top CNAME .
-*.moneyash.top CNAME .
 o-link.top CNAME .
 *.o-link.top CNAME .
 spaceplay.top CNAME .
