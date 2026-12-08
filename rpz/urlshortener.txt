@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796715120 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796741220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 08 Dec 2026 07:32 UTC
-; Version: 2026.1208.0732.44
+; Last modified: 08 Dec 2026 14:47 UTC
+; Version: 2026.1208.1447.43
 ; Syntax: RPZ
-; Number of entries: 18794
+; Number of entries: 18800
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -4573,6 +4573,8 @@ isuif.com CNAME .
 *.isuif.com CNAME .
 isurt.com CNAME .
 *.isurt.com CNAME .
+clubhouse.it.com CNAME .
+*.clubhouse.it.com CNAME .
 linkbio.it.com CNAME .
 *.linkbio.it.com CNAME .
 kutt.itarian.com CNAME .
@@ -17569,6 +17571,8 @@ hnpa.top CNAME .
 *.hnpa.top CNAME .
 irop.top CNAME .
 *.irop.top CNAME .
+itdmusic.top CNAME .
+*.itdmusic.top CNAME .
 jmal.top CNAME .
 *.jmal.top CNAME .
 klik.top CNAME .
@@ -18459,6 +18463,8 @@ loginsaja.website CNAME .
 *.loginsaja.website CNAME .
 shortened.website CNAME .
 *.shortened.website CNAME .
+yourls.website CNAME .
+*.yourls.website CNAME .
 03.wf CNAME .
 *.03.wf CNAME .
 fff.wf CNAME .
