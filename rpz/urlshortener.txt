@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796741220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796770020 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 08 Dec 2026 14:47 UTC
-; Version: 2026.1208.1447.43
+; Last modified: 08 Dec 2026 22:47 UTC
+; Version: 2026.1208.2247.40
 ; Syntax: RPZ
-; Number of entries: 18800
+; Number of entries: 18798
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -6747,8 +6747,6 @@ sc.ts460.com CNAME .
 *.sc.ts460.com CNAME .
 tsmlink.com CNAME .
 *.tsmlink.com CNAME .
-ttbad.com CNAME .
-*.ttbad.com CNAME .
 ttrewards.com CNAME .
 *.ttrewards.com CNAME .
 s.tunpok.com CNAME .
@@ -10107,6 +10105,8 @@ appurl.io CNAME .
 *.appurl.io CNAME .
 assinar.io CNAME .
 *.assinar.io CNAME .
+avtk.io CNAME .
+*.avtk.io CNAME .
 avyc.io CNAME .
 *.avyc.io CNAME .
 b2s.io CNAME .
@@ -12199,8 +12199,6 @@ seif.link CNAME .
 *.seif.link CNAME .
 seocantik.link CNAME .
 *.seocantik.link CNAME .
-shareease.link CNAME .
-*.shareease.link CNAME .
 shareyou.link CNAME .
 *.shareyou.link CNAME .
 shero.link CNAME .
