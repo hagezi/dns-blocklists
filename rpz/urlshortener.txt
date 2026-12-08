@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796669280 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796715120 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,8 +8,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 07 Dec 2026 18:48 UTC
-; Version: 2026.1207.1848.46
+; Last modified: 08 Dec 2026 07:32 UTC
+; Version: 2026.1208.0732.44
 ; Syntax: RPZ
 ; Number of entries: 18794
 ;
@@ -1163,6 +1163,8 @@ conteudo.megasoft.com.br CNAME .
 *.conteudo.megasoft.com.br CNAME .
 shortlinks.com.br CNAME .
 *.shortlinks.com.br CNAME .
+treezy.com.br CNAME .
+*.treezy.com.br CNAME .
 bi.vitalmedbrasilia.com.br CNAME .
 *.bi.vitalmedbrasilia.com.br CNAME .
 wwon.com.br CNAME .
@@ -1699,8 +1701,6 @@ uich.cc CNAME .
 *.uich.cc CNAME .
 uos.cc CNAME .
 *.uos.cc CNAME .
-urlbox.cc CNAME .
-*.urlbox.cc CNAME .
 urlday.cc CNAME .
 *.urlday.cc CNAME .
 urlf.cc CNAME .
@@ -3411,8 +3411,6 @@ blackhatworld.com CNAME .
 *.blackhatworld.com CNAME .
 bladisnel.com CNAME .
 *.bladisnel.com CNAME .
-artist.blanchtrap.com CNAME .
-*.artist.blanchtrap.com CNAME .
 blddd.com CNAME .
 *.blddd.com CNAME .
 ai.blendnow.com CNAME .
@@ -12621,6 +12619,8 @@ rotf.lol CNAME .
 *.rotf.lol CNAME .
 rxe.lol CNAME .
 *.rxe.lol CNAME .
+senin.lol CNAME .
+*.senin.lol CNAME .
 seogilak.lol CNAME .
 *.seogilak.lol CNAME .
 sm.lol CNAME .
