@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796770620 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796828220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Badware Hoster - guards against malicious hosting services!
@@ -11,10 +11,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 08 Dec 2026 22:57 UTC
-; Version: 2026.1208.2257.32
+; Last modified: 09 Dec 2026 14:57 UTC
+; Version: 2026.1209.1457.55
 ; Syntax: RPZ
-; Number of entries: 2802
+; Number of entries: 2804
 ;
 come.ac CNAME .
 *.come.ac CNAME .
@@ -2398,6 +2398,8 @@ linkcyb.org CNAME .
 *.linkcyb.org CNAME .
 lspmr.org CNAME .
 *.lspmr.org CNAME .
+machb.org CNAME .
+*.machb.org CNAME .
 my-board.org CNAME .
 *.my-board.org CNAME .
 my-webs.org CNAME .
@@ -2766,14 +2768,14 @@ cloudns.us CNAME .
 *.cloudns.us CNAME .
 f11.us CNAME .
 *.f11.us CNAME .
-fwb4me.us CNAME .
-*.fwb4me.us CNAME .
 lovelocals.us CNAME .
 *.lovelocals.us CNAME .
 my-place.us CNAME .
 *.my-place.us CNAME .
 phpnet.us CNAME .
 *.phpnet.us CNAME .
+qrem.us CNAME .
+*.qrem.us CNAME .
 blogspot.com.uy CNAME .
 *.blogspot.com.uy CNAME .
 1.vg CNAME .

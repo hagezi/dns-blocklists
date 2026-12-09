@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796671020 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796829480 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's DynDNS - guards against dynamic DNS abuse!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 07 Dec 2026 19:17 UTC
-; Version: 2026.1207.1917.34
+; Last modified: 09 Dec 2026 15:18 UTC
+; Version: 2026.1209.1518.25
 ; Syntax: RPZ
-; Number of entries: 3806
+; Number of entries: 3810
 ;
 120v.ac CNAME .
 *.120v.ac CNAME .
@@ -1040,6 +1040,8 @@ hunnur.com CNAME .
 *.hunnur.com CNAME .
 iamallama.com CNAME .
 *.iamallama.com CNAME .
+iamgr.com CNAME .
+*.iamgr.com CNAME .
 ideasciviles.com CNAME .
 *.ideasciviles.com CNAME .
 ignorelist.com CNAME .
@@ -2076,6 +2078,8 @@ eva.hk CNAME .
 *.eva.hk CNAME .
 ismoke.hk CNAME .
 *.ismoke.hk CNAME .
+peoplepower.hk CNAME .
+*.peoplepower.hk CNAME .
 sleepless.hk CNAME .
 *.sleepless.hk CNAME .
 vicp.hk CNAME .
