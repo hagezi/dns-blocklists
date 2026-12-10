@@ -792,6 +792,7 @@ function secLinks(domain, f, kind = "allow") {
     // page.domain also matches subdomains, so scans of www.example.com show up for example.com
     `[urlscan.io](https://urlscan.io/search/#page.domain:${encodeURIComponent(d)})`,
     `[URLhaus](https://urlhaus.abuse.ch/host/${encodeURIComponent(d)}/)`,
+    `[SOCRadar](https://socradar.io/free-tools/ioc-radar/${encodeURIComponent(d)})`,
   ].join(" · ");
   // vendors that block the domain come first, that's where a removal is requested
   const vendors = f.dns.map((v) => `[${v.name}](${v.report(d)})`).join(" · ");

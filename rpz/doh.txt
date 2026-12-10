@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796814780 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796889660 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 09 Dec 2026 11:13 UTC
-; Version: 2026.1209.1113.27
+; Last modified: 10 Dec 2026 08:01 UTC
+; Version: 2026.1210.0801.25
 ; Syntax: RPZ
-; Number of entries: 7178
+; Number of entries: 7182
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -405,6 +405,8 @@ connect-with.click CNAME .
 *.connect-with.click CNAME .
 dns.dns-vanhuynh.click CNAME .
 *.dns.dns-vanhuynh.click CNAME .
+farewellkou.click CNAME .
+*.farewellkou.click CNAME .
 agh.feblab.click CNAME .
 *.agh.feblab.click CNAME .
 dns2.iranet.click CNAME .
@@ -7091,6 +7093,8 @@ dns.kerekes.xyz CNAME .
 *.dns.kerekes.xyz CNAME .
 adguard.kitakitsune.xyz CNAME .
 *.adguard.kitakitsune.xyz CNAME .
+ko-18948-tr.xyz CNAME .
+*.ko-18948-tr.xyz CNAME .
 kx-97795-tr.xyz CNAME .
 *.kx-97795-tr.xyz CNAME .
 adguard.landropunk.xyz CNAME .

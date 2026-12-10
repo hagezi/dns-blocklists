@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796827560 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796888040 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 09 Dec 2026 14:46 UTC
-; Version: 2026.1209.1446.44
+; Last modified: 10 Dec 2026 07:34 UTC
+; Version: 2026.1210.0734.46
 ; Syntax: RPZ
-; Number of entries: 18798
+; Number of entries: 18796
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -337,8 +337,6 @@ grey-sphere-536600.framer.app CNAME .
 *.grey-sphere-536600.framer.app CNAME .
 gacor.app CNAME .
 *.gacor.app CNAME .
-gosnip.app CNAME .
-*.gosnip.app CNAME .
 hisc.app CNAME .
 *.hisc.app CNAME .
 i-mg.app CNAME .
@@ -2061,6 +2059,8 @@ a.189.cn CNAME .
 *.7vd.cn CNAME .
 athm.cn CNAME .
 *.athm.cn CNAME .
+b6e.cn CNAME .
+*.b6e.cn CNAME .
 c24.cn CNAME .
 *.c24.cn CNAME .
 cnkf.cn CNAME .
@@ -4083,8 +4083,6 @@ f5yo.com CNAME .
 *.f5yo.com CNAME .
 faceboook-app.com CNAME .
 *.faceboook-app.com CNAME .
-famousurl.com CNAME .
-*.famousurl.com CNAME .
 fansurl.com CNAME .
 *.fansurl.com CNAME .
 fastserp.com CNAME .
@@ -5511,8 +5509,6 @@ pastidibantu.com CNAME .
 *.pastidibantu.com CNAME .
 pastidubai1.com CNAME .
 *.pastidubai1.com CNAME .
-pastidubai69.com CNAME .
-*.pastidubai69.com CNAME .
 pastiionline.com CNAME .
 *.pastiionline.com CNAME .
 pastikfc.com CNAME .
@@ -7871,6 +7867,8 @@ lnk.direct CNAME .
 *.lnk.direct CNAME .
 sub.direct CNAME .
 *.sub.direct CNAME .
+tinyurl.direct CNAME .
+*.tinyurl.direct CNAME .
 urls.direct CNAME .
 *.urls.direct CNAME .
 vineland.dj CNAME .
@@ -12535,8 +12533,6 @@ rcsurvey.live CNAME .
 *.rcsurvey.live CNAME .
 securelink.live CNAME .
 *.securelink.live CNAME .
-shortener.live CNAME .
-*.shortener.live CNAME .
 shortmaro.live CNAME .
 *.shortmaro.live CNAME .
 shrtxb4d.live CNAME .
@@ -15889,6 +15885,8 @@ shortedge.pro CNAME .
 *.shortedge.pro CNAME .
 shorten.pro CNAME .
 *.shorten.pro CNAME .
+shortfy.pro CNAME .
+*.shortfy.pro CNAME .
 shortify.pro CNAME .
 *.shortify.pro CNAME .
 shortwave.pro CNAME .

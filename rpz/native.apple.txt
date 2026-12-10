@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1795818360 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796884260 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Apple Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 27 Nov 2026 22:26 UTC
-; Version: 2026.1127.2226.44
+; Last modified: 10 Dec 2026 06:31 UTC
+; Version: 2026.1210.0631.54
 ; Syntax: RPZ
-; Number of entries: 198
+; Number of entries: 196
 ;
 h4g3z1-native-apple.web.app CNAME .
 *.h4g3z1-native-apple.web.app CNAME .
@@ -164,8 +164,6 @@ xp.apple.com CNAME .
 *.xp.apple.com CNAME .
 xp-cdn.apple.com CNAME .
 *.xp-cdn.apple.com CNAME .
-applemediaservices.com CNAME .
-*.applemediaservices.com CNAME .
 cstat.cdn-apple.com CNAME .
 *.cstat.cdn-apple.com CNAME .
 acfeedbackws.icloud.com CNAME .
