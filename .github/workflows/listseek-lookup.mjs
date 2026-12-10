@@ -1475,6 +1475,12 @@ async function main() {
     if (done) log(`dry run: would remove the check labels and "${WAITING_LABEL}" and close #${issue.number} as completed`);
     return log(`dry run: ${existing ? "would update comment " + existing.id : "would create comment"} on #${issue.number}`);
   }
+  // The checks take minutes. If someone closed the issue in the meantime (a maintainer, the stale
+  // script), leave it alone, above all don't close it a second time with a different reason.
+  if (event.issue || scheduled) {
+    const fresh = await gh("GET", `/repos/${repo}/issues/${issue.number}`);
+    if (fresh.state === "closed") return log("issue was closed in the meantime, nothing written");
+  }
   if (existing) {
     await gh("PATCH", `/repos/${repo}/issues/comments/${existing.id}`, { body });
     log(`updated comment ${existing.id} on #${issue.number}`);
