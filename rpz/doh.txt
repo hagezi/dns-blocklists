@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796889660 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796915640 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 10 Dec 2026 08:01 UTC
-; Version: 2026.1210.0801.25
+; Last modified: 10 Dec 2026 15:14 UTC
+; Version: 2026.1210.1514.22
 ; Syntax: RPZ
-; Number of entries: 7182
+; Number of entries: 7186
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -4933,6 +4933,8 @@ dirrectumrx.duckdns.org CNAME .
 *.dirrectumrx.duckdns.org CNAME .
 djen250.duckdns.org CNAME .
 *.djen250.duckdns.org CNAME .
+dns9999.duckdns.org CNAME .
+*.dns9999.duckdns.org CNAME .
 dorkanddoodle.duckdns.org CNAME .
 *.dorkanddoodle.duckdns.org CNAME .
 e5v4.duckdns.org CNAME .
@@ -6569,6 +6571,8 @@ adguard.doranpierst.com.tr CNAME .
 *.adguard.doranpierst.com.tr CNAME .
 dns.polatarasan.com.tr CNAME .
 *.dns.polatarasan.com.tr CNAME .
+dns.sktr.com.tr CNAME .
+*.dns.sktr.com.tr CNAME .
 dns-one.lins.co.tt CNAME .
 *.dns-one.lins.co.tt CNAME .
 dns-three.lins.co.tt CNAME .
