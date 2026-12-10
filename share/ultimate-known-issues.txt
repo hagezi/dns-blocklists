@@ -1,9 +1,18 @@
+# Ultimate - Known issues
+# Every domain below is blocked in Multi ULTIMATE and has caused trouble somewhere.
+# Don't import this file as a whole allowlist. Only unblock the entries that match
+# what's actually broken for you. Some of them (e.g. Ad-Shield) bring ads back.
+
+# Tealium iQ Tag Management CDN (serves the utag.js tag container).
+# Tealium's own docs say blocking tags.tiqcdn.com can break site functionality.
+# https://docs.tealium.com/iq-tag-management/getting-started/how-tealium-iq-works/
 # Paramount+ - Streaming/Continue watching
 # Bild.de - Adblock-Detection
 # PlutoTV US
 # ups.com
 tags.tiqcdn.com
 
+# NPAW Youbora (video QoE analytics)
 # PlutoTV US
 a-fds.youborafds01.com
 
@@ -12,6 +21,7 @@ ast.bild.de.greylabeldelivery.com
 cdn.opecloud.com
 www.asadcdn.com
 
+# Tealium iQ Tag Management, EU data center
 # Telekom MagentaCloud - Login
 tags-eu.tiqcdn.com
 
@@ -23,7 +33,7 @@ tags-eu.tiqcdn.com
 # te2.technical-service.net
 # te.ip-prod.aws-cbc.cloud
 
-# CMP - Breaks some Apps/Sites
+# Google Funding Choices (CMP) - Breaks some Apps/Sites
 fundingchoices.google.com
 fundingchoicesmessages.google.com
 
@@ -40,6 +50,8 @@ footprints-pa.googleapis.com
 
 # May interfere with some apps on Android, not confirmed.
 # https://github.com/hagezi/dns-blocklists/issues/2900#issuecomment-2590327413
+# Reported to break network-based location in Google Maps.
+# https://github.com/hagezi/dns-blocklists/issues/2900
 # Needed for speech-to-text with the Gboard keyboard on Galaxy smart watch.
 # https://github.com/hagezi/dns-blocklists/issues/2900#issuecomment-3478793925
 voilatile-pa.googleapis.com
@@ -52,20 +64,25 @@ voilatile-pa.googleapis.com
 # In some configurations or regions, blocking causes Google Maps to not provide current GPS data. Not reproducible on mass scale.
 userlocation.googleapis.com
 
-# Perplexity model selection on Android. The problem does not occur under iOS.
+# Eppo feature flagging and A/B testing (default API host of the Eppo SDK).
+# Perplexity Android app: model list won't open, so you can't pick a model.
+# Not reproducible on iOS.
 # https://github.com/hagezi/dns-blocklists/issues/6664
+# perplexity.ai (website, e.g. in Brave): page freezes as soon as you interact with it.
+# https://github.com/hagezi/dns-blocklists/issues/8956
 # Breaks search on booksy.com
 # https://github.com/hagezi/dns-blocklists/issues/7579#issuecomment-3479258974
 fscdn.eppo.cloud
 
 # NFL app iOS/Android gets stuck on the start screen
-# Related to tracking services.
+# Related to tracking services. conduit.redfast.com belongs to Redfast,
+# a subscriber engagement/retention platform for subscription services.
 conduit.redfast.com
 # https://github.com/hagezi/dns-blocklists/issues/8537
 # sedge.nfl.com
 ht4t7b8mjz.data.adobedc.net
 
-# Required for Xioami Find Device
+# Required for Xiaomi Find Device
 # https://github.com/hagezi/dns-blocklists/issues/7309
 cn.find.api.micloud.xiaomi.net
 eu.find.api.micloud.xiaomi.net
@@ -73,10 +90,11 @@ in.find.api.micloud.xiaomi.net
 us.find.api.micloud.xiaomi.net
 us2.find.api.micloud.xiaomi.net
 
-# Collect streaming quality data (such as buffering events, 
+# NPAW Youbora real-time telemetry endpoint.
+# Collects streaming quality data (such as buffering events,
 # playback smoothness, and video segment timings).
-# Blocking this domain has led to devices spamming the DNS resolver with requests 
-# every few seconds, which can disrupt normal streaming device functions 
+# Blocking this domain has led to devices spamming the DNS resolver with requests
+# every few seconds, which can disrupt normal streaming device functions
 # or cause buffering issues for some services.
 youboranqs01.com
 
@@ -86,14 +104,11 @@ www.googletagmanager.com
 # Videos on various sites (CNN, Time, ...)
 c.amazon-adsystem.com
 
-# Various Apps on Android (TomTom, …)
+# Various Apps on Android (TomTom, ...)
 # Not reproducible
 device-api.asnapieu.com
 
-# Perplexcity freezes randomly.
-# https://github.com/hagezi/dns-blocklists/issues/8956
-fscdn.eppo.cloud
-
+# PostHog (product analytics)
 # Restricts functionality on various pages, e.g. https://www.businesstimes.com.sg/breaking-news
 # https://github.com/hagezi/dns-blocklists/issues/9074
 # https://duckduckgo.github.io/tracker-radar-wiki/domains/posthog.com.html
@@ -259,22 +274,50 @@ css-load.com
 video-loads.com
 
 # BBC Videos - https://www.bbc.com/video
+# DoubleVerify (ad verification) and Optimizely (A/B testing)
 pub.doubleverify.com
 cdn.optimizely.com
 
 # CNBC
+# Piano (formerly Tinypass), paywall and subscription platform
 # https://github.com/hagezi/dns-blocklists/issues/11042
 buy.tinypass.com
 c2.piano.io
 cdn.tinypass.com
 experience.piano.io
 
+# Integral Ad Science (IAS), ad verification
 # Adblock-Detection on various sites - e.g. pcwelt.de (Admiral)
 dt.adsafeprotected.com
 
 # Breaks some on-demand/live videos of Mediaset programs from smart TVs
-# Because it is a disguised, popular CNAME tracker, it is not unblocked in the ultimate list.
+# It's a disguised, widely used CNAME tracker, so I keep it blocked in Ultimate.
 mediasetitalia01.wt-eu02.net
 
 # Prevents the Linkt app from launching (Network error).
 transurban.sc.omtrdc.net
+
+# CDN for Adobe Experience Platform Tags (formerly Adobe Launch/DTM),
+# Adobe's tag manager that loads Adobe Analytics, Target and other
+# marketing tags on many large sites. Blocking it stops that tracking.
+# Sites that depend on the Launch script (`_satellite`) for regular
+# functionality can break, for example missing content, broken buttons
+# or forms that don't submit.
+assets.adobedtm.com
+
+# Pinterest's static asset CDN. It serves the JavaScript and CSS for
+# pinterest.com itself, the "Pin It" buttons and embedded Pinterest widgets
+# on other sites, and the Pinterest Tag (`/ct/core.js`) used for
+# conversion tracking and ad targeting. Blocking it stops the Pinterest Tag,
+# but it also breaks pinterest.com (the site and web app won't load properly)
+# and removes Pin It buttons and Pinterest embeds on third-party sites.
+s.pinimg.com
+
+# Serves the LinkedIn Insight Tag (`li.lms-analytics/insight.min.js`),
+# LinkedIn's tracking script that websites embed for conversion tracking,
+# retargeting and audience analytics.
+# Blocking it stops that tracking with very little side effect:
+# linkedin.com itself loads from other hosts and keeps working.
+# At most, a few third-party sites might see minor glitches if their
+# own scripts expect the tag to be present.
+snap.licdn.com

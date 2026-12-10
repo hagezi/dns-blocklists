@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796422800 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796927880 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Social Networks - blocks access to social networks!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 22:20 UTC
-; Version: 2026.1204.2220.33
+; Last modified: 10 Dec 2026 18:38 UTC
+; Version: 2026.1210.1838.03
 ; Syntax: RPZ
-; Number of entries: 16258
+; Number of entries: 16248
 ;
 4erd.ac CNAME .
 *.4erd.ac CNAME .
@@ -1635,8 +1635,6 @@ social.raytec.co CNAME .
 *.social.raytec.co CNAME .
 rdrama.co CNAME .
 *.rdrama.co CNAME .
-snapkit.co CNAME .
-*.snapkit.co CNAME .
 t.co CNAME .
 *.t.co CNAME .
 social.tedium.co CNAME .
@@ -2097,8 +2095,6 @@ dillyofapickle.com CNAME .
 *.dillyofapickle.com CNAME .
 dimspace.com CNAME .
 *.dimspace.com CNAME .
-discord.com CNAME .
-*.discord.com CNAME .
 discord-activities.com CNAME .
 *.discord-activities.com CNAME .
 discordactivities.com CNAME .
@@ -6957,8 +6953,6 @@ daedal.io CNAME .
 *.daedal.io CNAME .
 lemmy.nx.dedyn.io CNAME .
 *.lemmy.nx.dedyn.io CNAME .
-discordapp.io CNAME .
-*.discordapp.io CNAME .
 lemmy.electricmonk.io CNAME .
 *.lemmy.electricmonk.io CNAME .
 mastodon.experienceadvisors.io CNAME .
@@ -6991,8 +6985,8 @@ networked-media.itp.io CNAME .
 *.networked-media.itp.io CNAME .
 androidbook2020.keiji.io CNAME .
 *.androidbook2020.keiji.io CNAME .
-linuxserver.io CNAME .
-*.linuxserver.io CNAME .
+mastodon.linuxserver.io CNAME .
+*.mastodon.linuxserver.io CNAME .
 m6n.io CNAME .
 *.m6n.io CNAME .
 lemmy.mair.io CNAME .
@@ -10221,8 +10215,6 @@ tube.fsx.one CNAME .
 *.tube.fsx.one CNAME .
 hns.one CNAME .
 *.hns.one CNAME .
-nitter.kareem.one CNAME .
-*.nitter.kareem.one CNAME .
 mi.kyanos.one CNAME .
 *.mi.kyanos.one CNAME .
 larkspur.one CNAME .
@@ -10475,8 +10467,6 @@ community.ahavaproductions.org CNAME .
 *.community.ahavaproductions.org CNAME .
 m.ai6yr.org CNAME .
 *.m.ai6yr.org CNAME .
-peertube.ai6yr.org CNAME .
-*.peertube.ai6yr.org CNAME .
 nr.akarinext.org CNAME .
 *.nr.akarinext.org CNAME .
 videos.alamaisondulibre.org CNAME .

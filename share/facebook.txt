@@ -1,3 +1,9 @@
+# META - Known issues
+# Every domain below is blocked in Multi ULTIMATE and can break a Meta app or feature.
+# Don't import this file as a whole allowlist. Only unblock the block that matches
+# the app or feature you actually use.
+
+# Graph API (graph.facebook.com is Meta's Graph API host, also used by the Marketing API)
 # Facebook/Messenger App Android/iOS (Comments, Messages)
 # Instagram App story videos
 b-graph-fallback.facebook.com
@@ -8,12 +14,13 @@ graph.fbpigeon.com
 graph.m-freeway.com
 z-m-graph.facebook.com
 
-# Facebook lite app (messages/notifications), Instagram application settings (slow loading)
+# Facebook Lite app (messages/notifications), Instagram application settings (slow loading)
 # Facebook/Messenger App Android/iOS (Avatars)
 web.facebook.com
 web-fallback.facebook.com
 
 # Used for third party tracking
+# connect.facebook.net serves the Meta Pixel script (fbevents.js) that websites embed.
 # Reels embeds on third party websites
 connect.facebook.com
 connect.facebook.net
@@ -27,11 +34,14 @@ ep7.facebook.com
 ep8.facebook.com
 ep9.facebook.com
 
-# Notifications?
+# MQTT, identified as a tracking domain. Unclear if it's also used for non-tracking purposes.
+# Only blocked in the aggressive lists (Pro++ and up).
+# Meta Horizon app: new messages from others don't show up.
+# Notifications may arrive with a delay, but they still arrive.
 # https://github.com/hagezi/dns-blocklists/issues/8430#issuecomment-4386468382
 mqtt-mini.facebook.com
 
-# Unblock if you use Whatsapp avatar creator, helpcenter or video effects
+# Unblock if you use the WhatsApp avatar creator, help center or video effects
 graph.whatsapp.com
 graph.whatsapp.net
 
@@ -42,9 +52,9 @@ graph.meta.com
 graph.meta.ai
 
 # *** NOTE ***
-# If you do not use Facebook or Instagram, block the following CNAMES, 
-# which will prevent almost all META graph tracking used on/in non-META websites or apps,
-# but will make the META apps unusable:
+# If you don't use Facebook or Instagram, block the following CNAMES.
+# That stops almost all META graph tracking used on/in non-META websites or apps,
+# but it makes the META apps unusable:
 # star-mini.c10r.facebook.com
 # star-mini.fallback.c10r.facebook.com
 # star.c10r.facebook.com
