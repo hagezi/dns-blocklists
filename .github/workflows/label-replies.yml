@@ -16,6 +16,7 @@ jobs:
     # keeps the job from starting for any other label
     if: contains(fromJSON('["already included", "dead", "ignored", "not-worth-it", "fixed-pending-release", "malicious/scam/phishing"]'), github.event.label.name)
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       issues: write
     steps:

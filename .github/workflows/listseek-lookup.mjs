@@ -1478,8 +1478,10 @@ async function main() {
   // The checks take minutes. If someone closed the issue in the meantime (a maintainer, the stale
   // script), leave it alone, above all don't close it a second time with a different reason.
   if (event.issue || scheduled) {
-    const fresh = await gh("GET", `/repos/${repo}/issues/${issue.number}`);
-    if (fresh.state === "closed") return log("issue was closed in the meantime, nothing written");
+    const fresh = await gh("GET", `/repos/${repo}/issues/${issue.number}`).catch((e) => warn(`could not re-read the issue: ${e.message}`) ?? null);
+    if (fresh?.state === "closed") return log("issue was closed in the meantime, nothing written");
+    // closing needs certainty, everything else is safe to write either way
+    if (!fresh && done) return log("could not confirm the issue is still open, left for the next check");
   }
   if (existing) {
     await gh("PATCH", `/repos/${repo}/issues/comments/${existing.id}`, { body });
