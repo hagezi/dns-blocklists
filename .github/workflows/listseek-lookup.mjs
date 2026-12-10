@@ -5,7 +5,8 @@
 // malware category, it also asks security DNS resolvers and threat intel services about the domains
 // and sets labels from the result.
 //
-// Labels it sets: blocked-by-secure-dns, flagged-by-security-vendor, not-listed.
+// Labels it sets: blocked-by-secure-dns, flagged-by-security-vendor, not-listed, and allow / deny plus
+// the assignee on requests that came in without them (filed through the API instead of the web form).
 // Labels it reads: allow / deny (request type), "waiting for feedback" (scheduled re-check),
 // vendor-false-positive (maintainer override, security labels stay off), fixed-pending-release (hands off).
 //
@@ -95,6 +96,9 @@ const REPORTED = {
   "referral": ["blocklist-referral-native", "whitelist-referral*"],
   "url shortener": ["urlshortener", "whitelist-urlshortener"],
 };
+
+// template entries without a list listseek can search, they are left out instead of shown as "not mapped"
+const REPORTED_IGNORE = new Set(["dns rebind protection"]);
 
 const SKIP = new Set(["0.0.0.0", "127.0.0.1", "::", "::1", "localhost"]);
 const IPV4 = /^\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?$/;
@@ -1118,8 +1122,9 @@ function reportedState(r, name) {
 }
 
 function reportedLine(r, kind, reported) {
-  if (reported.length === 0) return null;
-  const parts = reported.map((name) => {
+  const names = reported.filter((name) => !REPORTED_IGNORE.has(lc(name)));
+  if (names.length === 0) return null;
+  const parts = names.map((name) => {
     const st = reportedState(r, name);
     const shown = plain(name, 60);
     if (!st) return `${shown}: not mapped`;
@@ -1314,6 +1319,27 @@ async function cleanClosed(repo) {
   }
 }
 
+// Issues created through the API (scripts, AI tools) carry the form text, but GitHub only applies a
+// template's labels and assignees to issues filed through the web form. This fills in what is missing.
+async function adoptRequest(repo, issue, kind) {
+  const todo = [];
+  if (!labelNames(issue).some((l) => l === "allow" || l === "deny")) todo.push(["labels", { labels: [kind] }]);
+  if (!(issue.assignees ?? []).length) todo.push(["assignees", { assignees: [repo.split("/")[0]] }]);
+  for (const [what, body] of todo) {
+    if (DRY) {
+      log(`dry run: would set ${what} ${JSON.stringify(Object.values(body)[0])} on #${issue.number}`);
+      continue;
+    }
+    try {
+      await gh("POST", `/repos/${repo}/issues/${issue.number}/${what}`, body);
+      log(`set ${what} ${JSON.stringify(Object.values(body)[0])} on #${issue.number}`);
+      if (what === "labels") issue.labels = [...(issue.labels ?? []), { name: kind }];
+    } catch (e) {
+      warn(`could not set ${what} on #${issue.number}: ${e.message}`);
+    }
+  }
+}
+
 // Scheduled mode: finds the issues that wait for a block or flag to go away and checks each one in
 // its own process, so every issue gets a fresh time budget and one failure doesn't stop the rest.
 async function sweep(repo) {
@@ -1372,6 +1398,8 @@ async function main() {
   const parsed = parseIssue(issue);
   if (!parsed) return log("not an allowlist or denylist request, skipped");
   const { kind, domains, reported, category } = parsed;
+  // not on scheduled runs: those only touch an issue when a result changed
+  if (!scheduled && issue.state !== "closed") await adoptRequest(repo, issue, kind);
   // allowlist: always; denylist: only for malware/phishing, ads or tracking never show up there
   const secWanted = kind === "allow" || (kind === "deny" && SEC_DENY_CATEGORY.test(category));
   // the key decides whether an edit needs a new lookup, so it covers everything that changes the comment
