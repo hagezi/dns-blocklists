@@ -2,33 +2,41 @@ name: listseek lookup
 
 on:
   issues:
-    types: [opened, edited, reopened, labeled]
+    types: [opened, edited, reopened, closed, labeled, unlabeled]
   # re-check when someone reports back on a flagged issue, e.g. "the block is gone"
   issue_comment:
     types: [created]
+  # daily re-check of allowlist requests that wait for a block or flag to go away
+  schedule:
+    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       issue:
-        description: Issue number
+        description: Issue number, 0 runs the scheduled re-check
         required: true
         type: number
 
 permissions: {}
 
 concurrency:
-  group: listseek-lookup-${{ github.event.issue.number || inputs.issue }}
+  group: listseek-lookup-${{ github.event.issue.number || inputs.issue || 'recheck' }}
   cancel-in-progress: false
 
 jobs:
   lookup:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && inputs.issue != 0) ||
+      (github.event_name == 'issues' && github.event.action == 'closed' && github.event.issue.state_reason == 'completed' &&
+       (contains(github.event.issue.labels.*.name, 'blocked-by-secure-dns') ||
+        contains(github.event.issue.labels.*.name, 'flagged-by-security-vendor') ||
+        contains(github.event.issue.labels.*.name, 'not-listed'))) ||
       (github.event.issue.state == 'open' && (
         (github.event_name == 'issue_comment' &&
          github.event.issue.pull_request == null &&
          github.event.comment.user.type != 'Bot' &&
          (contains(github.event.issue.labels.*.name, 'blocked-by-secure-dns') ||
           contains(github.event.issue.labels.*.name, 'flagged-by-security-vendor'))) ||
+        (github.event_name == 'issues' && github.event.label.name == 'vendor-false-positive') ||
         (github.event_name == 'issues' && github.event.action == 'labeled' &&
          (github.event.label.name == 'allow' || github.event.label.name == 'deny') &&
          github.event.sender.login != github.event.issue.user.login) ||
@@ -56,4 +64,28 @@ jobs:
           ABUSECH_KEY: ${{ secrets.ABUSECH_KEY }}
           VT_KEY: ${{ secrets.VT_KEY }}
           # optional, NetAPI works without a key, a key raises the limit from 1000 to 5000 lookups a day
+          NETAPI_KEY: ${{ secrets.NETAPI_KEY }}
+
+  # Checks the open allowlist requests that carry a security label and "waiting for feedback".
+  # Comment and labels are only touched when the result changed, so the stale countdown keeps running.
+  recheck:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.issue == 0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/workflows
+          persist-credentials: false
+      - run: node .github/workflows/listseek-lookup.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RECHECK_SWEEP: 1
+          # per issue, leaves room for the second DNS check and the second list lookup
+          TIME_BUDGET_S: 600
+          ABUSECH_KEY: ${{ secrets.ABUSECH_KEY }}
+          VT_KEY: ${{ secrets.VT_KEY }}
           NETAPI_KEY: ${{ secrets.NETAPI_KEY }}

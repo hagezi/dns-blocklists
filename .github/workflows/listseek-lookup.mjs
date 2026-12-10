@@ -5,6 +5,10 @@
 // malware category, it also asks security DNS resolvers and threat intel services about the domains
 // and sets labels from the result.
 //
+// Labels it sets: blocked-by-secure-dns, flagged-by-security-vendor, not-listed.
+// Labels it reads: allow / deny (request type), "waiting for feedback" (scheduled re-check),
+// vendor-false-positive (maintainer override, security labels stay off), fixed-pending-release (hands off).
+//
 // Environment:
 //   GITHUB_TOKEN   token with issues: write
 //   ISSUE_NUMBER   issue to check on manual runs (workflow_dispatch)
@@ -14,12 +18,14 @@
 //   SECDNS=0       switches the security DNS check off
 //   NETAPI=0       switches the NetAPI lookup off
 //   TIME_BUDGET_S  overall time budget in seconds, keep it below the job timeout
+//   RECHECK_SWEEP=1  scheduled mode: re-checks the open allowlist requests that wait for a block or flag to go away
 //   DRY_RUN=1      prints the comment instead of posting it (DRY_OUT=<file> writes it to a file)
 
 import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { spawn } from "node:child_process";
 import http2 from "node:http2";
-import { domainToASCII } from "node:url";
+import { domainToASCII, fileURLToPath } from "node:url";
 
 const PAGE = process.env.LISTSEEK_URL || "https://hagezi-mirror.dnsbunker.org/listseek.php";
 const GH = process.env.GITHUB_API_URL || "https://api.github.com";
@@ -35,6 +41,14 @@ const SUMMARY_LISTS = 6;     // list families shown per table cell
 const COMMENT_LIMIT = 64000; // GitHub allows 65536 characters per comment
 const NEW_DAYS = 30;         // registered within this many days counts as newly registered
 const RECHECK_MIN_S = 3600;  // a comment on a flagged issue triggers a new check at most this often
+// scheduled re-check: open allowlist requests with a security label that wait for feedback
+const WAITING_LABEL = "waiting for feedback";
+const SWEEP_MAX = 20;        // issues re-checked per scheduled run
+const SWEEP_BUDGET_S = 5400; // no new issue is started after this many seconds
+const SWEEP_PAUSE_S = 60;    // pause between issues, keeps VirusTotal's 4 lookups per minute
+const SEC_CONFIRM_S = 180;   // a clean DNS result is checked again after this long before a label is dropped
+const LIST_CONFIRM_S = 120;  // the lists are looked up again after this long before a request is closed
+const CLEARED_MARKER = "<!-- domain-check-cleared -->";
 
 // labels set from the results, created on first use
 const LABELS = {
@@ -42,6 +56,10 @@ const LABELS = {
   vendor: { name: "flagged-by-security-vendor", color: "ff8c00", description: "Flagged as malicious by security vendors (VirusTotal, NetAPI)" },
   notListed: { name: "not-listed", color: "bfbfbf", description: "None of the requested domains is on the HaGeZi lists" },
 };
+// set by the maintainer when the vendors got it wrong: the security labels come off and stay off
+const OVERRIDE_LABEL = "vendor-false-positive";
+// set by the maintainer once a fix is in, the release workflow closes the issue, so the check keeps its hands off
+const FIXED_LABEL = "fixed-pending-release";
 // overall time budget, stays below the job's timeout-minutes so a comment still gets written
 const DEADLINE = Date.now() + (Number(process.env.TIME_BUDGET_S) || 420) * 1000;
 const RESERVE = 45000; // kept free for reading/writing the comment
@@ -908,12 +926,17 @@ function repIncomplete(sec, intel) {
 }
 
 // Entries for the callout: what the reporter should do (allowlist) or what backs up the request (denylist).
-function repItems(domains, f, kind, incomplete) {
+function repItems(domains, f, kind, incomplete, overridden) {
   const items = [];
   if (kind === "allow") {
     // only security DNS blocks and VirusTotal flags hold up an unblock
     const held = domains.filter((d) => f.get(d).dns.length || f.get(d).vt);
-    if (held.length) {
+    if (held.length && overridden) {
+      items.push({
+        level: 1,
+        lines: [...findingLines(domains, f), "The maintainer reviewed these results and treats them as a false positive, so they don't hold this request back."],
+      });
+    } else if (held.length) {
       items.push({
         level: 3,
         lines: [
@@ -940,7 +963,7 @@ function repItems(domains, f, kind, incomplete) {
 }
 
 // Reputation of the requested domains: summary lines, collapsed details and callout entries.
-function reputation(sec, intel, kind, wildcards = false) {
+function reputation(sec, intel, kind, wildcards = false, overridden = false) {
   if (!sec && !intel) return { summary: [], details: [], items: [] };
   const domains = uniq([...(sec?.rows ?? []), ...(intel?.rows ?? [])].map((r) => r.domain));
   const f = new Map(domains.map((d) => [d, flags(d, sec, intel)]));
@@ -953,7 +976,7 @@ function reputation(sec, intel, kind, wildcards = false) {
     ...(wildcards ? ["", "<sub>Wildcards are checked as their base domain (*.example.com as example.com).</sub>"] : []),
     "",
   ];
-  return { summary, details: repDetails(domains, f, sec, intel, kind), items: repItems(domains, f, kind, incomplete) };
+  return { summary, details: repDetails(domains, f, sec, intel, kind), items: repItems(domains, f, kind, incomplete, overridden) };
 }
 
 // all hints in one callout, its type follows the most serious entry (1 note, 2 warning, 3 caution)
@@ -988,11 +1011,14 @@ function labelStates(sec, intel, nl = null) {
   return out;
 }
 
+// what a check result means for one label: add it, remove it, or leave it alone (null)
+const labelAction = (st, has) => (st.on && !has ? "add" : !st.on && st.sure && has ? "remove" : null);
+
 async function syncLabels(repo, issue, states) {
   const current = new Set(labelNames(issue));
   for (const st of states) {
-    const has = current.has(st.name);
-    if (st.on && !has) {
+    const action = labelAction(st, current.has(st.name));
+    if (action === "add") {
       try {
         await gh("POST", `/repos/${repo}/labels`, { name: st.name, color: st.color, description: st.description });
       } catch (e) {
@@ -1000,7 +1026,7 @@ async function syncLabels(repo, issue, states) {
       }
       await gh("POST", `/repos/${repo}/issues/${issue.number}/labels`, { labels: [st.name] });
       log(`added label ${st.name}`);
-    } else if (!st.on && st.sure && has) {
+    } else if (action === "remove") {
       await gh("DELETE", `/repos/${repo}/issues/${issue.number}/labels/${encodeURIComponent(st.name)}`);
       log(`removed label ${st.name}`);
     }
@@ -1210,7 +1236,7 @@ function render(ctx, mode) {
   );
 
   // reputation: one line per domain here, the full table goes into the details
-  const rep = reputation(ctx.sec, ctx.intel, kind, ctx.wildcards);
+  const rep = reputation(ctx.sec, ctx.intel, kind, ctx.wildcards, ctx.overridden);
   out.push(...rep.summary);
 
   // one callout for everything that needs attention
@@ -1252,12 +1278,96 @@ function emptyComment(kind, key) {
   ].join("\n");
 }
 
+const SECURITY_LABELS = [LABELS.secureDns.name, LABELS.vendor.name];
+// the scheduled re-check only covers open allowlist requests that carry a security label and wait for feedback
+const awaitsRemoval = (issue) => {
+  const names = labelNames(issue);
+  return issue.state === "open" && !issue.pull_request && names.includes("allow") && names.includes(WAITING_LABEL) && !names.includes(OVERRIDE_LABEL) && !names.includes(FIXED_LABEL) && names.some((l) => SECURITY_LABELS.includes(l));
+};
+
+// A request closed as completed is settled, so the check labels come off. Closed as "not planned"
+// (stale, declined) they stay: they show why the request went nowhere, also in the related-issues list.
+const settled = (issue) => issue.state === "closed" && issue.state_reason === "completed";
+const CHECK_LABELS = Object.values(LABELS).map((l) => l.name);
+async function dropCheckLabels(repo, issue) {
+  for (const name of CHECK_LABELS.filter((l) => labelNames(issue).includes(l))) {
+    if (DRY) {
+      log(`dry run: would remove label ${name} from #${issue.number}`);
+      continue;
+    }
+    await gh("DELETE", `/repos/${repo}/issues/${issue.number}/labels/${encodeURIComponent(name)}`);
+    log(`removed label ${name} from #${issue.number}`);
+  }
+}
+
+// Issues closed by another workflow don't send a "closed" event (GitHub doesn't start workflows for
+// actions done with the default token), so the scheduled run picks up what is left over.
+async function cleanClosed(repo) {
+  const seen = new Set();
+  for (const name of CHECK_LABELS) {
+    const batch = await gh("GET", `/repos/${repo}/issues?state=closed&labels=${encodeURIComponent(name)}&sort=updated&direction=desc&per_page=100`);
+    for (const issue of batch) {
+      if (issue.pull_request || !settled(issue) || seen.has(issue.number)) continue;
+      seen.add(issue.number);
+      await dropCheckLabels(repo, issue);
+    }
+  }
+}
+
+// Scheduled mode: finds the issues that wait for a block or flag to go away and checks each one in
+// its own process, so every issue gets a fresh time budget and one failure doesn't stop the rest.
+async function sweep(repo) {
+  const started = Date.now();
+  await cleanClosed(repo).catch((e) => warn(`label cleanup on closed issues failed: ${e.message}`));
+  const found = [];
+  for (let page = 1; page <= 5; page++) {
+    const labels = encodeURIComponent(`allow,${WAITING_LABEL}`);
+    const batch = await gh("GET", `/repos/${repo}/issues?state=open&labels=${labels}&sort=created&direction=asc&per_page=100&page=${page}`);
+    found.push(...batch.filter(awaitsRemoval));
+    if (batch.length < 100) break;
+  }
+  if (found.length === 0) return log("no open allowlist request is waiting for a block or flag to go away");
+  // start at a different issue each day, so all of them get their turn even when a run hits its limits
+  const start = Math.floor(Date.now() / 86400000) % found.length;
+  const todo = [...found.slice(start), ...found.slice(0, start)].slice(0, SWEEP_MAX);
+  log(`${plural(found.length, "issue")} waiting, checking ${todo.length}`);
+  const env = { ...process.env, SCHEDULED: "1" };
+  delete env.RECHECK_SWEEP;
+  delete env.GITHUB_EVENT_PATH;
+  let failed = 0;
+  for (const [n, issue] of todo.entries()) {
+    if (Date.now() - started > SWEEP_BUDGET_S * 1000) {
+      warn(`time is up, ${plural(todo.length - n, "issue")} left for the next run`);
+      break;
+    }
+    if (n && VT_KEY) await sleep(SWEEP_PAUSE_S * 1000);
+    log(`::group::#${issue.number} ${cmd(issue.title)}`);
+    const code = await new Promise((resolve) => {
+      const child = spawn(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...env, ISSUE_NUMBER: String(issue.number) }, stdio: "inherit" });
+      child.on("error", () => resolve(1));
+      child.on("close", resolve);
+    });
+    log("::endgroup::");
+    if (code !== 0) failed++;
+  }
+  if (failed) {
+    console.log(`::error::${plural(failed, "re-check")} failed`);
+    process.exitCode = 1;
+  }
+}
+
 async function main() {
-  const event = process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8")) : {};
   const repo = process.env.GITHUB_REPOSITORY || "hagezi/dns-blocklists";
+  if (process.env.RECHECK_SWEEP === "1") return sweep(repo);
+  const scheduled = process.env.SCHEDULED === "1";
+  const event = process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, "utf8")) : {};
   const manual = !event.issue;
   const issue = event.issue ?? (await gh("GET", `/repos/${repo}/issues/${Number(process.env.ISSUE_NUMBER || event.inputs?.issue)}`));
   if (issue.pull_request) return log("pull request, skipped");
+  if (event.action === "closed") return settled(issue) ? dropCheckLabels(repo, issue) : log("closed as not planned, labels stay");
+  if (!manual && labelNames(issue).includes(FIXED_LABEL)) return log(`"${FIXED_LABEL}" is set, the release workflow takes it from here, skipped`);
+  // the labels may have changed since the scheduled run listed the issue
+  if (scheduled && !awaitsRemoval(issue)) return log("no longer waiting for a block or flag to go away, skipped");
   if (event.action === "edited" && !event.changes?.body) return log("body unchanged, skipped");
   const parsed = parseIssue(issue);
   if (!parsed) return log("not an allowlist or denylist request, skipped");
@@ -1271,25 +1381,28 @@ async function main() {
   const recheck = Boolean(event.comment) && event.action === "created";
   if (recheck) {
     if (event.comment.user?.type === "Bot") return log("bot comment, skipped");
-    const flagged = labelNames(issue).some((l) => [LABELS.secureDns.name, LABELS.vendor.name].includes(l));
+    const flagged = labelNames(issue).some((l) => SECURITY_LABELS.includes(l));
     if (!flagged) return log("comment on an issue without security labels, skipped");
     if (!existing) return log("no lookup comment yet, skipped");
     const sinceMs = Date.now() - Date.parse(existing.updated_at);
     if (sinceMs < RECHECK_MIN_S * 1000) return log(`last check ${Math.round(sinceMs / 60000)} min ago, re-check skipped (once per ${RECHECK_MIN_S / 60} min)`);
     log("re-check requested by a comment");
   }
-  // manual runs, reopened issues and re-checks always refresh, the lists may have changed since
-  const force = manual || event.action === "reopened" || recheck;
+  // the maintainer's false-positive label switches the security labels off, taking it away switches them back on
+  const overridden = labelNames(issue).includes(OVERRIDE_LABEL);
+  const overrideChanged = ["labeled", "unlabeled"].includes(event.action) && lc(event.label?.name ?? "") === OVERRIDE_LABEL;
+  // manual runs, reopened issues, re-checks and a changed false-positive label always refresh
+  const force = manual || event.action === "reopened" || recheck || overrideChanged;
   if (!force && existing && String(existing.body).includes(`key=${key}`)) return log("domains unchanged, skipped");
   let body;
   let sec = null;
   let intel = null;
   let nl = null;
+  const use = domains.slice(0, MAX_DOMAINS);
   if (domains.length === 0) {
     if (event.action === "edited" && !existing) return log("no domains, skipped");
     body = emptyComment(kind, key);
   } else {
-    const use = domains.slice(0, MAX_DOMAINS);
     let data;
     try {
       data = await lookup(use);
@@ -1306,12 +1419,23 @@ async function main() {
         threatIntel(use).catch((e) => warn(`threat intel failed: ${e.message}`) ?? null),
       ]);
     }
+    // One clean answer isn't enough to drop the label on a scheduled run, resolvers flap while a
+    // vendor updates its lists. Ask again a little later and go with the second result.
+    if (scheduled && sec?.complete && !sec.blocked && labelNames(issue).includes(LABELS.secureDns.name)) {
+      if (left() - RESERVE > (SEC_CONFIRM_S + 30) * 1000) {
+        log(`security DNS looks clean, checking again in ${SEC_CONFIRM_S} s`);
+        await sleep(SEC_CONFIRM_S * 1000);
+        sec = (await securityCheck(use).catch((e) => warn(`security DNS check failed: ${e.message}`) ?? null)) ?? { ...sec, complete: false };
+      } else {
+        sec.complete = false; // no time left to confirm, the label stays for now
+      }
+    }
     if (kind === "allow" && data.results.length) nl = notListed(data);
     if (data.results.length === 0) {
       body = emptyComment(kind, key);
     } else {
       const regs = await registrations(data.results);
-      const ctx = { kind, reported, data, regs, sec, intel, notListed: nl, wildcards: use.some((d) => d.startsWith("*.")), total: domains.length, checked: use.length, key };
+      const ctx = { kind, reported, data, regs, sec, intel, notListed: nl, wildcards: use.some((d) => d.startsWith("*.")), overridden, total: domains.length, checked: use.length, key };
       body = render(ctx, "full");
       if (body.length > COMMENT_LIMIT) body = render(ctx, "table");
       if (body.length > COMMENT_LIMIT) {
@@ -1322,10 +1446,33 @@ async function main() {
       }
     }
   }
+  const labels = overridden
+    ? [...labelStates(sec, intel, nl).filter((st) => !SECURITY_LABELS.includes(st.name)), ...[LABELS.secureDns, LABELS.vendor].map((l) => ({ ...l, on: false, sure: true }))]
+    : labelStates(sec, intel, nl);
+  const current = new Set(labelNames(issue));
+  // A re-check that finds none of the requested domains on the lists anymore closes the request, there is
+  // nothing left to unblock. That only goes for requests the last check still found blocked, one that was
+  // never listed stays open for an answer.
+  const done = (scheduled || recheck) && kind === "allow" && Boolean(nl?.all) && !current.has(LABELS.notListed.name);
+  if (done) {
+    // Closing is the one step that doesn't correct itself, so it needs two complete lookups that agree.
+    // Without them nothing is written at all: a "not-listed" label set now would keep the request open for good.
+    const unsure = (why) => log(`no requested domain looks blocked anymore, but ${why}, left for the next check`);
+    if (!nl.complete) return unsure("the lookup was incomplete");
+    if (left() - RESERVE < (LIST_CONFIRM_S + 60) * 1000) return unsure("there is no time left to confirm it");
+    log(`no requested domain looks blocked anymore, looking up again in ${LIST_CONFIRM_S} s`);
+    await sleep(LIST_CONFIRM_S * 1000);
+    const again = await lookup(use).then(notListed).catch(() => null);
+    if (!again?.all || !again.complete) return unsure("the second lookup disagrees");
+  }
+  // A scheduled re-check only writes when something changes. Updating the comment counts as activity,
+  // and an issue that is still blocked should keep running towards its stale date.
+  if (scheduled && !done && !labels.some((st) => labelAction(st, current.has(st.name)))) return log("nothing changed, comment and labels left as they are");
   if (DRY) {
     if (process.env.DRY_OUT) await writeFile(process.env.DRY_OUT, body);
     else log(body);
-    for (const st of labelStates(sec, intel, nl)) log(`dry run: label ${st.name} ${st.on ? "would be set" : st.sure ? "would be removed if present" : "unchanged (incomplete check)"}`);
+    for (const st of labels) log(`dry run: label ${st.name} ${st.on ? "would be set" : st.sure ? "would be removed if present" : "unchanged (incomplete check)"}`);
+    if (done) log(`dry run: would remove the check labels and "${WAITING_LABEL}" and close #${issue.number} as completed`);
     return log(`dry run: ${existing ? "would update comment " + existing.id : "would create comment"} on #${issue.number}`);
   }
   if (existing) {
@@ -1335,13 +1482,37 @@ async function main() {
     const c = await gh("POST", `/repos/${repo}/issues/${issue.number}/comments`, { body });
     log(`created comment ${c.id} on #${issue.number}`);
   }
-  const labels = labelStates(sec, intel, nl);
-  if (labels.length) {
-    try {
-      await syncLabels(repo, issue, labels);
-    } catch (e) {
-      warn(`label update failed: ${e.message}`);
+  if (done) {
+    for (const name of [WAITING_LABEL, ...CHECK_LABELS]) {
+      if (!current.has(name)) continue;
+      await gh("DELETE", `/repos/${repo}/issues/${issue.number}/labels/${encodeURIComponent(name)}`);
+      log(`removed label ${name}`);
     }
+    const text = `${domains.length === 1 ? "The requested domain is" : "The requested domains are"} no longer blocked by the HaGeZi lists, so this request is done. Closing it as completed.`;
+    await gh("POST", `/repos/${repo}/issues/${issue.number}/comments`, { body: `${text}\n\n${CLEARED_MARKER}` });
+    await gh("PATCH", `/repos/${repo}/issues/${issue.number}`, { state: "closed", state_reason: "completed" });
+    return log(`closed #${issue.number} as completed, no requested domain is on the lists anymore`);
+  }
+  try {
+    await syncLabels(repo, issue, labels);
+  } catch (e) {
+    return warn(`label update failed: ${e.message}`);
+  }
+  // the last security label is gone: tell the maintainer and the reporter, a comment edit notifies nobody
+  for (const st of labels) {
+    const action = labelAction(st, current.has(st.name));
+    if (action === "add") current.add(st.name);
+    if (action === "remove") current.delete(st.name);
+  }
+  if (scheduled && !SECURITY_LABELS.some((l) => current.has(l))) {
+    // from here on the request waits for the maintainer, not for the reporter
+    if (current.has(WAITING_LABEL)) {
+      await gh("DELETE", `/repos/${repo}/issues/${issue.number}/labels/${encodeURIComponent(WAITING_LABEL)}`);
+      log(`removed label ${WAITING_LABEL}`);
+    }
+    const text = "The security DNS blocks and vendor flags on the requested domains are gone, so this request can be looked at again.";
+    await gh("POST", `/repos/${repo}/issues/${issue.number}/comments`, { body: `${text}\n\n${CLEARED_MARKER}` });
+    log(`posted the all-clear comment on #${issue.number}`);
   }
 }
 
