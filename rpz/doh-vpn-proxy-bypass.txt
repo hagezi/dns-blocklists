@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796944380 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796975820 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS/VPN/Tor/Proxy Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 10 Dec 2026 23:13 UTC
-; Version: 2026.1210.2313.57
+; Last modified: 11 Dec 2026 07:57 UTC
+; Version: 2026.1211.0757.59
 ; Syntax: RPZ
-; Number of entries: 31602
+; Number of entries: 31608
 ;
 bebra.ac CNAME .
 *.bebra.ac CNAME .
@@ -9743,6 +9743,8 @@ maskedip.com CNAME .
 *.maskedip.com CNAME .
 masontungsten.com CNAME .
 *.masontungsten.com CNAME .
+masqvpn.com CNAME .
+*.masqvpn.com CNAME .
 masterrepo.com CNAME .
 *.masterrepo.com CNAME .
 masterspn.com CNAME .
@@ -11423,8 +11425,6 @@ proxy.pyxelworld.com CNAME .
 *.proxy.pyxelworld.com CNAME .
 www-proxy.pyxelworld.com CNAME .
 *.www-proxy.pyxelworld.com CNAME .
-pz-kuailian.com CNAME .
-*.pz-kuailian.com CNAME .
 q1oen10j.com CNAME .
 *.q1oen10j.com CNAME .
 q6b2logs.com CNAME .
@@ -12733,6 +12733,8 @@ thankvpn.com CNAME .
 *.thankvpn.com CNAME .
 the-cloak.com CNAME .
 *.the-cloak.com CNAME .
+the-social-proxy.com CNAME .
+*.the-social-proxy.com CNAME .
 102.theartieschaffer.com CNAME .
 *.102.theartieschaffer.com CNAME .
 111.theartieschaffer.com CNAME .
@@ -13025,6 +13027,8 @@ dns.tuankhaiit.com CNAME .
 *.dns.tuankhaiit.com CNAME .
 tubeprox.com CNAME .
 *.tubeprox.com CNAME .
+tuktukvpnpromo.com CNAME .
+*.tuktukvpnpromo.com CNAME .
 tundracanyon.com CNAME .
 *.tundracanyon.com CNAME .
 tungstenhorizon.com CNAME .
@@ -17321,6 +17325,8 @@ dns.olpploiopkuyhiopsfrt.info CNAME .
 *.dns.olpploiopkuyhiopsfrt.info CNAME .
 onconnect.info CNAME .
 *.onconnect.info CNAME .
+onedown.info CNAME .
+*.onedown.info CNAME .
 adguard.onlyfriends.info CNAME .
 *.adguard.onlyfriends.info CNAME .
 opsvpn.info CNAME .

@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796942820 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1796974260 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 10 Dec 2026 22:47 UTC
-; Version: 2026.1210.2247.35
+; Last modified: 11 Dec 2026 07:31 UTC
+; Version: 2026.1211.0731.55
 ; Syntax: RPZ
-; Number of entries: 18800
+; Number of entries: 18804
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -3009,8 +3009,6 @@ abbriv.com CNAME .
 *.abbriv.com CNAME .
 abbrr.com CNAME .
 *.abbrr.com CNAME .
-abbybrickner.com CNAME .
-*.abbybrickner.com CNAME .
 aboutmywebsite.com CNAME .
 *.aboutmywebsite.com CNAME .
 abroad-links.com CNAME .
@@ -5237,6 +5235,8 @@ info.montbell.com CNAME .
 *.info.montbell.com CNAME .
 moourl.com CNAME .
 *.moourl.com CNAME .
+morganchris.com CNAME .
+*.morganchris.com CNAME .
 morphurl.com CNAME .
 *.morphurl.com CNAME .
 motiatech.com CNAME .
@@ -10873,6 +10873,8 @@ yon.ir CNAME .
 *.yon.ir CNAME .
 yourl.ir CNAME .
 *.yourl.ir CNAME .
+yun.ir CNAME .
+*.yun.ir CNAME .
 zeek.ir CNAME .
 *.zeek.ir CNAME .
 zrpl.ir CNAME .
@@ -14611,6 +14613,8 @@ short-link.net CNAME .
 *.short-link.net CNAME .
 shortco.net CNAME .
 *.shortco.net CNAME .
+shorte.net CNAME .
+*.shorte.net CNAME .
 shortener.net CNAME .
 *.shortener.net CNAME .
 shortenerlink.net CNAME .
