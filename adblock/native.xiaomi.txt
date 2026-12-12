@@ -6,10 +6,10 @@
 ! Issues: https://github.com/hagezi/dns-blocklists/issues
 ! Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ! Expires: 8 hours
-! Last modified: 04 Dec 2026 22:23 UTC
-! Version: 2026.1204.2223.40
+! Last modified: 11 Dec 2026 22:19 UTC
+! Version: 2026.1211.2219.00
 ! Syntax: AdBlock
-! Number of entries: 412
+! Number of entries: 364
 !
 ||traffic-media.co.uk^
 ||mistat.india.xiaomi.com.edgesuite.net^
@@ -103,8 +103,6 @@
 ||cdn1.static.home.miui.com^
 ||api.accelerator.intl.miui.com^
 ||api.aurogon.intl.miui.com^
-||activity.browser.intl.miui.com^
-||api.browser.intl.miui.com^
 ||hot.browser.intl.miui.com^
 ||r.browser.intl.miui.com^
 ||api.brs.intl.miui.com^
@@ -135,12 +133,6 @@
 ||miui-l7-data-other-c3.pt.miui.com^
 ||adv.l7.34.sec.miui.com^
 ||nginx.34.sec.miui.com^
-||analytics.ff.avast.sec.miui.com^
-||apkrep.ff.avast.sec.miui.com^
-||au.ff.avast.sec.miui.com^
-||auth.ff.avast.sec.miui.com^
-||ip-info.ff.avast.sec.miui.com^
-||streamback.ff.avast.sec.miui.com^
 ||cse.avlyun.sec.miui.com^
 ||log-abroad.avlyun.sec.miui.com^
 ||logupdate.avlyun.sec.miui.com^
@@ -150,7 +142,6 @@
 ||srv.greenguard.sec.miui.com^
 ||app.greengurad.sec.miui.com^
 ||info.analysis.kp.sec.miui.com^
-||r.sg.sec.miui.com^
 ||adv.sec.miui.com^
 ||api.sec.miui.com^
 ||cdna.sec.miui.com^
@@ -162,12 +153,9 @@
 ||flow.sec.miui.com^
 ||gamebox.sec.miui.com^
 ||mazu.sec.miui.com^
-||nav.sec.miui.com^
 ||p.sec.miui.com^
-||pmir.sec.miui.com^
 ||port.sec.miui.com^
 ||proxy.sec.miui.com^
-||sentry.sec.miui.com^
 ||srv.sec.miui.com^
 ||transfer.sec.miui.com^
 ||xlmc.sec.miui.com^
@@ -216,22 +204,13 @@
 ||o2o.api.xiaomi.com^
 ||shoes.app-xae.xiaomi.com^
 ||mon.be.xiaomi.com^
-||sentry.be.xiaomi.com^
 ||image.box.xiaomi.com^
 ||package.box.xiaomi.com^
 ||bgp.fe01.c3.xiaomi.com^
 ||api.developer.xiaomi.com^
 ||api.device.xiaomi.net^
-||extranet.c3.miui-l7-feedback.1irknwwveg.elb.xiaomi.com^
 ||extranet.c3.feedback.2ddfrkx42q.elb.xiaomi.com^
-||extranet.eu-east-1.miui-l7-feedback.c7qiwffdmn.elb.xiaomi.com^
-||extranet.ap-southeast-1.miui-l7-feedback.d6ocem01vo.elb.xiaomi.com^
-||intranet.c3.bigdata-l7-trackservice.eup4xvxeqr.elb.xiaomi.com^
-||extranet.eu-east-1.miui-l7-feedback.fvlyh0lisv.elb.xiaomi.com^
 ||extranet.ap-south-1.miui-l7-feedback.gualne84bg.elb.xiaomi.com^
-||extranet.c4.miui-l7-feedback.izsagsovue.elb.xiaomi.com^
-||extranet.c3.bigdata-l7-trackservice.nbnpzmfyom.elb.xiaomi.com^
-||extranet.c4.miui-l7-feedback.q2fo3bs76f.elb.xiaomi.com^
 ||extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com^
 ||extranet.ap-southeast-1.miui-l7-feedback.s3hawgekth.elb.xiaomi.com^
 ||extranet.c3.bigdata-l7-dp-lan.x0x8wmy6im.elb.xiaomi.com^
@@ -283,7 +262,6 @@
 ||th-miuilog.sms.intl.xiaomi.com^
 ||tr-miuilog.sms.intl.xiaomi.com^
 ||vn-miuilog.sms.intl.xiaomi.com^
-||sec-cdn.static.intl.xiaomi.net^
 ||ad.intl.xiaomi.com^
 ||mistat.intl.xiaomi.com^
 ||sdkconfig.intl.xiaomi.com^
@@ -313,20 +291,11 @@
 ||invoice.netroam.mihome.xiaomi.net^
 ||file.cdn.mvideo.xiaomi.com^
 ||image.cdn.mvideo.xiaomi.com^
-||staging.appapi.n.xiaomi.com^
-||dev.staging.api.developer.n.xiaomi.com^
 ||dev.market.n.xiaomi.com^
 ||staging.market.n.xiaomi.com^
-||api.account.preview.n.xiaomi.net^
-||micloudevents.preview.n.xiaomi.com^
 ||dev.api.zhuti.n.xiaomi.com^
-||staging.api.zhuti.n.xiaomi.com^
-||logs.n.xiaomi.com^
-||mon.n.xiaomi.com^
-||report.n.xiaomi.com^
 ||11-c3.bigdata.ctc.neo.xiaomi.com^
 ||5-c3.bigdata.ctc.neo.xiaomi.com^
-||tj1.staging.nfcpay.xiaomi.com^
 ||appstore.cdn.pandora.xiaomi.com^
 ||gallery.cdn.pandora.xiaomi.com^
 ||image.cdn.pandora.xiaomi.com^
@@ -349,12 +318,10 @@
 ||c3mini.pandora.xiaomi.com^
 ||comc4l7.pandora.xiaomi.com^
 ||de.pandora.xiaomi.com^
-||dvb.pandora.xiaomi.com^
 ||gstat.pandora.xiaomi.com^
 ||lg-bgp-misc.pandora.xiaomi.com^
 ||mantual.pandora.xiaomi.com^
 ||mi4crawler.pandora.xiaomi.com^
-||milink.pandora.xiaomi.com^
 ||misc.pandora.xiaomi.com^
 ||mishop.pandora.xiaomi.com^
 ||mob.pandora.xiaomi.com^
@@ -368,24 +335,11 @@
 ||tvepg.pandora.xiaomi.com^
 ||upgrade.pandora.xiaomi.com^
 ||w.pandora.xiaomi.com^
-||tj1.staging.pay.xiaomi.com^
 ||tj1.stagingouter.pay.xiaomi.com^
-||tj1.test.pay.xiaomi.com^
 ||sentry.pay.xiaomi.com^
-||tj1.staging.ins.pt.xiaomi.com^
-||tj1.master.pt.xiaomi.com^
-||tj1.staging.mifi.pt.xiaomi.com^
-||tj1.payment.pt.xiaomi.com^
-||monitor.scf.pt.xiaomi.com^
-||tj1.scf.pt.xiaomi.com^
-||tj1-new.scf.pt.xiaomi.com^
 ||mibi.stat.pt.xiaomi.com^
-||staging.stat.pt.xiaomi.com^
-||bugreport.pt.xiaomi.com^
 ||cdn-exp-sg-recommend.pt.xiaomi.com^
-||log.pt.xiaomi.com^
 ||sentry.pt.xiaomi.com^
-||staging-analyze.pt.xiaomi.com^
 ||sec.resource.xiaomi.net^
 ||ad.rus.xiaomi.com^
 ||mistat.rus.xiaomi.com^
@@ -396,8 +350,6 @@
 ||a.union.xiaomi.com^
 ||p.www.xiaomi.com^
 ||stat.www.xiaomi.com^
-||console.admin.xmpush.xiaomi.com^
-||test.admin.xmpush.xiaomi.com^
 ||api.xmpush.xiaomi.com^
 ||callback.xmpush.xiaomi.com^
 ||emq.xmpush.xiaomi.com^

@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796422920 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797027420 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Microsoft Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 22:22 UTC
-; Version: 2026.1204.2222.19
+; Last modified: 11 Dec 2026 22:17 UTC
+; Version: 2026.1211.2217.48
 ; Syntax: RPZ
-; Number of entries: 812
+; Number of entries: 800
 ;
 h4g3z1-native-winoffice.web.app CNAME .
 *.h4g3z1-native-winoffice.web.app CNAME .
@@ -542,8 +542,8 @@ o.xbox.com CNAME .
 *.o.xbox.com CNAME .
 beacons.xboxlive.com CNAME .
 *.beacons.xboxlive.com CNAME .
-identity.nel.measure.office.net.intern.schreinereistumpf.de CNAME .
-*.identity.nel.measure.office.net.intern.schreinereistumpf.de CNAME .
+measure.office.net.intern.schreinereistumpf.de CNAME .
+*.measure.office.net.intern.schreinereistumpf.de CNAME .
 js.cdn.applicationinsights.io CNAME .
 *.js.cdn.applicationinsights.io CNAME .
 js0.cdn.applicationinsights.io CNAME .
@@ -584,18 +584,8 @@ measure.office.net.edgesuite.net CNAME .
 *.measure.office.net.edgesuite.net CNAME .
 75bc19db85aa9954cde5a58575d3a319.fp.measure.office.com.homeonair.net CNAME .
 *.75bc19db85aa9954cde5a58575d3a319.fp.measure.office.com.homeonair.net CNAME .
-ecs.nel.measure.office.net.homeonair.net CNAME .
-*.ecs.nel.measure.office.net.homeonair.net CNAME .
-excelonline.nel.measure.office.net.homeonair.net CNAME .
-*.excelonline.nel.measure.office.net.homeonair.net CNAME .
-m365cdn.nel.measure.office.net.homeonair.net CNAME .
-*.m365cdn.nel.measure.office.net.homeonair.net CNAME .
-onenoteonline.nel.measure.office.net.homeonair.net CNAME .
-*.onenoteonline.nel.measure.office.net.homeonair.net CNAME .
-spo.nel.measure.office.net.homeonair.net CNAME .
-*.spo.nel.measure.office.net.homeonair.net CNAME .
-teams.nel.measure.office.net.homeonair.net CNAME .
-*.teams.nel.measure.office.net.homeonair.net CNAME .
+measure.office.net.homeonair.net CNAME .
+*.measure.office.net.homeonair.net CNAME .
 location.live.net CNAME .
 *.location.live.net CNAME .
 gateway.bingviz.microsoftapp.net CNAME .
@@ -648,8 +638,8 @@ win10-trt.msedge.net CNAME .
 *.win10-trt.msedge.net CNAME .
 measure.office.net CNAME .
 *.measure.office.net CNAME .
-prod.editor.ads.trafficmanager.net CNAME .
-*.prod.editor.ads.trafficmanager.net CNAME .
+ads.trafficmanager.net CNAME .
+*.ads.trafficmanager.net CNAME .
 adsdk.trafficmanager.net CNAME .
 *.adsdk.trafficmanager.net CNAME .
 agps-location-livenet.trafficmanager.net CNAME .
@@ -706,8 +696,6 @@ office-events-data.trafficmanager.net CNAME .
 *.office-events-data.trafficmanager.net CNAME .
 oms-analytics.trafficmanager.net CNAME .
 *.oms-analytics.trafficmanager.net CNAME .
-partnerfraudevents.trafficmanager.net CNAME .
-*.partnerfraudevents.trafficmanager.net CNAME .
 pixel-sync.trafficmanager.net CNAME .
 *.pixel-sync.trafficmanager.net CNAME .
 self-events-data.trafficmanager.net CNAME .

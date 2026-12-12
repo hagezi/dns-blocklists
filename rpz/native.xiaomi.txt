@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796422980 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797027540 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Xiaomi Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 22:23 UTC
-; Version: 2026.1204.2223.40
+; Last modified: 11 Dec 2026 22:19 UTC
+; Version: 2026.1211.2219.00
 ; Syntax: RPZ
-; Number of entries: 824
+; Number of entries: 728
 ;
 h4g3z1-native-xiaomi.web.app CNAME .
 *.h4g3z1-native-xiaomi.web.app CNAME .
@@ -168,10 +168,6 @@ api.accelerator.intl.miui.com CNAME .
 *.api.accelerator.intl.miui.com CNAME .
 api.aurogon.intl.miui.com CNAME .
 *.api.aurogon.intl.miui.com CNAME .
-activity.browser.intl.miui.com CNAME .
-*.activity.browser.intl.miui.com CNAME .
-api.browser.intl.miui.com CNAME .
-*.api.browser.intl.miui.com CNAME .
 hot.browser.intl.miui.com CNAME .
 *.hot.browser.intl.miui.com CNAME .
 r.browser.intl.miui.com CNAME .
@@ -246,18 +242,6 @@ adv.sec.miui.com CNAME .
 *.adv.sec.miui.com CNAME .
 api.sec.miui.com CNAME .
 *.api.sec.miui.com CNAME .
-analytics.ff.avast.sec.miui.com CNAME .
-*.analytics.ff.avast.sec.miui.com CNAME .
-apkrep.ff.avast.sec.miui.com CNAME .
-*.apkrep.ff.avast.sec.miui.com CNAME .
-au.ff.avast.sec.miui.com CNAME .
-*.au.ff.avast.sec.miui.com CNAME .
-auth.ff.avast.sec.miui.com CNAME .
-*.auth.ff.avast.sec.miui.com CNAME .
-ip-info.ff.avast.sec.miui.com CNAME .
-*.ip-info.ff.avast.sec.miui.com CNAME .
-streamback.ff.avast.sec.miui.com CNAME .
-*.streamback.ff.avast.sec.miui.com CNAME .
 cse.avlyun.sec.miui.com CNAME .
 *.cse.avlyun.sec.miui.com CNAME .
 log-abroad.avlyun.sec.miui.com CNAME .
@@ -294,20 +278,12 @@ info.analysis.kp.sec.miui.com CNAME .
 *.info.analysis.kp.sec.miui.com CNAME .
 mazu.sec.miui.com CNAME .
 *.mazu.sec.miui.com CNAME .
-nav.sec.miui.com CNAME .
-*.nav.sec.miui.com CNAME .
 p.sec.miui.com CNAME .
 *.p.sec.miui.com CNAME .
-pmir.sec.miui.com CNAME .
-*.pmir.sec.miui.com CNAME .
 port.sec.miui.com CNAME .
 *.port.sec.miui.com CNAME .
 proxy.sec.miui.com CNAME .
 *.proxy.sec.miui.com CNAME .
-sentry.sec.miui.com CNAME .
-*.sentry.sec.miui.com CNAME .
-r.sg.sec.miui.com CNAME .
-*.r.sg.sec.miui.com CNAME .
 srv.sec.miui.com CNAME .
 *.srv.sec.miui.com CNAME .
 transfer.sec.miui.com CNAME .
@@ -378,8 +354,6 @@ shoes.app-xae.xiaomi.com CNAME .
 *.shoes.app-xae.xiaomi.com CNAME .
 mon.be.xiaomi.com CNAME .
 *.mon.be.xiaomi.com CNAME .
-sentry.be.xiaomi.com CNAME .
-*.sentry.be.xiaomi.com CNAME .
 image.box.xiaomi.com CNAME .
 *.image.box.xiaomi.com CNAME .
 package.box.xiaomi.com CNAME .
@@ -390,26 +364,10 @@ d.xiaomi.com CNAME .
 *.d.xiaomi.com CNAME .
 api.developer.xiaomi.com CNAME .
 *.api.developer.xiaomi.com CNAME .
-extranet.c3.miui-l7-feedback.1irknwwveg.elb.xiaomi.com CNAME .
-*.extranet.c3.miui-l7-feedback.1irknwwveg.elb.xiaomi.com CNAME .
 extranet.c3.feedback.2ddfrkx42q.elb.xiaomi.com CNAME .
 *.extranet.c3.feedback.2ddfrkx42q.elb.xiaomi.com CNAME .
-extranet.eu-east-1.miui-l7-feedback.c7qiwffdmn.elb.xiaomi.com CNAME .
-*.extranet.eu-east-1.miui-l7-feedback.c7qiwffdmn.elb.xiaomi.com CNAME .
-extranet.ap-southeast-1.miui-l7-feedback.d6ocem01vo.elb.xiaomi.com CNAME .
-*.extranet.ap-southeast-1.miui-l7-feedback.d6ocem01vo.elb.xiaomi.com CNAME .
-intranet.c3.bigdata-l7-trackservice.eup4xvxeqr.elb.xiaomi.com CNAME .
-*.intranet.c3.bigdata-l7-trackservice.eup4xvxeqr.elb.xiaomi.com CNAME .
-extranet.eu-east-1.miui-l7-feedback.fvlyh0lisv.elb.xiaomi.com CNAME .
-*.extranet.eu-east-1.miui-l7-feedback.fvlyh0lisv.elb.xiaomi.com CNAME .
 extranet.ap-south-1.miui-l7-feedback.gualne84bg.elb.xiaomi.com CNAME .
 *.extranet.ap-south-1.miui-l7-feedback.gualne84bg.elb.xiaomi.com CNAME .
-extranet.c4.miui-l7-feedback.izsagsovue.elb.xiaomi.com CNAME .
-*.extranet.c4.miui-l7-feedback.izsagsovue.elb.xiaomi.com CNAME .
-extranet.c3.bigdata-l7-trackservice.nbnpzmfyom.elb.xiaomi.com CNAME .
-*.extranet.c3.bigdata-l7-trackservice.nbnpzmfyom.elb.xiaomi.com CNAME .
-extranet.c4.miui-l7-feedback.q2fo3bs76f.elb.xiaomi.com CNAME .
-*.extranet.c4.miui-l7-feedback.q2fo3bs76f.elb.xiaomi.com CNAME .
 extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com CNAME .
 *.extranet.ap-southeast-1.miui-l7-feedback.qkou0akepj.elb.xiaomi.com CNAME .
 extranet.ap-southeast-1.miui-l7-feedback.s3hawgekth.elb.xiaomi.com CNAME .
@@ -566,32 +524,16 @@ file.cdn.mvideo.xiaomi.com CNAME .
 *.file.cdn.mvideo.xiaomi.com CNAME .
 image.cdn.mvideo.xiaomi.com CNAME .
 *.image.cdn.mvideo.xiaomi.com CNAME .
-staging.appapi.n.xiaomi.com CNAME .
-*.staging.appapi.n.xiaomi.com CNAME .
-dev.staging.api.developer.n.xiaomi.com CNAME .
-*.dev.staging.api.developer.n.xiaomi.com CNAME .
-logs.n.xiaomi.com CNAME .
-*.logs.n.xiaomi.com CNAME .
 dev.market.n.xiaomi.com CNAME .
 *.dev.market.n.xiaomi.com CNAME .
 staging.market.n.xiaomi.com CNAME .
 *.staging.market.n.xiaomi.com CNAME .
-mon.n.xiaomi.com CNAME .
-*.mon.n.xiaomi.com CNAME .
-micloudevents.preview.n.xiaomi.com CNAME .
-*.micloudevents.preview.n.xiaomi.com CNAME .
-report.n.xiaomi.com CNAME .
-*.report.n.xiaomi.com CNAME .
 dev.api.zhuti.n.xiaomi.com CNAME .
 *.dev.api.zhuti.n.xiaomi.com CNAME .
-staging.api.zhuti.n.xiaomi.com CNAME .
-*.staging.api.zhuti.n.xiaomi.com CNAME .
 11-c3.bigdata.ctc.neo.xiaomi.com CNAME .
 *.11-c3.bigdata.ctc.neo.xiaomi.com CNAME .
 5-c3.bigdata.ctc.neo.xiaomi.com CNAME .
 *.5-c3.bigdata.ctc.neo.xiaomi.com CNAME .
-tj1.staging.nfcpay.xiaomi.com CNAME .
-*.tj1.staging.nfcpay.xiaomi.com CNAME .
 3rdupgrade.pandora.xiaomi.com CNAME .
 *.3rdupgrade.pandora.xiaomi.com CNAME .
 appstore.pandora.xiaomi.com CNAME .
@@ -622,8 +564,6 @@ comc4l7.pandora.xiaomi.com CNAME .
 *.comc4l7.pandora.xiaomi.com CNAME .
 de.pandora.xiaomi.com CNAME .
 *.de.pandora.xiaomi.com CNAME .
-dvb.pandora.xiaomi.com CNAME .
-*.dvb.pandora.xiaomi.com CNAME .
 hook.gitv.pandora.xiaomi.com CNAME .
 *.hook.gitv.pandora.xiaomi.com CNAME .
 ptmi.gitv.pandora.xiaomi.com CNAME .
@@ -636,8 +576,6 @@ mantual.pandora.xiaomi.com CNAME .
 *.mantual.pandora.xiaomi.com CNAME .
 mi4crawler.pandora.xiaomi.com CNAME .
 *.mi4crawler.pandora.xiaomi.com CNAME .
-milink.pandora.xiaomi.com CNAME .
-*.milink.pandora.xiaomi.com CNAME .
 live.miphone.pandora.xiaomi.com CNAME .
 *.live.miphone.pandora.xiaomi.com CNAME .
 misc.pandora.xiaomi.com CNAME .
@@ -676,42 +614,16 @@ w.pandora.xiaomi.com CNAME .
 *.w.pandora.xiaomi.com CNAME .
 sentry.pay.xiaomi.com CNAME .
 *.sentry.pay.xiaomi.com CNAME .
-tj1.staging.pay.xiaomi.com CNAME .
-*.tj1.staging.pay.xiaomi.com CNAME .
 tj1.stagingouter.pay.xiaomi.com CNAME .
 *.tj1.stagingouter.pay.xiaomi.com CNAME .
-tj1.test.pay.xiaomi.com CNAME .
-*.tj1.test.pay.xiaomi.com CNAME .
 preload.xiaomi.com CNAME .
 *.preload.xiaomi.com CNAME .
-bugreport.pt.xiaomi.com CNAME .
-*.bugreport.pt.xiaomi.com CNAME .
 cdn-exp-sg-recommend.pt.xiaomi.com CNAME .
 *.cdn-exp-sg-recommend.pt.xiaomi.com CNAME .
-tj1.staging.ins.pt.xiaomi.com CNAME .
-*.tj1.staging.ins.pt.xiaomi.com CNAME .
-log.pt.xiaomi.com CNAME .
-*.log.pt.xiaomi.com CNAME .
-tj1.master.pt.xiaomi.com CNAME .
-*.tj1.master.pt.xiaomi.com CNAME .
-tj1.staging.mifi.pt.xiaomi.com CNAME .
-*.tj1.staging.mifi.pt.xiaomi.com CNAME .
-tj1.payment.pt.xiaomi.com CNAME .
-*.tj1.payment.pt.xiaomi.com CNAME .
-monitor.scf.pt.xiaomi.com CNAME .
-*.monitor.scf.pt.xiaomi.com CNAME .
-tj1.scf.pt.xiaomi.com CNAME .
-*.tj1.scf.pt.xiaomi.com CNAME .
-tj1-new.scf.pt.xiaomi.com CNAME .
-*.tj1-new.scf.pt.xiaomi.com CNAME .
 sentry.pt.xiaomi.com CNAME .
 *.sentry.pt.xiaomi.com CNAME .
-staging-analyze.pt.xiaomi.com CNAME .
-*.staging-analyze.pt.xiaomi.com CNAME .
 mibi.stat.pt.xiaomi.com CNAME .
 *.mibi.stat.pt.xiaomi.com CNAME .
-staging.stat.pt.xiaomi.com CNAME .
-*.staging.stat.pt.xiaomi.com CNAME .
 qiye.xiaomi.com CNAME .
 *.qiye.xiaomi.com CNAME .
 ad.rus.xiaomi.com CNAME .
@@ -738,10 +650,6 @@ stat.www.xiaomi.com CNAME .
 *.stat.www.xiaomi.com CNAME .
 xiazai.xiaomi.com CNAME .
 *.xiazai.xiaomi.com CNAME .
-console.admin.xmpush.xiaomi.com CNAME .
-*.console.admin.xmpush.xiaomi.com CNAME .
-test.admin.xmpush.xiaomi.com CNAME .
-*.test.admin.xmpush.xiaomi.com CNAME .
 api.xmpush.xiaomi.com CNAME .
 *.api.xmpush.xiaomi.com CNAME .
 callback.xmpush.xiaomi.com CNAME .
@@ -780,8 +688,6 @@ idmb.app.chat.global.xiaomi.net CNAME .
 *.idmb.app.chat.global.xiaomi.net CNAME .
 resolver.msg.global.xiaomi.net CNAME .
 *.resolver.msg.global.xiaomi.net CNAME .
-sec-cdn.static.intl.xiaomi.net CNAME .
-*.sec-cdn.static.intl.xiaomi.net CNAME .
 api.micloud.xiaomi.net CNAME .
 *.api.micloud.xiaomi.net CNAME .
 findapi.micloud.xiaomi.net CNAME .
@@ -792,8 +698,6 @@ statusapi.micloud.xiaomi.net CNAME .
 *.statusapi.micloud.xiaomi.net CNAME .
 invoice.netroam.mihome.xiaomi.net CNAME .
 *.invoice.netroam.mihome.xiaomi.net CNAME .
-api.account.preview.n.xiaomi.net CNAME .
-*.api.account.preview.n.xiaomi.net CNAME .
 sec.resource.xiaomi.net CNAME .
 *.sec.resource.xiaomi.net CNAME .
 mlog.search.xiaomi.net CNAME .

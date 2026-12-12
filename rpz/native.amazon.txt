@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796422920 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797027420 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Amazon Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,17 +9,15 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 22:22 UTC
-; Version: 2026.1204.2222.11
+; Last modified: 11 Dec 2026 22:17 UTC
+; Version: 2026.1211.2217.40
 ; Syntax: RPZ
-; Number of entries: 762
+; Number of entries: 750
 ;
 advertising.amazon.ae CNAME .
 *.advertising.amazon.ae CNAME .
 fls-eu.amazon.ae CNAME .
 *.fls-eu.amazon.ae CNAME .
-sponsored-ads.amazon.ae CNAME .
-*.sponsored-ads.amazon.ae CNAME .
 sponsored-ads-eu.amazon.ae CNAME .
 *.sponsored-ads-eu.amazon.ae CNAME .
 unagi.amazon.ae CNAME .
@@ -582,8 +580,6 @@ identity.browserapps.amazon.de CNAME .
 *.identity.browserapps.amazon.de CNAME .
 fls-eu.amazon.de CNAME .
 *.fls-eu.amazon.de CNAME .
-sponsored-ads.amazon.de CNAME .
-*.sponsored-ads.amazon.de CNAME .
 sponsored-ads-eu.amazon.de CNAME .
 *.sponsored-ads-eu.amazon.de CNAME .
 unagi.amazon.de CNAME .
@@ -622,8 +618,6 @@ advertising.amazon.eg CNAME .
 *.advertising.amazon.eg CNAME .
 fls-eu.amazon.eg CNAME .
 *.fls-eu.amazon.eg CNAME .
-sponsored-ads.amazon.eg CNAME .
-*.sponsored-ads.amazon.eg CNAME .
 unagi.amazon.eg CNAME .
 *.unagi.amazon.eg CNAME .
 aan.amazon.es CNAME .
@@ -730,8 +724,6 @@ advertising.amazon.sa CNAME .
 *.advertising.amazon.sa CNAME .
 fls-eu.amazon.sa CNAME .
 *.fls-eu.amazon.sa CNAME .
-sponsored-ads.amazon.sa CNAME .
-*.sponsored-ads.amazon.sa CNAME .
 sponsored-ads-eu.amazon.sa CNAME .
 *.sponsored-ads-eu.amazon.sa CNAME .
 unagi.amazon.sa CNAME .
@@ -752,8 +744,6 @@ advertising.amazon.com.tr CNAME .
 *.advertising.amazon.com.tr CNAME .
 fls-eu.amazon.com.tr CNAME .
 *.fls-eu.amazon.com.tr CNAME .
-sponsored-ads.amazon.com.tr CNAME .
-*.sponsored-ads.amazon.com.tr CNAME .
 sponsored-ads-eu.amazon.com.tr CNAME .
 *.sponsored-ads-eu.amazon.com.tr CNAME .
 unagi.amazon.com.tr CNAME .
@@ -774,5 +764,3 @@ assoc-amazon.co.uk CNAME .
 *.assoc-amazon.co.uk CNAME .
 sponsored-ads-eu.jobs.amazon.co.za CNAME .
 *.sponsored-ads-eu.jobs.amazon.co.za CNAME .
-sponsored-ads.amazon.co.za CNAME .
-*.sponsored-ads.amazon.co.za CNAME .

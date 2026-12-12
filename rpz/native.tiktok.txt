@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796422920 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797027480 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's TikTok Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 22:22 UTC
-; Version: 2026.1204.2222.41
+; Last modified: 11 Dec 2026 22:18 UTC
+; Version: 2026.1211.2218.08
 ; Syntax: RPZ
-; Number of entries: 1094
+; Number of entries: 1084
 ;
 h4g3z1-native-tiktok.web.app CNAME .
 *.h4g3z1-native-tiktok.web.app CNAME .
@@ -180,10 +180,6 @@ xlog-va.capcutapi.com CNAME .
 *.xlog-va.capcutapi.com CNAME .
 log9-normal-c-useast1a.tiktokv.com.ecdnx.com CNAME .
 *.log9-normal-c-useast1a.tiktokv.com.ecdnx.com CNAME .
-log3-normal-c-alisg.tiktokv.com.w.kunlunsl.com CNAME .
-*.log3-normal-c-alisg.tiktokv.com.w.kunlunsl.com CNAME .
-log3-normal-c-useast1a.tiktokv.com.w.kunlunsl.com CNAME .
-*.log3-normal-c-useast1a.tiktokv.com.w.kunlunsl.com CNAME .
 abtest-ch.snssdk.com CNAME .
 *.abtest-ch.snssdk.com CNAME .
 analytics.snssdk.com CNAME .
@@ -256,6 +252,8 @@ vcl-brain.snssdk.com CNAME .
 *.vcl-brain.snssdk.com CNAME .
 xlog.snssdk.com CNAME .
 *.xlog.snssdk.com CNAME .
+log19-normal-alisg.tiktokv.com.www.sterenwifi.com CNAME .
+*.log19-normal-alisg.tiktokv.com.www.sterenwifi.com CNAME .
 rtlog17-normal-alisg.tiktokv.com.www.sterenwifi.com CNAME .
 *.rtlog17-normal-alisg.tiktokv.com.www.sterenwifi.com CNAME .
 ads.tiktok.com CNAME .
@@ -308,6 +306,8 @@ ads.in.tiktok.com CNAME .
 *.ads.in.tiktok.com CNAME .
 location.tiktok.com CNAME .
 *.location.tiktok.com CNAME .
+location-i18n.tiktok.com CNAME .
+*.location-i18n.tiktok.com CNAME .
 mcs-i18n.tiktok.com CNAME .
 *.mcs-i18n.tiktok.com CNAME .
 mcs-va.tiktok.com CNAME .
@@ -448,10 +448,6 @@ log22-normal-zr-alisg.tiktokv.com CNAME .
 *.log22-normal-zr-alisg.tiktokv.com CNAME .
 log22-normal-zr-useast1a.tiktokv.com CNAME .
 *.log22-normal-zr-useast1a.tiktokv.com CNAME .
-log3-normal-c-alisg.tiktokv.com CNAME .
-*.log3-normal-c-alisg.tiktokv.com CNAME .
-log3-normal-c-useast1a.tiktokv.com CNAME .
-*.log3-normal-c-useast1a.tiktokv.com CNAME .
 log31-normal.tiktokv.com CNAME .
 *.log31-normal.tiktokv.com CNAME .
 log31-normal-alisg.tiktokv.com CNAME .
@@ -822,8 +818,6 @@ location.tiktokv.eu CNAME .
 *.location.tiktokv.eu CNAME .
 location-ie.tiktokv.eu CNAME .
 *.location-ie.tiktokv.eu CNAME .
-location-ttp2.tiktokv.eu CNAME .
-*.location-ttp2.tiktokv.eu CNAME .
 location-v6.tiktokv.eu CNAME .
 *.location-v6.tiktokv.eu CNAME .
 location-v6-ttp2.tiktokv.eu CNAME .
@@ -940,10 +934,6 @@ analytics.us.tiktok.com.bytewlb.akadns.net CNAME .
 *.analytics.us.tiktok.com.bytewlb.akadns.net CNAME .
 analytics.us.tiktok.com-row.bytewlb.akadns.net CNAME .
 *.analytics.us.tiktok.com-row.bytewlb.akadns.net CNAME .
-log-tiktok.byteoversea.net CNAME .
-*.log-tiktok.byteoversea.net CNAME .
-mcs-tiktok.byteoversea.net CNAME .
-*.mcs-tiktok.byteoversea.net CNAME .
 analytics.tiktok.com.edgekey.net CNAME .
 *.analytics.tiktok.com.edgekey.net CNAME .
 analytics-attribution-va.tiktok.com.edgekey.net CNAME .

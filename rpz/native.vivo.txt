@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796422980 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797027480 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Vivo Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 22:23 UTC
-; Version: 2026.1204.2223.23
+; Last modified: 11 Dec 2026 22:18 UTC
+; Version: 2026.1211.2218.45
 ; Syntax: RPZ
-; Number of entries: 610
+; Number of entries: 598
 ;
 h4g3z1-native-vivo.web.app CNAME .
 *.h4g3z1-native-vivo.web.app CNAME .
@@ -40,8 +40,6 @@ tracking-adnet.vivo.com.cn CNAME .
 *.tracking-adnet.vivo.com.cn CNAME .
 ads-marketing-vivofs.vivo.com.cn.ctdns.cn CNAME .
 *.ads-marketing-vivofs.vivo.com.cn.ctdns.cn CNAME .
-vhs.wwstat.com.ctdns.cn CNAME .
-*.vhs.wwstat.com.ctdns.cn CNAME .
 vhs.wwstat.com.eo.dnse0.com CNAME .
 *.vhs.wwstat.com.eo.dnse0.com CNAME .
 adlog.vivo.com CNAME .
@@ -394,8 +392,6 @@ kz-vcode-od.vivoglobal.com CNAME .
 *.kz-vcode-od.vivoglobal.com CNAME .
 kz-vcode-or.vivoglobal.com CNAME .
 *.kz-vcode-or.vivoglobal.com CNAME .
-monitor-stsdk.vivoglobal.com CNAME .
-*.monitor-stsdk.vivoglobal.com CNAME .
 mx-album-api.vivoglobal.com CNAME .
 *.mx-album-api.vivoglobal.com CNAME .
 mx-api-stsdk.vivoglobal.com CNAME .
@@ -430,10 +426,6 @@ mx-vcode-od.vivoglobal.com CNAME .
 *.mx-vcode-od.vivoglobal.com CNAME .
 mx-vcode-or.vivoglobal.com CNAME .
 *.mx-vcode-or.vivoglobal.com CNAME .
-onrt-stsdk.vivoglobal.com CNAME .
-*.onrt-stsdk.vivoglobal.com CNAME .
-ort-stsdk.vivoglobal.com CNAME .
-*.ort-stsdk.vivoglobal.com CNAME .
 pe-api-stsdk.vivoglobal.com CNAME .
 *.pe-api-stsdk.vivoglobal.com CNAME .
 pe-err-up.vivoglobal.com CNAME .
@@ -452,10 +444,6 @@ pe-st-sl.vivoglobal.com CNAME .
 *.pe-st-sl.vivoglobal.com CNAME .
 pe-stsdk.vivoglobal.com CNAME .
 *.pe-stsdk.vivoglobal.com CNAME .
-pnrt-stsdk.vivoglobal.com CNAME .
-*.pnrt-stsdk.vivoglobal.com CNAME .
-prt-stsdk.vivoglobal.com CNAME .
-*.prt-stsdk.vivoglobal.com CNAME .
 ro-up.vivoglobal.com CNAME .
 *.ro-up.vivoglobal.com CNAME .
 ru-album-api.vivoglobal.com CNAME .

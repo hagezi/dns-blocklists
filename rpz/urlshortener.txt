@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796974260 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797027000 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,8 +8,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 11 Dec 2026 07:31 UTC
-; Version: 2026.1211.0731.55
+; Last modified: 11 Dec 2026 22:10 UTC
+; Version: 2026.1211.2210.11
 ; Syntax: RPZ
 ; Number of entries: 18804
 ;
@@ -4025,8 +4025,6 @@ elrsx.com CNAME .
 *.elrsx.com CNAME .
 g.elyng.com CNAME .
 *.g.elyng.com CNAME .
-emmelinebrickner.com CNAME .
-*.emmelinebrickner.com CNAME .
 enlacify.com CNAME .
 *.enlacify.com CNAME .
 enlaces.entrelasgestiones.com CNAME .
@@ -5281,6 +5279,8 @@ mk.mutuum.com CNAME .
 *.mk.mutuum.com CNAME .
 mxlytq.com CNAME .
 *.mxlytq.com CNAME .
+myanlink.com CNAME .
+*.myanlink.com CNAME .
 mybiotree.com CNAME .
 *.mybiotree.com CNAME .
 mybiourl.com CNAME .
@@ -6797,8 +6797,6 @@ uepx.com CNAME .
 *.uepx.com CNAME .
 ufflink.com CNAME .
 *.ufflink.com CNAME .
-ufjqt.com CNAME .
-*.ufjqt.com CNAME .
 uhishado.com CNAME .
 *.uhishado.com CNAME .
 uitly.com CNAME .
@@ -9763,6 +9761,8 @@ go.zordo.in CNAME .
 *.2to.info CNAME .
 4extra.info CNAME .
 *.4extra.info CNAME .
+5z8.info CNAME .
+*.5z8.info CNAME .
 7link.info CNAME .
 *.7link.info CNAME .
 aarp.info CNAME .
@@ -10493,6 +10493,8 @@ sakari.io CNAME .
 *.sakari.io CNAME .
 salesquared.io CNAME .
 *.salesquared.io CNAME .
+sbgo.io CNAME .
+*.sbgo.io CNAME .
 sck.io CNAME .
 *.sck.io CNAME .
 scnv.io CNAME .
@@ -10781,8 +10783,6 @@ drnx.ir CNAME .
 *.drnx.ir CNAME .
 ebbco.ir CNAME .
 *.ebbco.ir CNAME .
-fi9.ir CNAME .
-*.fi9.ir CNAME .
 fna.ir CNAME .
 *.fna.ir CNAME .
 go2l.ir CNAME .

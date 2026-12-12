@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796423040 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797027540 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Samsung Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 22:24 UTC
-; Version: 2026.1204.2224.04
+; Last modified: 11 Dec 2026 22:19 UTC
+; Version: 2026.1211.2219.24
 ; Syntax: RPZ
-; Number of entries: 398
+; Number of entries: 388
 ;
 h4g3z1-native-samsung.web.app CNAME .
 *.h4g3z1-native-samsung.web.app CNAME .
@@ -26,8 +26,6 @@ samsungott.sora.yoyi.com.cn CNAME .
 *.samsungott.sora.yoyi.com.cn CNAME .
 samsung.bimtrackapp.co CNAME .
 *.samsung.bimtrackapp.co CNAME .
-metric.account-samsung.com CNAME .
-*.metric.account-samsung.com CNAME .
 samsungads.adsmeasurement.com CNAME .
 *.samsungads.adsmeasurement.com CNAME .
 samsung.appnext.com CNAME .
@@ -136,8 +134,6 @@ samsungacr.com CNAME .
 *.samsungacr.com CNAME .
 samsungads.com CNAME .
 *.samsungads.com CNAME .
-samsungallstore.com CNAME .
-*.samsungallstore.com CNAME .
 ureca.samsungapps.com CNAME .
 *.ureca.samsungapps.com CNAME .
 acr0.samsungcloudsolution.com CNAME .
@@ -188,8 +184,6 @@ analytics.samsungknox.com CNAME .
 *.analytics.samsungknox.com CNAME .
 analytics-stg.samsungknox.com CNAME .
 *.analytics-stg.samsungknox.com CNAME .
-api-analytics-qa.samsungknox.com CNAME .
-*.api-analytics-qa.samsungknox.com CNAME .
 b2banalytics.samsungknox.com CNAME .
 *.b2banalytics.samsungknox.com CNAME .
 nmetrics.samsungmobile.com CNAME .
@@ -216,10 +210,6 @@ samsungtvads.com CNAME .
 *.samsungtvads.com CNAME .
 business.samsungusa.com CNAME .
 *.business.samsungusa.com CNAME .
-api-samsung.swypeconnect.com CNAME .
-*.api-samsung.swypeconnect.com CNAME .
-lbs-samsung.swypeconnect.com CNAME .
-*.lbs-samsung.swypeconnect.com CNAME .
 samsungau.api.useinsider.com CNAME .
 *.samsungau.api.useinsider.com CNAME .
 samsungca.api.useinsider.com CNAME .

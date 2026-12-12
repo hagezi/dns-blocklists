@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796422440 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797026940 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's safesearch not supported - blocks search engines that skip Safesearch!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 04 Dec 2026 22:14 UTC
-; Version: 2026.1204.2214.21
+; Last modified: 11 Dec 2026 22:09 UTC
+; Version: 2026.1211.2209.43
 ; Syntax: RPZ
-; Number of entries: 206
+; Number of entries: 202
 ;
 search.femboy.ad CNAME .
 *.search.femboy.ad CNAME .
@@ -20,8 +20,6 @@ h4g3z1-nosafesearch.web.app CNAME .
 *.h4g3z1-nosafesearch.web.app CNAME .
 search.ipsys.bf CNAME .
 *.search.ipsys.bf CNAME .
-searxng.biz CNAME .
-*.searxng.biz CNAME .
 search.fascinated.cc CNAME .
 *.search.fascinated.cc CNAME .
 lx.vern.cc CNAME .
@@ -88,8 +86,6 @@ search.smnz.de CNAME .
 *.search.smnz.de CNAME .
 suche.tromdienste.de CNAME .
 *.suche.tromdienste.de CNAME .
-search.laksith.dev CNAME .
-*.search.laksith.dev CNAME .
 search.minus27315.dev CNAME .
 *.search.minus27315.dev CNAME .
 search.zina.dev CNAME .

@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1795818660 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797027480 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Roku Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 27 Nov 2026 22:31 UTC
-; Version: 2026.1127.2231.00
+; Last modified: 11 Dec 2026 22:18 UTC
+; Version: 2026.1211.2218.41
 ; Syntax: RPZ
-; Number of entries: 122
+; Number of entries: 108
 ;
 h4g3z1-native-roku.web.app CNAME .
 *.h4g3z1-native-roku.web.app CNAME .
@@ -30,16 +30,6 @@ advertising-v3.roku.com CNAME .
 *.advertising-v3.roku.com CNAME .
 analytics.roku.com CNAME .
 *.analytics.roku.com CNAME .
-adeng-identity-prod3.bdp.roku.com CNAME .
-*.adeng-identity-prod3.bdp.roku.com CNAME .
-adeng-looker-bi-oneview-prod-1001.bdp.roku.com CNAME .
-*.adeng-looker-bi-oneview-prod-1001.bdp.roku.com CNAME .
-adeng-looker-dev-1001.bdp.roku.com CNAME .
-*.adeng-looker-dev-1001.bdp.roku.com CNAME .
-adeng-looker-dev-1003.bdp.roku.com CNAME .
-*.adeng-looker-dev-1003.bdp.roku.com CNAME .
-adi-airflow.bdp.roku.com CNAME .
-*.adi-airflow.bdp.roku.com CNAME .
 ads.beta.roku.com CNAME .
 *.ads.beta.roku.com CNAME .
 cloudservices.roku.com CNAME .
@@ -102,8 +92,6 @@ assets.sr.roku.com CNAME .
 *.assets.sr.roku.com CNAME .
 item-tracking.dev.sr.roku.com CNAME .
 *.item-tracking.dev.sr.roku.com CNAME .
-logs.dev.sr.roku.com CNAME .
-*.logs.dev.sr.roku.com CNAME .
 traces.dev.sr.roku.com CNAME .
 *.traces.dev.sr.roku.com CNAME .
 traces-us-east-1.dev.sr.roku.com CNAME .
@@ -112,16 +100,14 @@ traces-us-west-2.dev.sr.roku.com CNAME .
 *.traces-us-west-2.dev.sr.roku.com CNAME .
 userdata.dev.sr.roku.com CNAME .
 *.userdata.dev.sr.roku.com CNAME .
-logs.sr.roku.com CNAME .
-*.logs.sr.roku.com CNAME .
 traces.sr.roku.com CNAME .
 *.traces.sr.roku.com CNAME .
 userdata.sr.roku.com CNAME .
 *.userdata.sr.roku.com CNAME .
 ads.staging.roku.com CNAME .
 *.ads.staging.roku.com CNAME .
-giga.logs.staging.roku.com CNAME .
-*.giga.logs.staging.roku.com CNAME .
+logs.staging.roku.com CNAME .
+*.logs.staging.roku.com CNAME .
 wwwimg.staging.roku.com CNAME .
 *.wwwimg.staging.roku.com CNAME .
 customer-feedbacks.web.roku.com CNAME .
