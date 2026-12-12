@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797060660 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797086760 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 12 Dec 2026 07:31 UTC
-; Version: 2026.1212.0731.01
+; Last modified: 12 Dec 2026 14:46 UTC
+; Version: 2026.1212.1446.57
 ; Syntax: RPZ
-; Number of entries: 18806
+; Number of entries: 18808
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -3031,8 +3031,6 @@ act.com CNAME .
 *.act.com CNAME .
 adbaw.com CNAME .
 *.adbaw.com CNAME .
-adfractal.com CNAME .
-*.adfractal.com CNAME .
 adialerts.com CNAME .
 *.adialerts.com CNAME .
 adjix.com CNAME .
@@ -7051,6 +7049,8 @@ usglife.com CNAME .
 *.usglife.com CNAME .
 usheethe.com CNAME .
 *.usheethe.com CNAME .
+usherjusticefalling.com CNAME .
+*.usherjusticefalling.com CNAME .
 usreviewers.com CNAME .
 *.usreviewers.com CNAME .
 utracky.com CNAME .
@@ -10123,6 +10123,8 @@ beree.io CNAME .
 *.beree.io CNAME .
 beshort.io CNAME .
 *.beshort.io CNAME .
+betaloop.io CNAME .
+*.betaloop.io CNAME .
 betterlinks.io CNAME .
 *.betterlinks.io CNAME .
 bhrt.io CNAME .
