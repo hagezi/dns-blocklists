@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796944380 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797062220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 10 Dec 2026 23:13 UTC
-; Version: 2026.1210.2313.48
+; Last modified: 12 Dec 2026 07:57 UTC
+; Version: 2026.1212.0757.28
 ; Syntax: RPZ
-; Number of entries: 7188
+; Number of entries: 7186
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -925,8 +925,6 @@ dns.cryptomize.com CNAME .
 *.dns.cryptomize.com CNAME .
 cryptroute.com CNAME .
 *.cryptroute.com CNAME .
-cubedns.com CNAME .
-*.cubedns.com CNAME .
 dns.dailydebian.com CNAME .
 *.dns.dailydebian.com CNAME .
 dns.dallinbryce.com CNAME .
