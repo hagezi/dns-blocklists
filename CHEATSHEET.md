@@ -46,6 +46,9 @@ A quick, scannable reference for every list in this collection: what it blocks, 
 > [!TIP]
 > TIF adds real value at every tier, including Pro++ and Ultimate. The [Inclusion Matrix](#inclusionmatrix) right below shows how much overlap already exists per tier.
 
+> [!WARNING]
+> The setups above are for DNS servers and firewalls. In a browser content blocker, swap the full [TIF](README.md#tif) list for [TIF Medium](README.md#tifmedium) or [TIF Mini](README.md#tifmini). I don't recommend the full list there, and uBlock Origin refuses to load it altogether, see [FAQ](FAQ.md#formats).
+
 > [!TIP]
 > Pair any DNS-level setup with a browser content blocker like [AdGuard](https://adguard.com), [uBlock Origin](https://github.com/uBlockOrigin/), or [Ghostery](https://www.ghostery.com/). DNS blocking can't touch ads served from a service's own domain, see [FAQ](FAQ.md#inappads) and [Recommendation](README.md#recommendation).
 
@@ -121,8 +124,8 @@ Which lists are already included (fully or partially) in each Multi tier, and ho
 |:-----|:----------------|:---------|:--------|:---------------------|
 | [Fake](README.md#fake) | Scams, fake shops, fake streaming sites | Anti-scam baseline | Bundled into most tiers, see [Inclusion Matrix](#inclusionmatrix). Missing from Light, and most of it gets filtered out of Pro Mini, Pro++ Mini, and Ultimate Mini. Fully included in every TIF variant | `fake.txt` |
 | [Pop-Up Ads](README.md#popupads) | Pop-up ads | Anti-pop-up baseline | Bundled in with coverage varying by tier, see [Inclusion Matrix](#inclusionmatrix). Large list on its own | `popupads.txt` |
-| [Threat Intelligence Feeds](README.md#tif) | Malware, cryptojacking, scams, spam, phishing, C2 domains | Security-focused setups with enough RAM | Recommended on top of any tier. :warning: Too big for the iOS AdGuard app, needs 2GB RAM in AdGuard Home, RPZ split into 2 files | `tif.txt` |
-| [TIF Medium](README.md#tifmedium) | Same as TIF, trimmed down | Setups that can't handle the full TIF list | Reduced coverage compared with full TIF. Built from a fixed set of popular threat feeds plus everything added to TIF by hand, not from the Top 1M/10M filter. :warning: Too big for the iOS AdGuard app, needs 1GB RAM in AdGuard Home | `tif.medium.txt` |
+| [Threat Intelligence Feeds](README.md#tif) | Malware, cryptojacking, scams, spam, phishing, C2 domains | Security-focused DNS and firewall setups with enough RAM | Recommended on top of any tier. :warning: Not for browser content blockers, and uBlock Origin refuses to load it, see [FAQ](FAQ.md#formats). Too big for the iOS AdGuard app, needs 2GB RAM in AdGuard Home, RPZ split into 2 files | `tif.txt` |
+| [TIF Medium](README.md#tifmedium) | Same as TIF, trimmed down | Setups that can't handle the full TIF list, and browser content blockers | Reduced coverage compared with full TIF. Built from a fixed set of popular threat feeds plus everything added to TIF by hand, not from the Top 1M/10M filter. :warning: Too big for the iOS AdGuard app, needs 1GB RAM in AdGuard Home. In uBlock Origin the size limit counts across all loaded lists, so switch to Mini if it struggles | `tif.medium.txt` |
 | [TIF Mini](README.md#tifmini) | Same as TIF Medium, trimmed further (not the full list directly) | Setups that can't handle TIF Medium | Reduced coverage, smaller than TIF Medium. Built the same way as Medium, so it still carries the full Fake list | `tif.mini.txt` |
 | [TIF IPs](README.md#tifips) | IPv4 companion to TIF | Firewalls and IP-level coverage | :warning: Disable IPv6 resolution in AdGuard Home | `tif-ips.txt` |
 | [NRD](README.md#nrd) | Every newly registered domain, no filtering | Users comfortable maintaining an allowlist | :warning: Aggressive, expect higher false positives. Data from Stamus Labs. Five stackable day-range files, see note below | `nrd7.txt` through `nrd35-29.txt`, 5 files |

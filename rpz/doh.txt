@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797131520 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797174840 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 13 Dec 2026 03:12 UTC
-; Version: 2026.1213.0312.42
+; Last modified: 13 Dec 2026 15:14 UTC
+; Version: 2026.1213.1514.09
 ; Syntax: RPZ
-; Number of entries: 7184
+; Number of entries: 7192
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -1989,6 +1989,8 @@ register.zedzander.com CNAME .
 *.register.zedzander.com CNAME .
 oraclejp01.zerotorez.com CNAME .
 *.oraclejp01.zerotorez.com CNAME .
+dns.zfysora.com CNAME .
+*.dns.zfysora.com CNAME .
 httpdns.zhihu.com CNAME .
 *.httpdns.zhihu.com CNAME .
 res.zijji.com CNAME .
@@ -3079,6 +3081,10 @@ dns.jsd.web.id CNAME .
 *.dns.jsd.web.id CNAME .
 panser.web.id CNAME .
 *.panser.web.id CNAME .
+dns.reytech.web.id CNAME .
+*.dns.reytech.web.id CNAME .
+dot.reytech.web.id CNAME .
+*.dot.reytech.web.id CNAME .
 doh.this.web.id CNAME .
 *.doh.this.web.id CNAME .
 ag.hostme.co.il CNAME .
@@ -6451,6 +6457,8 @@ changesmart2024.top CNAME .
 *.changesmart2024.top CNAME .
 dns.chromeina.top CNAME .
 *.dns.chromeina.top CNAME .
+dns.dget.top CNAME .
+*.dns.dget.top CNAME .
 dnssilo.top CNAME .
 *.dnssilo.top CNAME .
 dns.doserver.top CNAME .
