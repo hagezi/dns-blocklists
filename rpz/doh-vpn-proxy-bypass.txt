@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797117180 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797148500 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS/VPN/Tor/Proxy Bypass - stop people from sneaking around your DNS!
@@ -10,8 +10,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 12 Dec 2026 23:13 UTC
-; Version: 2026.1212.2313.23
+; Last modified: 13 Dec 2026 07:55 UTC
+; Version: 2026.1213.0755.50
 ; Syntax: RPZ
 ; Number of entries: 31724
 ;
@@ -10407,6 +10407,8 @@ httpdns-sdk.n.netease.com CNAME .
 *.httpdns-sdk.n.netease.com CNAME .
 netexplores.com CNAME .
 *.netexplores.com CNAME .
+netnutproxies.com CNAME .
+*.netnutproxies.com CNAME .
 netpioneeres.com CNAME .
 *.netpioneeres.com CNAME .
 networkvpnapp.com CNAME .
@@ -12323,12 +12325,6 @@ squirrelvpn.com CNAME .
 *.squirrelvpn.com CNAME .
 crossiantwork.sr3z.com CNAME .
 *.crossiantwork.sr3z.com CNAME .
-flout.sr3z.com CNAME .
-*.flout.sr3z.com CNAME .
-gagdet.sr3z.com CNAME .
-*.gagdet.sr3z.com CNAME .
-sieze.sr3z.com CNAME .
-*.sieze.sr3z.com CNAME .
 tess.sr3z.com CNAME .
 *.tess.sr3z.com CNAME .
 unix.sr3z.com CNAME .
@@ -18877,8 +18873,6 @@ ssquatch.lol CNAME .
 *.ssquatch.lol CNAME .
 teledomen.lol CNAME .
 *.teledomen.lol CNAME .
-themeaningofallmeaningsforallofthemeaningsmeanings.lol CNAME .
-*.themeaningofallmeaningsforallofthemeaningsmeanings.lol CNAME .
 theproxy.lol CNAME .
 *.theproxy.lol CNAME .
 tianhang.lol CNAME .
@@ -23209,6 +23203,8 @@ home.qbak.net CNAME .
 *.home.qbak.net CNAME .
 qifeijiasu.net CNAME .
 *.qifeijiasu.net CNAME .
+1a1inqjh.p.qrcdn.net CNAME .
+*.1a1inqjh.p.qrcdn.net CNAME .
 alpha-dns.quad9.net CNAME .
 *.alpha-dns.quad9.net CNAME .
 dns.quad9.net CNAME .
@@ -25867,8 +25863,6 @@ libertasvpn.org CNAME .
 *.libertasvpn.org CNAME .
 libertyvpn.org CNAME .
 *.libertyvpn.org CNAME .
-doh.libredns.org CNAME .
-*.doh.libredns.org CNAME .
 librevpn.org CNAME .
 *.librevpn.org CNAME .
 liveproxies.org CNAME .
@@ -27433,6 +27427,10 @@ krym-toury.ru CNAME .
 *.krym-toury.ru CNAME .
 lagomvpn.ru CNAME .
 *.lagomvpn.ru CNAME .
+math-reseach.lbry.ru CNAME .
+*.math-reseach.lbry.ru CNAME .
+mathworkforreal.lbry.ru CNAME .
+*.mathworkforreal.lbry.ru CNAME .
 smartenglish.lbry.ru CNAME .
 *.smartenglish.lbry.ru CNAME .
 lumaay.ru CNAME .
@@ -29691,6 +29689,8 @@ vbox.3cm.us CNAME .
 *.3proxy.us CNAME .
 appshost.us CNAME .
 *.appshost.us CNAME .
+securly.com.bangerade.us CNAME .
+*.securly.com.bangerade.us CNAME .
 1.baumgardner.us CNAME .
 *.1.baumgardner.us CNAME .
 2.baumgardner.us CNAME .
