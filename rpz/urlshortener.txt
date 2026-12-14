@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797201960 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797246840 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 13 Dec 2026 22:46 UTC
-; Version: 2026.1213.2246.51
+; Last modified: 14 Dec 2026 11:14 UTC
+; Version: 2026.1214.1114.43
 ; Syntax: RPZ
-; Number of entries: 18822
+; Number of entries: 18806
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -53,8 +53,6 @@ jmp.ad CNAME .
 *.jmp.ad CNAME .
 shortlink.ad CNAME .
 *.shortlink.ad CNAME .
-zim.ad CNAME .
-*.zim.ad CNAME .
 2h.ae CNAME .
 *.2h.ae CNAME .
 abre.ae CNAME .
@@ -2909,8 +2907,6 @@ has.coffee CNAME .
 *.1shortlink.com CNAME .
 1stall.com CNAME .
 *.1stall.com CNAME .
-1url.com CNAME .
-*.1url.com CNAME .
 2295.com CNAME .
 *.2295.com CNAME .
 24sevensocial.com CNAME .
@@ -5867,8 +5863,6 @@ rjyjwq.com CNAME .
 *.rjyjwq.com CNAME .
 rmmlink.com CNAME .
 *.rmmlink.com CNAME .
-rmocy.com CNAME .
-*.rmocy.com CNAME .
 rngts.com CNAME .
 *.rngts.com CNAME .
 view.robothumb.com CNAME .
@@ -8611,8 +8605,6 @@ ski.gd CNAME .
 *.ski.gd CNAME .
 soo.gd CNAME .
 *.soo.gd CNAME .
-ta.gd CNAME .
-*.ta.gd CNAME .
 tl.gd CNAME .
 *.tl.gd CNAME .
 v.gd CNAME .
@@ -9039,8 +9031,6 @@ cbnet.my.id CNAME .
 *.cbnet.my.id CNAME .
 fic.my.id CNAME .
 *.fic.my.id CNAME .
-googl.my.id CNAME .
-*.googl.my.id CNAME .
 rcx.my.id CNAME .
 *.rcx.my.id CNAME .
 rumahide.my.id CNAME .
@@ -12945,8 +12935,6 @@ wb.md CNAME .
 *.0vo.me CNAME .
 0x3.me CNAME .
 *.0x3.me CNAME .
-0xy.me CNAME .
-*.0xy.me CNAME .
 1af.me CNAME .
 *.1af.me CNAME .
 1cl.me CNAME .
@@ -14315,8 +14303,6 @@ emojied.net CNAME .
 *.emojied.net CNAME .
 encurtador.net CNAME .
 *.encurtador.net CNAME .
-eplt.net CNAME .
-*.eplt.net CNAME .
 eshort.net CNAME .
 *.eshort.net CNAME .
 ezlc.net CNAME .
@@ -18693,8 +18679,6 @@ editricity.xyz CNAME .
 *.editricity.xyz CNAME .
 esgr.xyz CNAME .
 *.esgr.xyz CNAME .
-fortunium.xyz CNAME .
-*.fortunium.xyz CNAME .
 gacor99-vip.xyz CNAME .
 *.gacor99-vip.xyz CNAME .
 hellokity.xyz CNAME .

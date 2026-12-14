@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1796915640 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797248460 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's DynDNS - guards against dynamic DNS abuse!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 10 Dec 2026 15:14 UTC
-; Version: 2026.1210.1514.17
+; Last modified: 14 Dec 2026 11:41 UTC
+; Version: 2026.1214.1141.53
 ; Syntax: RPZ
-; Number of entries: 3810
+; Number of entries: 3804
 ;
 120v.ac CNAME .
 *.120v.ac CNAME .
@@ -1532,8 +1532,6 @@ robinhud.com CNAME .
 *.robinhud.com CNAME .
 robot-armies.com CNAME .
 *.robot-armies.com CNAME .
-rockingwranchinc.com CNAME .
-*.rockingwranchinc.com CNAME .
 rundis.com CNAME .
 *.rundis.com CNAME .
 runserverone.com CNAME .
@@ -1736,8 +1734,6 @@ twsuser.com CNAME .
 *.twsuser.com CNAME .
 tzo.com CNAME .
 *.tzo.com CNAME .
-ufodns.com CNAME .
-*.ufodns.com CNAME .
 uiwap.com CNAME .
 *.uiwap.com CNAME .
 uktimesnews.com CNAME .
@@ -2014,8 +2010,6 @@ dyn.ee CNAME .
 *.dyn.ee CNAME .
 leitud.ee CNAME .
 *.leitud.ee CNAME .
-10x.es CNAME .
-*.10x.es CNAME .
 colegiotorrevilano.es CNAME .
 *.colegiotorrevilano.es CNAME .
 abuser.eu CNAME .

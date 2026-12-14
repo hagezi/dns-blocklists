@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797044220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797247500 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Badware Hoster - guards against malicious hosting services!
@@ -11,10 +11,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 12 Dec 2026 02:57 UTC
-; Version: 2026.1212.0257.37
+; Last modified: 14 Dec 2026 11:25 UTC
+; Version: 2026.1214.1125.09
 ; Syntax: RPZ
-; Number of entries: 2778
+; Number of entries: 2776
 ;
 come.ac CNAME .
 *.come.ac CNAME .
@@ -1302,8 +1302,6 @@ live2.de CNAME .
 *.live2.de CNAME .
 lmy.de CNAME .
 *.lmy.de CNAME .
-majesticbank.de CNAME .
-*.majesticbank.de CNAME .
 mit-wenig-geld.de CNAME .
 *.mit-wenig-geld.de CNAME .
 npx.de CNAME .
