@@ -199,6 +199,7 @@ The main input for the Threat Intelligence Feeds (TIF) lists.
 
 ```
 https://aptwatch.org/blocklists/aptw-apt-domains-plain.txt (Unlicense)
+https://cdn.jsdelivr.net/gh/spider-rs/dragline@main/dist/domains.txt (CC0-1.0)
 https://codeberg.org/xRuffKez/DNSBunker_DNSBL/raw/branch/main/02_mal.txt (GPL-3.0-or-later)
 https://codeberg.org/xRuffKez/DNSBunker_DNSBL/raw/branch/main/03_scam.txt (GPL-3.0-or-later)
 https://codeberg.org/xRuffKez/DNSBunker_DNSBL/raw/branch/main/04_fake.txt (GPL-3.0-or-later)

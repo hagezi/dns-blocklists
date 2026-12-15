@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797248460 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797261180 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's DynDNS - guards against dynamic DNS abuse!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 14 Dec 2026 11:41 UTC
-; Version: 2026.1214.1141.53
+; Last modified: 14 Dec 2026 15:13 UTC
+; Version: 2026.1214.1513.11
 ; Syntax: RPZ
-; Number of entries: 3804
+; Number of entries: 3774
 ;
 120v.ac CNAME .
 *.120v.ac CNAME .
@@ -102,8 +102,6 @@ dyndns.biz CNAME .
 *.dyndns.biz CNAME .
 esmtp.biz CNAME .
 *.esmtp.biz CNAME .
-fleetmanagement.biz CNAME .
-*.fleetmanagement.biz CNAME .
 for-better.biz CNAME .
 *.for-better.biz CNAME .
 for-more.biz CNAME .
@@ -756,8 +754,6 @@ enterprisemx.com CNAME .
 *.enterprisemx.com CNAME .
 epicmilk.com CNAME .
 *.epicmilk.com CNAME .
-eptechguys.com CNAME .
-*.eptechguys.com CNAME .
 essentialventure.com CNAME .
 *.essentialventure.com CNAME .
 est-a-la-maison.com CNAME .
@@ -1434,8 +1430,6 @@ onthewifi.com CNAME .
 *.onthewifi.com CNAME .
 ooguy.com CNAME .
 *.ooguy.com CNAME .
-opior.com CNAME .
-*.opior.com CNAME .
 oray.com CNAME .
 *.oray.com CNAME .
 oraybeta.com CNAME .
@@ -1574,8 +1568,6 @@ sequoiapartners.com CNAME .
 *.sequoiapartners.com CNAME .
 serendipityshores.com CNAME .
 *.serendipityshores.com CNAME .
-serprise.com CNAME .
-*.serprise.com CNAME .
 servebbs.com CNAME .
 *.servebbs.com CNAME .
 servebeer.com CNAME .
@@ -1696,8 +1688,6 @@ tempors.com CNAME .
 *.tempors.com CNAME .
 texasdollies.com CNAME .
 *.texasdollies.com CNAME .
-tgssys.com CNAME .
-*.tgssys.com CNAME .
 thatip.com CNAME .
 *.thatip.com CNAME .
 the-button.com CNAME .
@@ -1708,8 +1698,6 @@ thesemmels.com CNAME .
 *.thesemmels.com CNAME .
 theworkpc.com CNAME .
 *.theworkpc.com CNAME .
-thingsnewandused.com CNAME .
-*.thingsnewandused.com CNAME .
 tinyrealm.com CNAME .
 *.tinyrealm.com CNAME .
 topdns.com CNAME .
@@ -1742,8 +1730,6 @@ unibutton.com CNAME .
 *.unibutton.com CNAME .
 unitedhardwood.com CNAME .
 *.unitedhardwood.com CNAME .
-universalonline.com CNAME .
-*.universalonline.com CNAME .
 unusualperson.com CNAME .
 *.unusualperson.com CNAME .
 upperrealm.com CNAME .
@@ -1834,8 +1820,6 @@ xxuz.com CNAME .
 *.xxuz.com CNAME .
 ygto.com CNAME .
 *.ygto.com CNAME .
-yiannamarie.com CNAME .
-*.yiannamarie.com CNAME .
 yngling.com CNAME .
 *.yngling.com CNAME .
 youdontcare.com CNAME .
@@ -2092,8 +2076,6 @@ dnshome.icu CNAME .
 *.dnshome.icu CNAME .
 dyndns.icu CNAME .
 *.dyndns.icu CNAME .
-hyperhost.icu CNAME .
-*.hyperhost.icu CNAME .
 gsp.co.id CNAME .
 *.gsp.co.id CNAME .
 inovasi.co.id CNAME .
@@ -2572,8 +2554,6 @@ donkeyhot.net CNAME .
 *.donkeyhot.net CNAME .
 dontexist.net CNAME .
 *.dontexist.net CNAME .
-dropfiles.net CNAME .
-*.dropfiles.net CNAME .
 dtdns.net CNAME .
 *.dtdns.net CNAME .
 dubya.net CNAME .
@@ -3076,8 +3056,6 @@ cloudns.org CNAME .
 *.cloudns.org CNAME .
 collegefan.org CNAME .
 *.collegefan.org CNAME .
-coplien.org CNAME .
-*.coplien.org CNAME .
 couchpotatofries.org CNAME .
 *.couchpotatofries.org CNAME .
 csproject.org CNAME .
@@ -3198,8 +3176,6 @@ gotdns.org CNAME .
 *.gotdns.org CNAME .
 gw1.org CNAME .
 *.gw1.org CNAME .
-hatenboer.org CNAME .
-*.hatenboer.org CNAME .
 hiddencorner.org CNAME .
 *.hiddencorner.org CNAME .
 hobby-site.org CNAME .
@@ -3348,8 +3324,6 @@ read-books.org CNAME .
 *.read-books.org CNAME .
 readmyblog.org CNAME .
 *.readmyblog.org CNAME .
-reijn.org CNAME .
-*.reijn.org CNAME .
 roxa.org CNAME .
 *.roxa.org CNAME .
 ruok.org CNAME .
@@ -3388,8 +3362,6 @@ sumibi.org CNAME .
 *.sumibi.org CNAME .
 tantrum.org CNAME .
 *.tantrum.org CNAME .
-themcmillans.org CNAME .
-*.themcmillans.org CNAME .
 thenest.org CNAME .
 *.thenest.org CNAME .
 trailsendlodge.org CNAME .
@@ -3710,8 +3682,6 @@ dyndns.uno CNAME .
 *.4twenty.us CNAME .
 6bc.us CNAME .
 *.6bc.us CNAME .
-atlantatruckdrivingschool.us CNAME .
-*.atlantatruckdrivingschool.us CNAME .
 b33r.us CNAME .
 *.b33r.us CNAME .
 bloom.us CNAME .

@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797248460 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797321720 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 14 Dec 2026 11:41 UTC
-; Version: 2026.1214.1141.58
+; Last modified: 15 Dec 2026 08:02 UTC
+; Version: 2026.1215.0802.07
 ; Syntax: RPZ
-; Number of entries: 7186
+; Number of entries: 7182
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -991,8 +991,6 @@ ns2.recursive.dnsbycomodo.com CNAME .
 *.ns2.recursive.dnsbycomodo.com CNAME .
 2.dnscrypt-cert.shield-2.dnsbycomodo.com CNAME .
 *.2.dnscrypt-cert.shield-2.dnsbycomodo.com CNAME .
-dnsenc.com CNAME .
-*.dnsenc.com CNAME .
 doh-lb-atl.dnsflex.com CNAME .
 *.doh-lb-atl.dnsflex.com CNAME .
 doh-lb-br.dnsflex.com CNAME .
@@ -2551,6 +2549,10 @@ adguard.titov.es CNAME .
 *.adguard.titov.es CNAME .
 dns.arsys.varag.es CNAME .
 *.dns.arsys.varag.es CNAME .
+dns.xdp.es CNAME .
+*.dns.xdp.es CNAME .
+lite.xdp.es CNAME .
+*.lite.xdp.es CNAME .
 1.11i.eu CNAME .
 *.1.11i.eu CNAME .
 2.11i.eu CNAME .
@@ -2833,8 +2835,6 @@ dns.teaminfo.fr CNAME .
 *.dns.teaminfo.fr CNAME .
 adguard.tiags.fr CNAME .
 *.adguard.tiags.fr CNAME .
-adguard.timoz.fr CNAME .
-*.adguard.timoz.fr CNAME .
 ad.visbran.fr CNAME .
 *.ad.visbran.fr CNAME .
 lfbn-gre-1-319-7.w90-112.abo.wanadoo.fr CNAME .
@@ -2977,8 +2977,6 @@ dns.gi.co.id CNAME .
 *.dns.gi.co.id CNAME .
 dns.skuy.co.id CNAME .
 *.dns.skuy.co.id CNAME .
-dns.spil.co.id CNAME .
-*.dns.spil.co.id CNAME .
 doh.tsmu.co.id CNAME .
 *.doh.tsmu.co.id CNAME .
 block.coconut.id CNAME .
@@ -4625,8 +4623,6 @@ adguard.boykevanvugt.nl CNAME .
 *.adguard.boykevanvugt.nl CNAME .
 adguard2.boykevanvugt.nl CNAME .
 *.adguard2.boykevanvugt.nl CNAME .
-dns.dlinders.nl CNAME .
-*.dns.dlinders.nl CNAME .
 dstruis.nl CNAME .
 *.dstruis.nl CNAME .
 adguard.fam-rodenburg.nl CNAME .
