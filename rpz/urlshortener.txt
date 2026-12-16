@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797320040 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797389220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 15 Dec 2026 07:34 UTC
-; Version: 2026.1215.0734.31
+; Last modified: 16 Dec 2026 02:47 UTC
+; Version: 2026.1216.0247.20
 ; Syntax: RPZ
-; Number of entries: 18732
+; Number of entries: 18718
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -5723,6 +5723,8 @@ quurls.com CNAME .
 *.quurls.com CNAME .
 qzxva.com CNAME .
 *.qzxva.com CNAME .
+r-txt.com CNAME .
+*.r-txt.com CNAME .
 raceclip.com CNAME .
 *.raceclip.com CNAME .
 toweraws.cs.rackspace.com CNAME .
@@ -6839,8 +6841,6 @@ url6x.com CNAME .
 *.url6x.com CNAME .
 url777x.com CNAME .
 *.url777x.com CNAME .
-url77xx.com CNAME .
-*.url77xx.com CNAME .
 url7x.com CNAME .
 *.url7x.com CNAME .
 urladda.com CNAME .
@@ -9237,8 +9237,6 @@ url.ankur-kumar.in CNAME .
 *.url.ankur-kumar.in CNAME .
 appwhats.in CNAME .
 *.appwhats.in CNAME .
-apurl.in CNAME .
-*.apurl.in CNAME .
 arah.in CNAME .
 *.arah.in CNAME .
 arlinks.in CNAME .
@@ -9373,8 +9371,6 @@ golinker.in CNAME .
 *.golinker.in CNAME .
 gotos.in CNAME .
 *.gotos.in CNAME .
-gowes.in CNAME .
-*.gowes.in CNAME .
 hi4.in CNAME .
 *.hi4.in CNAME .
 hutmat.in CNAME .
@@ -10239,8 +10235,6 @@ kisalt.io CNAME .
 *.kisalt.io CNAME .
 klinko.io CNAME .
 *.klinko.io CNAME .
-klpt.io CNAME .
-*.klpt.io CNAME .
 kuic.io CNAME .
 *.kuic.io CNAME .
 l-k.io CNAME .
@@ -11457,8 +11451,6 @@ drag.li CNAME .
 *.drag.li CNAME .
 dre.li CNAME .
 *.dre.li CNAME .
-dunia.li CNAME .
-*.dunia.li CNAME .
 emu.li CNAME .
 *.emu.li CNAME .
 eys.li CNAME .
@@ -13251,8 +13243,6 @@ keraskale.me CNAME .
 *.keraskale.me CNAME .
 keyli.me CNAME .
 *.keyli.me CNAME .
-kinnto.me CNAME .
-*.kinnto.me CNAME .
 kkday.me CNAME .
 *.kkday.me CNAME .
 kla.me CNAME .
@@ -15535,8 +15525,6 @@ urls.ovh CNAME .
 *.urls.ovh CNAME .
 gar.com.pa CNAME .
 *.gar.com.pa CNAME .
-biolink.page CNAME .
-*.biolink.page CNAME .
 bookish.page CNAME .
 *.bookish.page CNAME .
 cliq.page CNAME .
@@ -17345,6 +17333,8 @@ rroll.to CNAME .
 *.rroll.to CNAME .
 rzr.to CNAME .
 *.rzr.to CNAME .
+safely.to CNAME .
+*.safely.to CNAME .
 sail.to CNAME .
 *.sail.to CNAME .
 sazi.to CNAME .
@@ -17929,8 +17919,6 @@ celfam.us CNAME .
 *.celfam.us CNAME .
 clater.us CNAME .
 *.clater.us CNAME .
-clipurl.us CNAME .
-*.clipurl.us CNAME .
 clkon.us CNAME .
 *.clkon.us CNAME .
 clybi.us CNAME .
@@ -18441,8 +18429,6 @@ putar.win CNAME .
 *.putar.win CNAME .
 ss777.win CNAME .
 *.ss777.win CNAME .
-twitspin.win CNAME .
-*.twitspin.win CNAME .
 jetzt.work CNAME .
 *.jetzt.work CNAME .
 myup.work CNAME .
