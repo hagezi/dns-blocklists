@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797406380 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797432420 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 16 Dec 2026 07:33 UTC
-; Version: 2026.1216.0733.52
+; Last modified: 16 Dec 2026 14:47 UTC
+; Version: 2026.1216.1447.46
 ; Syntax: RPZ
-; Number of entries: 18714
+; Number of entries: 18700
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -6037,8 +6037,6 @@ shortduck.com CNAME .
 *.shortduck.com CNAME .
 shorten-url.com CNAME .
 *.shorten-url.com CNAME .
-shortenedlinks.com CNAME .
-*.shortenedlinks.com CNAME .
 app.shorteneo.com CNAME .
 *.app.shorteneo.com CNAME .
 shortener-url.com CNAME .
@@ -9301,8 +9299,6 @@ clkr.in CNAME .
 *.clkr.in CNAME .
 boostability.co.in CNAME .
 *.boostability.co.in CNAME .
-kutt.co.in CNAME .
-*.kutt.co.in CNAME .
 surl.co.in CNAME .
 *.surl.co.in CNAME .
 wowly.co.in CNAME .
@@ -15511,8 +15507,6 @@ rds.ovh CNAME .
 *.rds.ovh CNAME .
 short.ovh CNAME .
 *.short.ovh CNAME .
-shortlink.ovh CNAME .
-*.shortlink.ovh CNAME .
 th3.ovh CNAME .
 *.th3.ovh CNAME .
 trs.ovh CNAME .
@@ -16601,8 +16595,6 @@ reive.site CNAME .
 *.reive.site CNAME .
 rj99.site CNAME .
 *.rj99.site CNAME .
-rtfo.site CNAME .
-*.rtfo.site CNAME .
 sdr168.site CNAME .
 *.sdr168.site CNAME .
 secreet.site CNAME .
@@ -16687,8 +16679,6 @@ aces.so CNAME .
 *.aces.so CNAME .
 ads.so CNAME .
 *.ads.so CNAME .
-bom.so CNAME .
-*.bom.so CNAME .
 dia.so CNAME .
 *.dia.so CNAME .
 inf.so CNAME .
@@ -17219,8 +17209,6 @@ kave.to CNAME .
 *.kave.to CNAME .
 kko.to CNAME .
 *.kko.to CNAME .
-hi.kktv.to CNAME .
-*.hi.kktv.to CNAME .
 kutt.to CNAME .
 *.kutt.to CNAME .
 labs.to CNAME .
@@ -18681,8 +18669,6 @@ unesa.xyz CNAME .
 *.unesa.xyz CNAME .
 url-s.xyz CNAME .
 *.url-s.xyz CNAME .
-url647.xyz CNAME .
-*.url647.xyz CNAME .
 urlfile.xyz CNAME .
 *.urlfile.xyz CNAME .
 urlshort.xyz CNAME .

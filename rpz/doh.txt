@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797408000 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797434160 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 16 Dec 2026 08:00 UTC
-; Version: 2026.1216.0800.55
+; Last modified: 16 Dec 2026 15:16 UTC
+; Version: 2026.1216.1516.07
 ; Syntax: RPZ
-; Number of entries: 7150
+; Number of entries: 7132
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -4275,36 +4275,18 @@ doh-ca.naftalie.net CNAME .
 *.doh-ca.naftalie.net CNAME .
 au-syd-w-f-1.nashkan.net CNAME .
 *.au-syd-w-f-1.nashkan.net CNAME .
-de-fra-w-f-1.nashkan.net CNAME .
-*.de-fra-w-f-1.nashkan.net CNAME .
-de-fra-w-f-2.nashkan.net CNAME .
-*.de-fra-w-f-2.nashkan.net CNAME .
-de-fra-w-f-3.nashkan.net CNAME .
-*.de-fra-w-f-3.nashkan.net CNAME .
-de-fra-w-p-1.nashkan.net CNAME .
-*.de-fra-w-p-1.nashkan.net CNAME .
 de-fsn-w-p-1.nashkan.net CNAME .
 *.de-fsn-w-p-1.nashkan.net CNAME .
 fi-hel-w-f-2.nashkan.net CNAME .
 *.fi-hel-w-f-2.nashkan.net CNAME .
 fi-hel-w-p-1.nashkan.net CNAME .
 *.fi-hel-w-p-1.nashkan.net CNAME .
-gb-lon-w-f-1.nashkan.net CNAME .
-*.gb-lon-w-f-1.nashkan.net CNAME .
-gb-lon-w-p-1.nashkan.net CNAME .
-*.gb-lon-w-p-1.nashkan.net CNAME .
-gb-lon-w-p-2.nashkan.net CNAME .
-*.gb-lon-w-p-2.nashkan.net CNAME .
 jp-tyo-w-p-1.nashkan.net CNAME .
 *.jp-tyo-w-p-1.nashkan.net CNAME .
 kz-pav-w-p-1.nashkan.net CNAME .
 *.kz-pav-w-p-1.nashkan.net CNAME .
 pl-waw-w-p-2.nashkan.net CNAME .
 *.pl-waw-w-p-2.nashkan.net CNAME .
-ro-buc-w-f-1.nashkan.net CNAME .
-*.ro-buc-w-f-1.nashkan.net CNAME .
-ro-buc-w-p-1.nashkan.net CNAME .
-*.ro-buc-w-p-1.nashkan.net CNAME .
 tr-ist-w-p-2.nashkan.net CNAME .
 *.tr-ist-w-p-2.nashkan.net CNAME .
 us-ash-w-f-1.nashkan.net CNAME .
