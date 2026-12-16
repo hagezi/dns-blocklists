@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797434160 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797462900 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 16 Dec 2026 15:16 UTC
-; Version: 2026.1216.1516.07
+; Last modified: 16 Dec 2026 23:15 UTC
+; Version: 2026.1216.2315.12
 ; Syntax: RPZ
-; Number of entries: 7132
+; Number of entries: 7130
 ;
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
@@ -313,6 +313,8 @@ bt.luoo.cc CNAME .
 *.bt.luoo.cc CNAME .
 maxfong.cc CNAME .
 *.maxfong.cc CNAME .
+nl-nod2.mineweb.cc CNAME .
+*.nl-nod2.mineweb.cc CNAME .
 dns.mytest.cc CNAME .
 *.dns.mytest.cc CNAME .
 dns.niccoli.cc CNAME .
@@ -4297,10 +4299,6 @@ us-hil-w-f-1.nashkan.net CNAME .
 *.us-hil-w-f-1.nashkan.net CNAME .
 us-hil-w-p-1.nashkan.net CNAME .
 *.us-hil-w-p-1.nashkan.net CNAME .
-us-nyc-w-f-1.nashkan.net CNAME .
-*.us-nyc-w-f-1.nashkan.net CNAME .
-us-nyc-w-p-1.nashkan.net CNAME .
-*.us-nyc-w-p-1.nashkan.net CNAME .
 us-saj-w-f-1.nashkan.net CNAME .
 *.us-saj-w-f-1.nashkan.net CNAME .
 us-saj-w-p-1.nashkan.net CNAME .
