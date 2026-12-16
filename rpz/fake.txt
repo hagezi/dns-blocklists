@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797389100 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797406320 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Fake - blocks scams, traps, and fake sites!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 16 Dec 2026 02:45 UTC
-; Version: 2026.1216.0245.55
+; Last modified: 16 Dec 2026 07:32 UTC
+; Version: 2026.1216.0732.21
 ; Syntax: RPZ
-; Number of entries: 19454
+; Number of entries: 19432
 ;
 ledger.com.ag CNAME .
 *.ledger.com.ag CNAME .
@@ -32,6 +32,8 @@ sparfuchs-vergleich.base44.app CNAME .
 *.sparfuchs-vergleich.base44.app CNAME .
 bitcoinera.app CNAME .
 *.bitcoinera.app CNAME .
+swissborg.com-prime.app CNAME .
+*.swissborg.com-prime.app CNAME .
 cryptosimple.app CNAME .
 *.cryptosimple.app CNAME .
 cryptotrader.app CNAME .
@@ -650,8 +652,6 @@ sellhqvs.best CNAME .
 *.sellhqvs.best CNAME .
 slovenvs.best CNAME .
 *.slovenvs.best CNAME .
-srylab.bio CNAME .
-*.srylab.bio CNAME .
 norxonline.biz CNAME .
 *.norxonline.biz CNAME .
 rubis-patrimoine.biz CNAME .
@@ -970,8 +970,6 @@ buy-bitcoin.pagedemo.co CNAME .
 *.buy-bitcoin.pagedemo.co CNAME .
 pillenhaus.co CNAME .
 *.pillenhaus.co CNAME .
-premier-dream.co CNAME .
-*.premier-dream.co CNAME .
 primetechmarket.co CNAME .
 *.primetechmarket.co CNAME .
 profititerra.co CNAME .
@@ -2130,8 +2128,6 @@ binatex.com CNAME .
 *.binatex.com CNAME .
 binoa.com CNAME .
 *.binoa.com CNAME .
-bioaestheticshop.com CNAME .
-*.bioaestheticshop.com CNAME .
 biologischeshop.com CNAME .
 *.biologischeshop.com CNAME .
 biovorratshop.com CNAME .
@@ -4132,8 +4128,6 @@ freigexact.com CNAME .
 *.freigexact.com CNAME .
 freitag-taschen.com CNAME .
 *.freitag-taschen.com CNAME .
-freizeitgalerie.com CNAME .
-*.freizeitgalerie.com CNAME .
 freizeitjackensalesshop.com CNAME .
 *.freizeitjackensalesshop.com CNAME .
 freizeitweltde.com CNAME .
@@ -4280,8 +4274,6 @@ gartenbotde.com CNAME .
 *.gartenbotde.com CNAME .
 gartenfarbewelt.com CNAME .
 *.gartenfarbewelt.com CNAME .
-gartengerte-holz-com.com CNAME .
-*.gartengerte-holz-com.com CNAME .
 gartenix.com CNAME .
 *.gartenix.com CNAME .
 gartenkompass.com CNAME .
@@ -4326,8 +4318,6 @@ gastro-max-profi.com CNAME .
 *.gastro-max-profi.com CNAME .
 gastrobedarfmarkt.com CNAME .
 *.gastrobedarfmarkt.com CNAME .
-gastronomiebedarf24.com CNAME .
-*.gastronomiebedarf24.com CNAME .
 gastroteile-shop.com CNAME .
 *.gastroteile-shop.com CNAME .
 gateusd.com CNAME .
@@ -5118,8 +5108,6 @@ homesupplymarket.com CNAME .
 *.homesupplymarket.com CNAME .
 homewerkzeug.com CNAME .
 *.homewerkzeug.com CNAME .
-homigetnest.com CNAME .
-*.homigetnest.com CNAME .
 homnifi.com CNAME .
 *.homnifi.com CNAME .
 homolius-brennstoffe.com CNAME .
@@ -6852,8 +6840,6 @@ mullvadofficial.com CNAME .
 *.mullvadofficial.com CNAME .
 mullvadvpnofficial.com CNAME .
 *.mullvadvpnofficial.com CNAME .
-multicoin-invest.com CNAME .
-*.multicoin-invest.com CNAME .
 mundoeletricamotos.com CNAME .
 *.mundoeletricamotos.com CNAME .
 at.mur-shop.com CNAME .
@@ -9296,6 +9282,8 @@ sukhadaonlineservices.com CNAME .
 *.sukhadaonlineservices.com CNAME .
 sunlu-printing.com CNAME .
 *.sunlu-printing.com CNAME .
+sunrisefundlimited.com CNAME .
+*.sunrisefundlimited.com CNAME .
 sunshinedecorllc.com CNAME .
 *.sunshinedecorllc.com CNAME .
 supavero.com CNAME .
@@ -10526,8 +10514,6 @@ wooddender.com CNAME .
 *.wooddender.com CNAME .
 woodelivo.com CNAME .
 *.woodelivo.com CNAME .
-store.woodgroven.com CNAME .
-*.store.woodgroven.com CNAME .
 wordmarkets.com CNAME .
 *.wordmarkets.com CNAME .
 workerflix.com CNAME .
@@ -14910,8 +14896,6 @@ palettenoutlet24.de CNAME .
 *.palettenoutlet24.de CNAME .
 palmarkt.de CNAME .
 *.palmarkt.de CNAME .
-panamajackdeutschland.de CNAME .
-*.panamajackdeutschland.de CNAME .
 panbrennholz.de CNAME .
 *.panbrennholz.de CNAME .
 pandora-deutschland.de CNAME .
@@ -16836,8 +16820,6 @@ nogentais.finance CNAME .
 *.nogentais.finance CNAME .
 mob.faceyoga.fit CNAME .
 *.mob.faceyoga.fit CNAME .
-man-zone.fit CNAME .
-*.man-zone.fit CNAME .
 manzone.fit CNAME .
 *.manzone.fit CNAME .
 amundi06.forum CNAME .
@@ -17080,8 +17062,6 @@ happyfamilystore.link CNAME .
 *.happyfamilystore.link CNAME .
 fahyrad.live CNAME .
 *.fahyrad.live CNAME .
-fastigeriptv.live CNAME .
-*.fastigeriptv.live CNAME .
 hofkammerpro-de.live CNAME .
 *.hofkammerpro-de.live CNAME .
 mydealz.live CNAME .
@@ -17670,8 +17650,6 @@ ghanim-pharmacies.online CNAME .
 *.ghanim-pharmacies.online CNAME .
 greencrosspharmacy.online CNAME .
 *.greencrosspharmacy.online CNAME .
-herbalsoultions.online CNAME .
-*.herbalsoultions.online CNAME .
 hitenergysolar.online CNAME .
 *.hitenergysolar.online CNAME .
 isipisi.online CNAME .
