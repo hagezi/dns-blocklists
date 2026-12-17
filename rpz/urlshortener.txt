@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797461220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797492540 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 16 Dec 2026 22:47 UTC
-; Version: 2026.1216.2247.22
+; Last modified: 17 Dec 2026 07:29 UTC
+; Version: 2026.1217.0729.00
 ; Syntax: RPZ
-; Number of entries: 18696
+; Number of entries: 18688
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -7833,8 +7833,6 @@ lnk.direct CNAME .
 *.lnk.direct CNAME .
 sub.direct CNAME .
 *.sub.direct CNAME .
-tinyurl.direct CNAME .
-*.tinyurl.direct CNAME .
 urls.direct CNAME .
 *.urls.direct CNAME .
 vineland.dj CNAME .
@@ -11591,8 +11589,6 @@ vim.li CNAME .
 *.vim.li CNAME .
 vov.li CNAME .
 *.vov.li CNAME .
-webi.li CNAME .
-*.webi.li CNAME .
 wec.li CNAME .
 *.wec.li CNAME .
 wed.li CNAME .
@@ -16553,8 +16549,6 @@ bprl.site CNAME .
 *.bprl.site CNAME .
 duitwow.site CNAME .
 *.duitwow.site CNAME .
-earnshort.site CNAME .
-*.earnshort.site CNAME .
 easyurl.site CNAME .
 *.easyurl.site CNAME .
 elx.site CNAME .
@@ -17475,8 +17469,6 @@ hnpa.top CNAME .
 *.hnpa.top CNAME .
 irop.top CNAME .
 *.irop.top CNAME .
-itdmusic.top CNAME .
-*.itdmusic.top CNAME .
 jmal.top CNAME .
 *.jmal.top CNAME .
 klik.top CNAME .
