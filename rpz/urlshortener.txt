@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797492540 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797533220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,8 +8,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 17 Dec 2026 07:29 UTC
-; Version: 2026.1217.0729.00
+; Last modified: 17 Dec 2026 18:47 UTC
+; Version: 2026.1217.1847.57
 ; Syntax: RPZ
 ; Number of entries: 18688
 ;
@@ -5311,6 +5311,8 @@ narrowurl.com CNAME .
 *.narrowurl.com CNAME .
 on.natgeo.com CNAME .
 *.on.natgeo.com CNAME .
+nawalaku.com CNAME .
+*.nawalaku.com CNAME .
 on.nba.com CNAME .
 *.on.nba.com CNAME .
 nbc4dc.com CNAME .
@@ -6707,8 +6709,6 @@ trymongodb.com CNAME .
 *.trymongodb.com CNAME .
 trynggi.com CNAME .
 *.trynggi.com CNAME .
-sc.ts460.com CNAME .
-*.sc.ts460.com CNAME .
 tsmlink.com CNAME .
 *.tsmlink.com CNAME .
 ttrewards.com CNAME .
