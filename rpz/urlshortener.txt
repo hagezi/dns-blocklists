@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797533220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797631740 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 17 Dec 2026 18:47 UTC
-; Version: 2026.1217.1847.57
+; Last modified: 18 Dec 2026 22:09 UTC
+; Version: 2026.1218.2209.22
 ; Syntax: RPZ
-; Number of entries: 18688
+; Number of entries: 18690
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -10327,6 +10327,8 @@ neya.io CNAME .
 *.neya.io CNAME .
 nov.io CNAME .
 *.nov.io CNAME .
+ntbk.io CNAME .
+*.ntbk.io CNAME .
 oii.io CNAME .
 *.oii.io CNAME .
 oke.io CNAME .
@@ -10599,8 +10601,6 @@ ugp.io CNAME .
 *.ugp.io CNAME .
 umbe.io CNAME .
 *.umbe.io CNAME .
-unelma.io CNAME .
-*.unelma.io CNAME .
 untitledone.io CNAME .
 *.untitledone.io CNAME .
 url1.io CNAME .
@@ -14205,6 +14205,8 @@ dpuplet.net CNAME .
 *.dpuplet.net CNAME .
 url.dracomail.net CNAME .
 *.url.dracomail.net CNAME .
+drect.net CNAME .
+*.drect.net CNAME .
 droplr.net CNAME .
 *.droplr.net CNAME .
 dstats.net CNAME .
@@ -15511,6 +15513,8 @@ urls.ovh CNAME .
 *.urls.ovh CNAME .
 gar.com.pa CNAME .
 *.gar.com.pa CNAME .
+biolink.page CNAME .
+*.biolink.page CNAME .
 bookish.page CNAME .
 *.bookish.page CNAME .
 cliq.page CNAME .
@@ -16599,8 +16603,6 @@ shortenn.site CNAME .
 *.shortenn.site CNAME .
 shortslinks.site CNAME .
 *.shortslinks.site CNAME .
-shortsurl.site CNAME .
-*.shortsurl.site CNAME .
 shrinkme.site CNAME .
 *.shrinkme.site CNAME .
 shrturl.site CNAME .

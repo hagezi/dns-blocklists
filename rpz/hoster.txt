@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797539100 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797633180 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Badware Hoster - guards against malicious hosting services!
@@ -11,10 +11,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 17 Dec 2026 20:25 UTC
-; Version: 2026.1217.2025.01
+; Last modified: 18 Dec 2026 22:33 UTC
+; Version: 2026.1218.2233.46
 ; Syntax: RPZ
-; Number of entries: 2758
+; Number of entries: 2762
 ;
 come.ac CNAME .
 *.come.ac CNAME .
@@ -720,6 +720,8 @@ inmotionhosting.com CNAME .
 *.inmotionhosting.com CNAME .
 instantfreesite.com CNAME .
 *.instantfreesite.com CNAME .
+inube.com CNAME .
+*.inube.com CNAME .
 invoicenotices.com CNAME .
 *.invoicenotices.com CNAME .
 it-security-group.com CNAME .
@@ -932,8 +934,6 @@ teamzonesports.com CNAME .
 *.teamzonesports.com CNAME .
 tempisite.com CNAME .
 *.tempisite.com CNAME .
-the-finance-world.com CNAME .
-*.the-finance-world.com CNAME .
 timeforchangecounselling.com CNAME .
 *.timeforchangecounselling.com CNAME .
 tinyupload.com CNAME .
@@ -1080,6 +1080,8 @@ blogspot.cz CNAME .
 *.blogspot.cz CNAME .
 hz.cz CNAME .
 *.hz.cz CNAME .
+sweb.cz CNAME .
+*.sweb.cz CNAME .
 000a.de CNAME .
 *.000a.de CNAME .
 0bs.de CNAME .
@@ -2146,6 +2148,8 @@ blogspot.net CNAME .
 *.blogspot.net CNAME .
 builderall.net CNAME .
 *.builderall.net CNAME .
+cloudnaery.net CNAME .
+*.cloudnaery.net CNAME .
 creatorlink.net CNAME .
 *.creatorlink.net CNAME .
 crustwebsites.net CNAME .

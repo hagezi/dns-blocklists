@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797027420 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797632220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Microsoft Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 11 Dec 2026 22:17 UTC
-; Version: 2026.1211.2217.48
+; Last modified: 18 Dec 2026 22:17 UTC
+; Version: 2026.1218.2217.38
 ; Syntax: RPZ
-; Number of entries: 800
+; Number of entries: 802
 ;
 h4g3z1-native-winoffice.web.app CNAME .
 *.h4g3z1-native-winoffice.web.app CNAME .
@@ -238,6 +238,8 @@ ssw.live.com CNAME .
 *.ssw.live.com CNAME .
 watson.live.com CNAME .
 *.watson.live.com CNAME .
+measure.office.net.wifi.microdoc.com CNAME .
+*.measure.office.net.wifi.microdoc.com CNAME .
 ads.microsoft.com CNAME .
 *.ads.microsoft.com CNAME .
 adsdk.microsoft.com CNAME .
@@ -582,8 +584,10 @@ location-microsoft-com.b-0005.b-msedge.net CNAME .
 *.location-microsoft-com.b-0005.b-msedge.net CNAME .
 measure.office.net.edgesuite.net CNAME .
 *.measure.office.net.edgesuite.net CNAME .
-75bc19db85aa9954cde5a58575d3a319.fp.measure.office.com.homeonair.net CNAME .
-*.75bc19db85aa9954cde5a58575d3a319.fp.measure.office.com.homeonair.net CNAME .
+js.monitor.azure.com.homeonair.net CNAME .
+*.js.monitor.azure.com.homeonair.net CNAME .
+measure.office.com.homeonair.net CNAME .
+*.measure.office.com.homeonair.net CNAME .
 measure.office.net.homeonair.net CNAME .
 *.measure.office.net.homeonair.net CNAME .
 location.live.net CNAME .
@@ -626,8 +630,6 @@ t-ring.msedge.net CNAME .
 *.t-ring.msedge.net CNAME .
 t-ring-fallback.msedge.net CNAME .
 *.t-ring-fallback.msedge.net CNAME .
-t-ring-fallback-s2.msedge.net CNAME .
-*.t-ring-fallback-s2.msedge.net CNAME .
 t-ring-fallbacks1.msedge.net CNAME .
 *.t-ring-fallbacks1.msedge.net CNAME .
 t-ring-s2.msedge.net CNAME .

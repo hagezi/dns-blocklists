@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797026940 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797631680 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's safesearch not supported - blocks search engines that skip Safesearch!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 11 Dec 2026 22:09 UTC
-; Version: 2026.1211.2209.43
+; Last modified: 18 Dec 2026 22:08 UTC
+; Version: 2026.1218.2208.54
 ; Syntax: RPZ
-; Number of entries: 202
+; Number of entries: 200
 ;
 search.femboy.ad CNAME .
 *.search.femboy.ad CNAME .
@@ -124,8 +124,6 @@ search.us.projectsegfau.lt CNAME .
 *.search.us.projectsegfau.lt CNAME .
 searx.baczek.me CNAME .
 *.searx.baczek.me CNAME .
-librex.me CNAME .
-*.librex.me CNAME .
 wiby.me CNAME .
 *.wiby.me CNAME .
 searxng.cups.moe CNAME .

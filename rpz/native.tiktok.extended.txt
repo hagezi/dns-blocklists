@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797027480 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797632280 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's TikTok Extended Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 11 Dec 2026 22:18 UTC
-; Version: 2026.1211.2218.20
+; Last modified: 18 Dec 2026 22:18 UTC
+; Version: 2026.1218.2218.13
 ; Syntax: RPZ
-; Number of entries: 2010
+; Number of entries: 2008
 ;
 h4g3z1-native-tiktok-extended.web.app CNAME .
 *.h4g3z1-native-tiktok-extended.web.app CNAME .
@@ -416,8 +416,6 @@ ads.in.tiktok.com CNAME .
 *.ads.in.tiktok.com CNAME .
 location.tiktok.com CNAME .
 *.location.tiktok.com CNAME .
-location-i18n.tiktok.com CNAME .
-*.location-i18n.tiktok.com CNAME .
 mcs-i18n.tiktok.com CNAME .
 *.mcs-i18n.tiktok.com CNAME .
 mcs-sg.tiktok.com CNAME .
