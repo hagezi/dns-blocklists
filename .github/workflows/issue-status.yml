@@ -1,0 +1,80 @@
+name: issue status
+
+# Sets the issue status of open issues based on their labels.
+#   fixed-pending-release  -> In progress (category: started)
+#   scheduled-next-release -> Todo        (category: planned)
+#   neither                -> Backlog     (category: backlog)
+# Labels are the source of truth: a status set by hand or by GitHub's own
+# automations (e.g. assigning someone moves an issue to Todo) is put back.
+
+on:
+  issues:
+    types: [opened, reopened, labeled, unlabeled, assigned, unassigned, status_changed]
+  schedule:
+    - cron: '17 3 * * *'   # daily sweep over all open issues
+  workflow_dispatch:        # manual sweep, use this once for the backfill
+
+permissions:
+  issues: write
+
+concurrency:
+  group: issue-status-${{ github.event.issue.number || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            // First match wins, so fixed-pending-release beats scheduled-next-release.
+            const RULES = [
+              ['fixed-pending-release', 'In progress'],
+              ['scheduled-next-release', 'Todo'],
+            ];
+            const FALLBACK = 'Backlog';
+
+            const { owner, repo } = context.repo;
+
+            function wantedStatus(issue) {
+              const labels = issue.labels.map((l) => (typeof l === 'string' ? l : l.name));
+              const hit = RULES.find(([label]) => labels.includes(label));
+              return hit ? hit[1] : FALLBACK;
+            }
+
+            async function sync(number) {
+              // Always read the issue fresh. Event payloads can be stale, and setting
+              // an open status on a closed issue would reopen it.
+              const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number: number });
+              if (issue.pull_request || issue.state !== 'open') return;
+
+              const target = wantedStatus(issue);
+              const current = issue.status?.name ?? null;
+              if (current === target) return;
+
+              const { data: updated } = await github.request(
+                'PATCH /repos/{owner}/{repo}/issues/{issue_number}',
+                { owner, repo, issue_number: number, status: target },
+              );
+
+              const now = updated.status?.name ?? null;
+              if (now === target) {
+                core.info(`#${number}: ${current ?? 'no status'} -> ${target}`);
+              } else if (now === null) {
+                core.warning(`#${number}: sent "${target}", but the API returned no status. The token may not have access to the issue status preview.`);
+              } else {
+                core.setFailed(`#${number}: wanted "${target}", but the status is "${now}".`);
+              }
+            }
+
+            if (context.eventName === 'issues') {
+              await sync(context.payload.issue.number);
+            } else {
+              const issues = await github.paginate(github.rest.issues.listForRepo, {
+                owner, repo, state: 'open', per_page: 100,
+              });
+              for (const issue of issues) {
+                if (!issue.pull_request) await sync(issue.number);
+              }
+            }
