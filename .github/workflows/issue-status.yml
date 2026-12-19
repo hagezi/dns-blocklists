@@ -55,7 +55,10 @@ jobs:
 
               const { data: updated } = await github.request(
                 'PATCH /repos/{owner}/{repo}/issues/{issue_number}',
-                { owner, repo, issue_number: number, status: target },
+                {
+                  owner, repo, issue_number: number, status: target,
+                  headers: { 'X-GitHub-Api-Version': '2026-03-10' },
+                },
               );
 
               const now = updated.status?.name ?? null;
