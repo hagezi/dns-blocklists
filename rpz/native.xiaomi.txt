@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797027540 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797703080 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Xiaomi Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 11 Dec 2026 22:19 UTC
-; Version: 2026.1211.2219.00
+; Last modified: 19 Dec 2026 17:58 UTC
+; Version: 2026.1219.1758.58
 ; Syntax: RPZ
-; Number of entries: 728
+; Number of entries: 730
 ;
 h4g3z1-native-xiaomi.web.app CNAME .
 *.h4g3z1-native-xiaomi.web.app CNAME .
@@ -126,6 +126,8 @@ idm.iot.mi.com CNAME .
 *.idm.iot.mi.com CNAME .
 api.jr.mi.com CNAME .
 *.api.jr.mi.com CNAME .
+nr.mi.com CNAME .
+*.nr.mi.com CNAME .
 pandora.mi.com CNAME .
 *.pandora.mi.com CNAME .
 adx.tv.mi.com CNAME .
