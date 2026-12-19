@@ -20,6 +20,7 @@ A practical guide to how these DNS blocklists get built, which version fits your
 13. [How do I check whether a domain or IP is blocked, and by which list?](#listlookup)
 14. [How do I get the download links for the lists I picked?](#linkgenerator)
 15. [Getting help and reporting issues](#support)
+    - [What do the automated comments and labels on my issue mean?](#issuebots)
 16. [Licensing and liability](#licensing)
     - [What does the GPL-3.0 mean for my use case?](#gplusecases)
     - [Liability and deployment](#liability)
@@ -172,7 +173,7 @@ A few lists don't follow this pattern, and a few come with extra technical requi
 - **DoH IPs** and **TIF IPs** are IP-level lists rather than domain lists.
 - **Badware Hoster** and **Most Abused TLDs** also ship as a ControlD folder you can import straight into a ControlD profile. Of the two referral lists (see [section 7](#referral)), only the Referral Allowlist has one.
 
-**Legacy Subdomain and Host formats**
+**Legacy Subdomains and Hosts formats**
 
 These two aren't part of the five above. They were moved out of the main repository into a separate [dns-blocklists-legacy](https://github.com/hagezi/dns-blocklists-legacy) repository.
 
@@ -196,7 +197,7 @@ Only a limited set of lists exists in them: Light, Normal, Pro, Pro++, Ultimate,
 
 ## <a name="listrelationships"></a> 5. How do mini variants, NRD/DGA, and the bypass lists relate to each other?
 
-A few lists in this collection sound similar or get recommended together, but they aren't interchangeable and aren't always meant to be combined. Here's how they relate.
+A few lists in this collection sound similar or get recommended together, but they aren't interchangeable and aren't always meant to be combined.
 
 **Each mini variant is a size-optimized cut of exactly one specific list.** They all share one goal: give you a list that's as effective as possible with as few domains and rules as possible.
 
@@ -440,8 +441,6 @@ Not every step applies to every list. Here's which one applies where:
 
 The base database currently contains around 45 million domains, including historical data from the supported Top 1M and Top 10M sources going back more than 24 months. This historical data helps identify domains with observed use over time, supports the safe conversion of suitable wildcard and regular-expression rules into concrete domains, and helps pick relevant domains for the final lists. The database's size and composition change as it's maintained. The whole build runs several times a day, see [section 10](#mirrors).
 
-Popularity data keeps the main tiers focused and reasonably sized, while my own data and threat data such as NRD and DGA cover gaps that upstream lists and domain rankings alone may miss.
-
 **[Back to top](#table-of-contents)**
 
 ---
@@ -472,7 +471,7 @@ How much that saves depends on the tier, since a stricter tier blocks more targe
 
 Use the **Blocklist Lookup**: [hagezi-mirror.dnsbunker.org/listseek.php](https://hagezi-mirror.dnsbunker.org/listseek.php)
 
-Paste in one entry or a whole batch, one per line and up to 50 per query, hit Search, and you get a card per entry showing every list that blocks it plus the exact rule doing the blocking. Domains and IPv4 addresses both work, so you can check something like `ads.tracker.net` and `1.1.1.1` in the same run. Wildcard patterns like `*.example.com` work too, listing every matching rule, and you can paste a full URL or bracketed notation (`example[.]com`) straight in. It reads the published lists straight from the build mirror, so the answer always reflects the newest build. No downloading files and grepping through them yourself.
+Paste in one entry or a whole batch, one per line and up to 50 per query, hit Search, and you get a card per entry showing every list that blocks it plus the exact rule doing the blocking. Domains and IPv4 addresses both work, so you can check something like `ads.tracker.net` and `1.1.1.1` in the same run. Wildcard patterns like `*.example.com` work too, listing every matching rule, and you can paste a full URL or bracketed notation (`example[.]com`) straight in. It reads the published lists straight from the build mirror, so the answer always reflects the newest build and you don't have to download files and grep through them yourself.
 
 It's subdomain-aware, which is often the interesting part. Look up `region1.app-measurement.com` and the result shows the rule `||app-measurement.com^`, so you can tell the block comes from a wildcard on the parent domain rather than from an entry for that exact hostname.
 
@@ -515,7 +514,7 @@ It also knows how the lists relate to each other, so you don't end up with a set
 - Picking the full [TIF](README.md#tif) list in RPZ format hands you both of its files, so you can't end up subscribed to half of it.
 - Lists that are unusually large, or powerful enough to cause trouble if you enable them blindly, carry a small badge, so you can see what you're signing up for before you tick it.
 
-**What it doesn't cover.** It only builds links for the five standard formats from [section 4](#formats), so the legacy Subdomains and Hosts formats aren't in there. NRD, DGA, and the two referral lists only show up when the format is Adblock or Wildcard (Domains). A few lists follow their own naming scheme and are left out entirely: [Most Abused TLDs](README.md#tlds), [DNS Rebind Protection](README.md#dnsrebind), the IP lists for [TIF](README.md#tifips) and [DoH](README.md#bypass_ips), and the ControlD folders. Use the link tables in the README for those.
+**What it doesn't cover.** It only builds links for the five standard formats from [section 4](#formats), so the legacy Subdomains and Hosts formats aren't in there. NRD, DGA, and the two referral lists only show up when the format is Adblock or Wildcard (Domains only). A few lists follow their own naming scheme and are left out entirely: [Most Abused TLDs](README.md#tlds), [DNS Rebind Protection](README.md#dnsrebind), the IP lists for [TIF](README.md#tifips) and [DoH](README.md#bypass_ips), and the ControlD folders. Use the link tables in the README for those.
 
 > [!NOTE]
 > The generator only puts URLs together. It doesn't download anything, doesn't verify that a file exists at that address, and has no idea what your DNS filter is currently subscribed to.
@@ -526,11 +525,34 @@ It also knows how the lists relate to each other, so you don't end up with a set
 
 ## <a name="support"></a> 15. Getting help and reporting issues
 
-Found a legitimate domain that got blocked, or spotted one that should be blocked but isn't? Report it through the [issue tracker](https://github.com/hagezi/dns-blocklists/issues) on GitHub. That's the fastest way to get a false positive fixed or a coverage gap closed. You can also reach out by email at [support@hagezi.org](mailto:support@hagezi.org).
+Found a legitimate domain that got blocked, or spotted one that should be blocked but isn't? Report it through the [issue tracker](https://github.com/hagezi/dns-blocklists/issues) on GitHub. That's the only place I take reports, since the issue templates ask for everything I need to get a false positive fixed or a coverage gap closed.
 
 To help get your report resolved quickly, include the exact domain, which list and tier you're using (for example Pro or Ultimate), and, for a false positive, what broke (a specific site, app, or feature) so it can be reproduced and checked. If your tool keeps a query log, a quick look there can confirm the exact domain responsible before you report it, and the [Blocklist Lookup](#listlookup) tells you which lists block it and with which rule. That also goes for a domain you expected on a list and can't find there: it may already be covered through a blocked parent domain or CNAME target, and the Lookup shows that, see [section 12](#cname).
 
-Got general questions or just want to chat? Head to the [GitHub Discussions](https://github.com/hagezi/dns-blocklists/discussions) page. There's also a public [Matrix support chat](https://matrix.to/#/#hagezi-support:tchncs.de?via=tchncs.de) if you'd rather talk things through directly.
+Got a general question rather than a report, or just want to chat? Head to the [GitHub Discussions](https://github.com/hagezi/dns-blocklists/discussions) page. There's also a public [Matrix support chat](https://matrix.to/#/#hagezi-support:tchncs.de?via=tchncs.de) if you'd rather talk things through directly.
+
+### <a name="issuebots"></a> What do the automated comments and labels on my issue mean?
+
+Once you've opened an Allowlist or Denylist request, up to two automated comments show up within a few minutes. They do the routine lookups for me so I can get to your report faster. The decision on a request stays with me.
+
+**Domain check.** This comment looks up every domain from your request with the [Blocklist Lookup](#listlookup) and shows whether it's blocked and by which lists. For allowlist requests, and for denylist requests in the malware and phishing category, it also asks security DNS resolvers like Quad9 and Cloudflare, and threat intelligence services like VirusTotal, about the domain. A ❔ only means a service didn't answer in time. If you edit the domain list in your issue, the check runs again and updates its comment.
+
+**Related issues.** If earlier issues mention the same domains, this comment links them. Have a quick look, I may have handled or declined the same request before.
+
+The Domain check also sets labels on your issue:
+
+| Label | What it means |
+|:---|:---|
+| `blocked-by-secure-dns` | At least one security DNS resolver blocks a domain from your request. |
+| `flagged-by-security-vendor` | Security vendors flag a domain from your request as malicious. |
+| `not-listed` | Allowlist requests only: none of the domains you asked about is blocked by my lists. The block comes from somewhere else, usually another blocklist, a browser add-on, or an outdated copy of the lists in your setup. Your DNS filter's query log shows which list did it. |
+| `vendor-false-positive` | I set this one by hand after looking at a block or flag and deciding the vendor got it wrong. The two security labels then come off and stay off. |
+
+**Your allowlist request got `blocked-by-secure-dns` or `flagged-by-security-vendor`?** Only whoever runs the site can get a block or flag like that lifted. If that's you, use the links in the Domain check comment to ask the vendors for a review. If it isn't, let the site owner know. Once the block or flag is gone, leave a short comment on the issue. That starts a fresh check, at most once an hour. The check also goes over requests I've marked `waiting for feedback` once a day. When everything comes back clean, the labels come off and a new comment says so.
+
+On a denylist request the same two labels work in your favor, since they back up your report.
+
+**The domains are no longer on my lists?** If a later check finds that none of the requested domains is blocked anymore, the Domain check closes the request as completed, because there's nothing left to unblock.
 
 **[Back to top](#table-of-contents)**
 
@@ -556,7 +578,7 @@ A few more things worth knowing:
 - **No permission needed.** The GPL-3.0 already sets the terms. You don't have to ask first, and please don't send permission requests. They usually end up with the same answer: the license applies.
 - **No exceptions.** The lists contain input from third-party sources, so I can't grant extra rights or a non-GPL license for the lists as a whole.
 - **Upstream data has limits.** I removed sources whose terms didn't fit, to the best of my knowledge. I only checked the license each source states for itself, though, not the lists that aggregators pull in, so there's no guarantee that every single entry is clean. The details are in [Sources](sources.md#licenses).
-- **Domain rankings and reputation data are a separate case.** The Top 1M/10M rankings only help decide which entries make it into a list, and the reputation data from Cloudflare Radar, Netcraft, and SpamHaus only decides which TLDs go on the Most Abused TLDs list. Their files, ranks, scores, and statistics are never published. Their own terms, like Cloudflare's non-commercial license, apply to how the build uses them. Licenses and details are in [Sources](sources.md#domain-rankings-and-reputation-data).
+- **Domain rankings and reputation data are a separate case.** The Top 1M/10M rankings only help decide which entries make it into a list, and the reputation data from Cloudflare Radar, Netcraft, and Spamhaus only decides which TLDs go on the Most Abused TLDs list. Their files, ranks, scores, and statistics are never published. Their own terms, like Cloudflare's non-commercial license, apply to how the build uses them. Licenses and details are in [Sources](sources.md#domain-rankings-and-reputation-data).
 - **Credit is welcome.** It isn't required beyond what the GPL-3.0 asks, but a link to the repository is always nice and helps people find updates and report false positives. Something like "Includes data from HaGeZi DNS Blocklists (https://github.com/hagezi/dns-blocklists), licensed under GPL-3.0" works fine.
 - **Keep it fresh, and go easy on the servers.** If you ship copies of the lists, update them at least with every release, more often if you can. Fetch them once on your side and hand them out from there, so not every user device downloads them on its own. Once a day is plenty for most setups, and [section 10](#mirrors) shows how often each source publishes.
 - **Send false positives upstream.** If your app or service uses the lists, point your users to the [issue tracker](https://github.com/hagezi/dns-blocklists/issues) for wrong blocks, or collect the reports and pass them on. That way the fix reaches everyone using the lists, see [section 15](#support).
@@ -616,7 +638,7 @@ This glossary covers unfamiliar terms from this FAQ, the [Cheat Sheet](CHEATSHEE
 | C2 server (command-and-control server) | A server attackers use to remotely control malware already running on infected devices. Threat Intelligence Feeds specifically target the domains these servers rely on. |
 | CAPTCHA | The "prove you're human" challenge some sites show before letting you through. Blocking location and IP trackers can make sites less certain about a visitor, which sometimes triggers extra CAPTCHAs, a known Ultimate side effect, see [section 2](#iptrackers). |
 | Cisco Umbrella Top 1M | A ranking of the top 1 million domains by DNS query volume across Cisco's resolvers, published by Cisco. It does double duty here: it's one of the eight ranking sources the build uses, and it's the basis for the roughly 10,000-page set the lists were tested against while they were developed, checking that pages, navigation, images, and videos still work correctly. That was a benchmark run, not something that repeats with every build. |
-| Cloudflare Radar / Netcraft / SpamHaus | Three threat-intelligence sources whose combined data feeds the Most Abused TLDs list: Cloudflare Radar tracks internet traffic and abuse trends, Netcraft specializes in phishing and fraud detection, and SpamHaus maintains reputation blocklists for spam and malware sources. Only the TLD names end up in the list, their statistics are never published. Not to be confused with the "Cloudflare" entry under "Top 1M list": Cloudflare publishes that popularity ranking through Radar too, but it's a separate dataset and isn't used for the TLD list. |
+| Cloudflare Radar / Netcraft / Spamhaus | Three threat-intelligence sources whose combined data feeds the Most Abused TLDs list: Cloudflare Radar tracks internet traffic and abuse trends, Netcraft specializes in phishing and fraud detection, and Spamhaus maintains reputation blocklists for spam and malware sources. Only the TLD names end up in the list, their statistics are never published. Not to be confused with the "Cloudflare" entry under "Top 1M list": Cloudflare publishes that popularity ranking through Radar too, but it's a separate dataset and isn't used for the TLD list. |
 | CMP (Consent Management Platform/Provider) | The tech behind cookie consent pop-ups on websites, letting visitors choose what data a site can collect about them. Common examples include OneTrust, Cookiebot, and Usercentrics. |
 | CNAME cloaking | A trick where a tracker is reached through a harmless looking subdomain of the site you're visiting, which then points on to the tracker's real domain via a CNAME record. It's designed to look first-party so it slips past blocking that only checks the name you requested. The Blocklist Lookup follows these chains for you, see [section 13](#listlookup). |
 | CNAME optimization | A build step for the Multi tiers and their Mini variants that removes a domain from a list when it only points, via CNAME, to a target the same list already blocks, since blocking the target catches it anyway. It keeps the lists smaller, but it relies on the blocker following CNAME chains. Network-wide DNS filters usually do, most browser content blockers don't, see [section 12](#cname). |
@@ -644,6 +666,7 @@ This glossary covers unfamiliar terms from this FAQ, the [Cheat Sheet](CHEATSHEE
 | Do53 | The classic, unencrypted way of doing DNS, over port 53. The name literally means "DNS over port 53", as opposed to encrypted options like DoH or DoT. |
 | DoH / DoT (DNS-over-HTTPS / DNS-over-TLS) | Methods of encrypting DNS traffic so it can't be read or tampered with in transit. DoT typically runs over port 853, which is why some bypass lists recommend also blocking that port at the firewall. These encrypted methods can also bypass DNS-level blocklists by routing around your configured resolver, which is why a dedicated bypass list exists. |
 | DoH3 / DoQ | Newer variants of encrypted DNS that run over QUIC instead of the older TCP-based connection, making lookups faster. Some DNS providers offer this as an extra connection option alongside regular DoH. |
+| Domain check | An automated comment on Allowlist and Denylist requests in the issue tracker. It looks up the requested domains on the lists and, for allowlist requests and malware reports, also asks security DNS resolvers and threat intelligence services about them. It sets labels like `blocked-by-secure-dns` or `not-listed` and helps me review a request faster, the decision stays with me, see [section 15](#issuebots). |
 | Domain database (maintained database) | The continuously updated internal dataset, currently around 45 million domains, that every published list is generated from. It combines evaluated upstream input with independently collected domains, my own domain sets, community reports, NRD and DGA threat data, and more than 24 months of Top 1M/10M ranking history, see [section 11](#sources). |
 | Dynamic DNS (DynDNS) | A service that gives a constantly changing IP address (common with home internet connections) a fixed, memorable domain name. Frequently abused for phishing campaigns, which is why there's a dedicated blocklist for it. |
 
@@ -685,7 +708,7 @@ This glossary covers unfamiliar terms from this FAQ, the [Cheat Sheet](CHEATSHEE
 
 | Term | What it means |
 |:---|:---|
-| jsDelivr | A free content delivery network (CDN) that mirrors files straight from GitHub and npm onto a fast global server network. Links with @latest always point to the newest version of a file. Since jsDelivr caches everything, it keeps serving files even if GitHub is temporarily down, which is why I use jsDelivr links for some of its lists. |
+| jsDelivr | A free content delivery network (CDN) that mirrors files straight from GitHub and npm onto a fast global server network. Links with @latest always point to the newest version of a file. Since jsDelivr caches everything, it keeps serving files even if GitHub is temporarily down, which is why I use jsDelivr links for some of the lists. |
 
 ### <a name="gl-l"></a>L
 

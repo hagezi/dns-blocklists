@@ -18,6 +18,7 @@
 //   NETAPI_KEY     optional, NetAPI token, only raises the rate limit
 //   SECDNS=0       switches the security DNS check off
 //   NETAPI=0       switches the NetAPI lookup off
+//   EDGE_ADS=0     switches the Microsoft Edge abusive ads list off
 //   TIME_BUDGET_S  overall time budget in seconds, keep it below the job timeout
 //   RECHECK_SWEEP=1  scheduled mode: re-checks the open allowlist requests that wait for a block or flag to go away
 //   DRY_RUN=1      prints the comment instead of posting it (DRY_OUT=<file> writes it to a file)
@@ -677,6 +678,29 @@ async function netapi(d) {
   return { state: "error" };
 }
 
+// Microsoft Edge's list of sites with abusive ads (Edge blocks the ads on these sites). Allowlist
+// requests only, as a hint why a domain may be listed. It is no malware verdict and sets no label.
+// The endpoint is undocumented, so anything unexpected just skips the check.
+const EDGE_ADS = process.env.EDGE_ADS !== "0";
+const EDGE_ADS_URL = "https://edge.microsoft.com/abusiveadblocking/api/v1/blocklist";
+
+async function edgeAdsList() {
+  const { status, data } = await apiJsonRetry(EDGE_ADS_URL);
+  const sites = data?.sites;
+  if (status !== 200 || !Array.isArray(sites) || sites.length === 0) throw new Error(`HTTP ${status}, no site list in the answer`);
+  return new Set(sites.map((x) => hostName(x?.url)).filter((h) => h.includes(".")));
+}
+
+// the domain itself or one of its parent domains is on the list
+function edgeAdsHit(list, d) {
+  const labels = d.split(".");
+  for (let i = 0; i <= labels.length - 2; i++) {
+    const host = labels.slice(i).join(".");
+    if (list.has(host)) return { state: "hit", matched: host === d ? null : host };
+  }
+  return { state: "clean" };
+}
+
 const vtTimes = [];
 let vtStopped = false;
 async function vtSlot() {
@@ -712,12 +736,14 @@ async function virustotal(d) {
   return { state: mal >= VT_FLAG_MIN ? "hit" : sus ? "warn" : "clean", mal, sus, total, link };
 }
 
-async function threatIntel(domains) {
+async function threatIntel(domains, kind) {
   const useAbuse = Boolean(ABUSECH_KEY);
   const useVt = Boolean(VT_KEY);
   const useNetapi = NETAPI;
+  const wantEdge = EDGE_ADS && kind === "allow";
+  let useEdge = false;
   const names = secHosts(domains).slice(0, SEC_MAX);
-  if ((!useAbuse && !useVt && !useNetapi) || names.length === 0) return null;
+  if ((!useAbuse && !useVt && !useNetapi && !wantEdge) || names.length === 0) return null;
   const rows = names.map((domain) => ({ domain, ascii: domainToASCII(domain) || domain }));
   const safe = (p) => p.catch((e) => {
     warn(`threat intel lookup failed: ${e.message}`);
@@ -748,8 +774,17 @@ async function threatIntel(domains) {
       }
     })());
   }
+  if (wantEdge) {
+    jobs.push((async () => {
+      // one download covers all domains; without the list the column is left out
+      const list = await edgeAdsList().catch((e) => warn(`Edge abusive ads list not available, check skipped: ${e.message}`) ?? null);
+      if (!list) return;
+      useEdge = true;
+      for (const r of rows) r.edge = edgeAdsHit(list, r.ascii);
+    })());
+  }
   await Promise.all(jobs);
-  return { rows, useAbuse, useVt, useNetapi, vtLimited: rows.length > VT_MAX, netapiLimited: rows.length > NETAPI_MAX };
+  return { rows, useAbuse, useVt, useNetapi, useEdge, vtLimited: rows.length > VT_MAX, netapiLimited: rows.length > NETAPI_MAX };
 }
 
 function intelCells(r, intel) {
@@ -781,6 +816,10 @@ function intelCells(r, intel) {
     else if (n.state === "hit") cells.push(`[⛔ ${n.type || "listed"}${n.matched ? ` via ${n.matched}` : ""}](${n.link})`);
     else if (n.state === "past") cells.push(`[⚠️ earlier](${n.link})`);
     else cells.push(n.state === "clean" ? "✅" : "❔");
+  }
+  if (intel.useEdge) {
+    const e = r?.edge;
+    cells.push(e?.state === "hit" ? `⚠️ listed${e.matched ? ` via ${e.matched}` : ""}` : "✅");
   }
   return cells;
 }
@@ -868,6 +907,11 @@ function repLine(d, n, sec, intel) {
     else if (x?.state === "clean") clean.push("NetAPI");
     else if (x || n < NETAPI_MAX) open.push("NetAPI");
   }
+  if (intel?.useEdge) {
+    const e = i?.edge;
+    if (e?.state === "hit") note.push(`Microsoft Edge abusive ads list${e.matched ? ` (via ${e.matched})` : ""}`);
+    else clean.push("Edge ads list");
+  }
   const parts = [];
   if (gone) parts.push("➖ domain does not exist");
   if (hit.length) parts.push(`⛔ ${hit.join(", ")}`);
@@ -885,6 +929,7 @@ function repDetails(domains, f, sec, intel, kind) {
     ...(intel?.useVt ? ["VirusTotal"] : []),
     ...(intel?.useAbuse ? ["URLhaus", "ThreatFox"] : []),
     ...(intel?.useNetapi ? ["NetAPI"] : []),
+    ...(intel?.useEdge ? ["Edge ads"] : []),
   ];
   const rows = domains.map((d) => {
     const s = sec?.rows.find((x) => x.domain === d);
@@ -896,6 +941,7 @@ function repDetails(domains, f, sec, intel, kind) {
   if (intel?.useVt) legend.push("VirusTotal shows malicious verdicts out of all engines");
   if (intel?.useAbuse) legend.push("URLhaus also shows Spamhaus DBL and SURBL listings for hosts it knows. ThreatFox only covers the last 6 months");
   if (intel?.useNetapi) legend.push("NetAPI ⚠️ means listed earlier, compromised domain data by NetAPI (CC BY 4.0)");
+  if (intel?.useEdge) legend.push("Edge ads ⚠️ means Microsoft Edge lists the site for abusive ads, that is a hint why it may be blocked and not a malware verdict");
   if (intel?.useNetapi && intel.netapiLimited) legend.push(`NetAPI checked the first ${NETAPI_MAX} domains`);
   if (sec && sec.rows.length < sec.total) legend.push(`security DNS checked ${sec.rows.length} of ${sec.total} domains`);
   if (intel?.useVt && intel.vtLimited) legend.push(`VirusTotal checked the first ${VT_MAX} domains, the free API allows 4 lookups per minute`);
@@ -1444,7 +1490,7 @@ async function main() {
       // DNS check and API lookups run side by side, VirusTotal's rate limit makes it the slowest part
       [sec, intel] = await Promise.all([
         SECDNS ? securityCheck(use).catch((e) => warn(`security DNS check failed: ${e.message}`) ?? null) : null,
-        threatIntel(use).catch((e) => warn(`threat intel failed: ${e.message}`) ?? null),
+        threatIntel(use, kind).catch((e) => warn(`threat intel failed: ${e.message}`) ?? null),
       ]);
     }
     // One clean answer isn't enough to drop the label on a scheduled run, resolvers flap while a

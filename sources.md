@@ -2,7 +2,7 @@
 
 These are the external sources currently used as **input** for building the blocklists.
 
-**None of them is copied over one to one.** Every entry is evaluated in context and then normalized, categorized, assigned to a tier, or dropped, and a lot of what ends up in the published lists comes from the project's own maintained data rather than from any source below. Being listed here means a source informs the build, not that its contents show up in a list. The full explanation is in the FAQ: [Where does the data come from, and how are the lists built?](FAQ.md#sources)
+**None of them is copied over one to one.** Every entry is evaluated in context and then normalized, categorized, assigned to a tier, or dropped, and a lot of what ends up in the published lists comes from my own maintained data rather than from any source below. Being listed here means a source informs the build, not that its contents show up in a list. The full explanation is in the FAQ: [Where does the data come from, and how are the lists built?](FAQ.md#sources)
 
 <a name="licenses"></a>
 > [!IMPORTANT]
@@ -16,11 +16,11 @@ These are the external sources currently used as **input** for building the bloc
 >
 > The names of sources and rankings belong to their owners. Being listed here doesn't mean a source is affiliated with this project or endorses it.
 >
-> If you're a company, ISP, VPN or DNS provider, security vendor or other organization, you have to make sure your use case is covered, by the GPLv3 for the lists themselves and by the terms of the upstream sources where they apply. This project can't grant rights to third-party data. The lists come without any warranty, as sections 15 and 16 of the GPLv3 spell out, and nothing here is legal advice.
+> If you're a company, ISP, VPN or DNS provider, security vendor or other organization, you have to make sure your use case is covered, by the GPLv3 for the lists themselves and by the terms of the upstream sources where they apply. I can't grant rights to third-party data. The lists come without any warranty, as sections 15 and 16 of the GPLv3 spell out, and nothing here is legal advice.
 >
 > Please don't send permission requests here. The GPLv3 already says what you can do with the lists and what it asks of you in return, and the FAQ explains it in plain words: [What does the GPL-3.0 mean for my use case?](FAQ.md#gplusecases) Questions about a specific source can only be answered by that source.
 >
-> Reports are welcome, though. If you wrote a list that's used here and its license doesn't fit GPLv3, or you spot a source that doesn't fit, [open an issue](https://github.com/hagezi/dns-blocklists/issues) or email [support@hagezi.org](mailto:support@hagezi.org). I'll check it and remove the source if it really doesn't fit.
+> Reports are welcome, though. If you wrote a list that's used here and its license doesn't fit GPLv3, or you spot a source that doesn't fit, [open an issue](https://github.com/hagezi/dns-blocklists/issues). I'll check it and remove the source if it really doesn't fit.
 
 The grouping below is a rough guide to what each source mainly contributes. Plenty of them cover more than one category, so the group tells you the main purpose, not the only one.
 
@@ -387,5 +387,5 @@ The rankings never add a domain on their own. They decide which entries from the
 
 The rest of this section isn't linked, since it's reputation data or a one-off benchmark set rather than a plain download:
 
-- Reputation data from **Cloudflare Radar, Netcraft, and SpamHaus** decides which top-level domains end up on the Most Abused TLDs list. Only the TLD names themselves make it into the list, their scores, rankings and statistics are never published. Cloudflare Radar data is under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), Netcraft and SpamHaus don't state an open license for their TLD statistics.
+- Reputation data from **Cloudflare Radar, Netcraft, and Spamhaus** decides which top-level domains end up on the Most Abused TLDs list. Only the TLD names themselves make it into the list, their scores, rankings and statistics are never published. Cloudflare Radar data is under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), Netcraft and Spamhaus don't state an open license for their TLD statistics.
 - **whotracks.me** and the Cisco Umbrella ranking provide the roughly 10,000-page set the lists were tested against while they were developed, to check that normal browsing still works. That's a benchmark run, not a step in the regular build.
