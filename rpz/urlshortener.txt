@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797665520 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797691620 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 19 Dec 2026 07:32 UTC
-; Version: 2026.1219.0732.09
+; Last modified: 19 Dec 2026 14:47 UTC
+; Version: 2026.1219.1447.39
 ; Syntax: RPZ
-; Number of entries: 18690
+; Number of entries: 18694
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -11085,6 +11085,8 @@ tlrk.it CNAME .
 *.tlrk.it CNAME .
 trunc.it CNAME .
 *.trunc.it CNAME .
+urlin.it CNAME .
+*.urlin.it CNAME .
 urwebs.it CNAME .
 *.urwebs.it CNAME .
 utml.it CNAME .
@@ -14687,6 +14689,8 @@ webrc.net CNAME .
 *.webrc.net CNAME .
 go.whyd.net CNAME .
 *.go.whyd.net CNAME .
+wounofoarausooy.net CNAME .
+*.wounofoarausooy.net CNAME .
 wslat.net CNAME .
 *.wslat.net CNAME .
 wurlie.net CNAME .
