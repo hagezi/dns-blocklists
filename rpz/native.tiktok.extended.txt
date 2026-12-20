@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797632280 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797777000 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's TikTok Extended Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 18 Dec 2026 22:18 UTC
-; Version: 2026.1218.2218.13
+; Last modified: 20 Dec 2026 14:30 UTC
+; Version: 2026.1220.1430.50
 ; Syntax: RPZ
-; Number of entries: 2008
+; Number of entries: 1920
 ;
 h4g3z1-native-tiktok-extended.web.app CNAME .
 *.h4g3z1-native-tiktok-extended.web.app CNAME .
@@ -998,56 +998,6 @@ mssdk32-normal-zr-alisg.tiktokv.com CNAME .
 *.mssdk32-normal-zr-alisg.tiktokv.com CNAME .
 mssdk32-normal-zr-useast1a.tiktokv.com CNAME .
 *.mssdk32-normal-zr-useast1a.tiktokv.com CNAME .
-oec15-normal.tiktokv.com CNAME .
-*.oec15-normal.tiktokv.com CNAME .
-oec15-normal-alisg.tiktokv.com CNAME .
-*.oec15-normal-alisg.tiktokv.com CNAME .
-oec15-normal-useast2a.tiktokv.com CNAME .
-*.oec15-normal-useast2a.tiktokv.com CNAME .
-oec16-normal.tiktokv.com CNAME .
-*.oec16-normal.tiktokv.com CNAME .
-oec16-normal-alisg.tiktokv.com CNAME .
-*.oec16-normal-alisg.tiktokv.com CNAME .
-oec16-normal-gquic.tiktokv.com CNAME .
-*.oec16-normal-gquic.tiktokv.com CNAME .
-oec16-normal-gquic-alisg.tiktokv.com CNAME .
-*.oec16-normal-gquic-alisg.tiktokv.com CNAME .
-oec16-normal-gquic-useast1a.tiktokv.com CNAME .
-*.oec16-normal-gquic-useast1a.tiktokv.com CNAME .
-oec16-normal-gquic-useast2a.tiktokv.com CNAME .
-*.oec16-normal-gquic-useast2a.tiktokv.com CNAME .
-oec16-normal-useast1a.tiktokv.com CNAME .
-*.oec16-normal-useast1a.tiktokv.com CNAME .
-oec16-normal-useast2a.tiktokv.com CNAME .
-*.oec16-normal-useast2a.tiktokv.com CNAME .
-oec16-normal-ycru.tiktokv.com CNAME .
-*.oec16-normal-ycru.tiktokv.com CNAME .
-oec19-normal.tiktokv.com CNAME .
-*.oec19-normal.tiktokv.com CNAME .
-oec19-normal-alisg.tiktokv.com CNAME .
-*.oec19-normal-alisg.tiktokv.com CNAME .
-oec19-normal-useast1a.tiktokv.com CNAME .
-*.oec19-normal-useast1a.tiktokv.com CNAME .
-oec19-normal-useast2a.tiktokv.com CNAME .
-*.oec19-normal-useast2a.tiktokv.com CNAME .
-oec19-normal-useast5.tiktokv.com CNAME .
-*.oec19-normal-useast5.tiktokv.com CNAME .
-oec19-normal-useast8.tiktokv.com CNAME .
-*.oec19-normal-useast8.tiktokv.com CNAME .
-oec22-normal.tiktokv.com CNAME .
-*.oec22-normal.tiktokv.com CNAME .
-oec22-normal-alisg.tiktokv.com CNAME .
-*.oec22-normal-alisg.tiktokv.com CNAME .
-oec22-normal-useast1a.tiktokv.com CNAME .
-*.oec22-normal-useast1a.tiktokv.com CNAME .
-oec22-normal-useast2a.tiktokv.com CNAME .
-*.oec22-normal-useast2a.tiktokv.com CNAME .
-oec31-normal.tiktokv.com CNAME .
-*.oec31-normal.tiktokv.com CNAME .
-oec31-normal-alisg.tiktokv.com CNAME .
-*.oec31-normal-alisg.tiktokv.com CNAME .
-oec32-normal.tiktokv.com CNAME .
-*.oec32-normal.tiktokv.com CNAME .
 rtc-logger.tiktokv.com CNAME .
 *.rtc-logger.tiktokv.com CNAME .
 rtc-logger-i18n.tiktokv.com CNAME .
@@ -1518,24 +1468,6 @@ mon32-normal-no1a.tiktokv.eu CNAME .
 *.mon32-normal-no1a.tiktokv.eu CNAME .
 mon32-normal-useastred.tiktokv.eu CNAME .
 *.mon32-normal-useastred.tiktokv.eu CNAME .
-oec16-normal-ie.tiktokv.eu CNAME .
-*.oec16-normal-ie.tiktokv.eu CNAME .
-oec16-normal-no1a.tiktokv.eu CNAME .
-*.oec16-normal-no1a.tiktokv.eu CNAME .
-oec16-normal-useastred.tiktokv.eu CNAME .
-*.oec16-normal-useastred.tiktokv.eu CNAME .
-oec19-normal-no1a.tiktokv.eu CNAME .
-*.oec19-normal-no1a.tiktokv.eu CNAME .
-oec31-normal-no1a.tiktokv.eu CNAME .
-*.oec31-normal-no1a.tiktokv.eu CNAME .
-oec31-normal-useastred.tiktokv.eu CNAME .
-*.oec31-normal-useastred.tiktokv.eu CNAME .
-oec32-normal-ie.tiktokv.eu CNAME .
-*.oec32-normal-ie.tiktokv.eu CNAME .
-oec32-normal-no1a.tiktokv.eu CNAME .
-*.oec32-normal-no1a.tiktokv.eu CNAME .
-oec32-normal-useastred.tiktokv.eu CNAME .
-*.oec32-normal-useastred.tiktokv.eu CNAME .
 rtc-logger.tiktokv.eu CNAME .
 *.rtc-logger.tiktokv.eu CNAME .
 rtc-logger-ie.tiktokv.eu CNAME .
@@ -1792,10 +1724,6 @@ sf-ssp.tiktokcdn-us.com.edgesuite.net CNAME .
 *.sf-ssp.tiktokcdn-us.com.edgesuite.net CNAME .
 sf16-telemetry-proxy-oci.tiktokcdn-us.com.edgesuite.net CNAME .
 *.sf16-telemetry-proxy-oci.tiktokcdn-us.com.edgesuite.net CNAME .
-oec16-normal-alisg.tiktokv.com.edgesuite.net CNAME .
-*.oec16-normal-alisg.tiktokv.com.edgesuite.net CNAME .
-oec16-normal-ycru.tiktokv.com.edgesuite.net CNAME .
-*.oec16-normal-ycru.tiktokv.com.edgesuite.net CNAME .
 mcs.us.tiktokv.com.edgesuite.net CNAME .
 *.mcs.us.tiktokv.com.edgesuite.net CNAME .
 frontier.tiktokv-eu.com.edgesuite.net CNAME .
@@ -1812,10 +1740,6 @@ libra16-normal-no1a.tiktokv.eu.edgesuite.net CNAME .
 *.libra16-normal-no1a.tiktokv.eu.edgesuite.net CNAME .
 libra16-normal-useastred.tiktokv.eu.edgesuite.net CNAME .
 *.libra16-normal-useastred.tiktokv.eu.edgesuite.net CNAME .
-oec16-normal-no1a.tiktokv.eu.edgesuite.net CNAME .
-*.oec16-normal-no1a.tiktokv.eu.edgesuite.net CNAME .
-oec16-normal-useastred.tiktokv.eu.edgesuite.net CNAME .
-*.oec16-normal-useastred.tiktokv.eu.edgesuite.net CNAME .
 analytics-exp-ttp2.tiktokw.eu.edgesuite.net CNAME .
 *.analytics-exp-ttp2.tiktokw.eu.edgesuite.net CNAME .
 analytics-exp16-normal-useastred.tiktokw.eu.edgesuite.net CNAME .
@@ -1858,10 +1782,6 @@ mcs.tiktokv.us.edgesuite.net CNAME .
 *.mcs.tiktokv.us.edgesuite.net CNAME .
 mcs-ttp2.tiktokv.us.edgesuite.net CNAME .
 *.mcs-ttp2.tiktokv.us.edgesuite.net CNAME .
-oec16-normal-useast5.tiktokv.us.edgesuite.net CNAME .
-*.oec16-normal-useast5.tiktokv.us.edgesuite.net CNAME .
-oec16-normal-useast8.tiktokv.us.edgesuite.net CNAME .
-*.oec16-normal-useast8.tiktokv.us.edgesuite.net CNAME .
 analytics-ipv6.tiktokw.us.edgesuite.net CNAME .
 *.analytics-ipv6.tiktokw.us.edgesuite.net CNAME .
 analytics16-normal-useast5.tiktokw.us.edgesuite.net CNAME .
@@ -1974,14 +1894,6 @@ mon16-normal-useast5.tiktokv.us CNAME .
 *.mon16-normal-useast5.tiktokv.us CNAME .
 mon16-normal-useast8.tiktokv.us CNAME .
 *.mon16-normal-useast8.tiktokv.us CNAME .
-oec16-normal-useast5.tiktokv.us CNAME .
-*.oec16-normal-useast5.tiktokv.us CNAME .
-oec16-normal-useast8.tiktokv.us CNAME .
-*.oec16-normal-useast8.tiktokv.us CNAME .
-oec19-normal-useast5.tiktokv.us CNAME .
-*.oec19-normal-useast5.tiktokv.us CNAME .
-oec19-normal-useast8.tiktokv.us CNAME .
-*.oec19-normal-useast8.tiktokv.us CNAME .
 rtc-logger.tiktokv.us CNAME .
 *.rtc-logger.tiktokv.us CNAME .
 rtc-logger-ttp2.tiktokv.us CNAME .

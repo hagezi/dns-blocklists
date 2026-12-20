@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797751920 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797778020 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 20 Dec 2026 07:32 UTC
-; Version: 2026.1220.0732.01
+; Last modified: 20 Dec 2026 14:47 UTC
+; Version: 2026.1220.1447.39
 ; Syntax: RPZ
-; Number of entries: 18696
+; Number of entries: 18700
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -4007,6 +4007,8 @@ el1nk.com CNAME .
 *.el1nk.com CNAME .
 el32.com CNAME .
 *.el32.com CNAME .
+elfdirect.com CNAME .
+*.elfdirect.com CNAME .
 elrsx.com CNAME .
 *.elrsx.com CNAME .
 g.elyng.com CNAME .
@@ -5833,6 +5835,8 @@ riot.com CNAME .
 *.riot.com CNAME .
 ritmarket.com CNAME .
 *.ritmarket.com CNAME .
+rizchi.com CNAME .
+*.rizchi.com CNAME .
 rjyjwq.com CNAME .
 *.rjyjwq.com CNAME .
 rmmlink.com CNAME .
@@ -15067,6 +15071,8 @@ tokogenie.online CNAME .
 *.tokogenie.online CNAME .
 tulinks.online CNAME .
 *.tulinks.online CNAME .
+url88.online CNAME .
+*.url88.online CNAME .
 urlbit.online CNAME .
 *.urlbit.online CNAME .
 vibegaming.online CNAME .
@@ -16603,8 +16609,6 @@ secreet.site CNAME .
 *.secreet.site CNAME .
 shlinks.site CNAME .
 *.shlinks.site CNAME .
-shoptapkich.site CNAME .
-*.shoptapkich.site CNAME .
 shortenn.site CNAME .
 *.shortenn.site CNAME .
 shortslinks.site CNAME .

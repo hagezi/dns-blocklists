@@ -5,10 +5,10 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 18 Dec 2026 22:18 UTC
-# Version: 2026.1218.2218.13
+# Last modified: 20 Dec 2026 14:30 UTC
+# Version: 2026.1220.1430.50
 # Syntax: DNSMasq v2.86 or newer
-# Number of entries: 1004
+# Number of entries: 960
 #
 local=/analytics.us.tiktok.com.bytedance.akadns.net/
 local=/p16-tiktok-ads-sg.tiktokcdn.com.bytegeo.akadns.net/
@@ -238,8 +238,6 @@ local=/sf-ssp.tiktokcdn-eu.com.edgesuite.net/
 local=/sf-ssp.tiktokcdn-us.com.edgesuite.net/
 local=/sf16-telemetry-proxy-oci.tiktokcdn-us.com.edgesuite.net/
 local=/mcs.us.tiktokv.com.edgesuite.net/
-local=/oec16-normal-alisg.tiktokv.com.edgesuite.net/
-local=/oec16-normal-ycru.tiktokv.com.edgesuite.net/
 local=/frontier.tiktokv-eu.com.edgesuite.net/
 local=/ad-instantpage-ttp2.tiktokv.eu.edgesuite.net/
 local=/adinstantpage16-normal-useastred.tiktokv.eu.edgesuite.net/
@@ -247,8 +245,6 @@ local=/frontier16-normal-no1a.tiktokv.eu.edgesuite.net/
 local=/frontier16-normal-useastred.tiktokv.eu.edgesuite.net/
 local=/libra16-normal-no1a.tiktokv.eu.edgesuite.net/
 local=/libra16-normal-useastred.tiktokv.eu.edgesuite.net/
-local=/oec16-normal-no1a.tiktokv.eu.edgesuite.net/
-local=/oec16-normal-useastred.tiktokv.eu.edgesuite.net/
 local=/analytics-exp-ttp2.tiktokw.eu.edgesuite.net/
 local=/analytics-exp16-normal-useastred.tiktokw.eu.edgesuite.net/
 local=/analytics-ttp2.tiktokw.eu.edgesuite.net/
@@ -270,8 +266,6 @@ local=/libra16-normal-useast5.tiktokv.us.edgesuite.net/
 local=/libra16-normal-useast8.tiktokv.us.edgesuite.net/
 local=/mcs.tiktokv.us.edgesuite.net/
 local=/mcs-ttp2.tiktokv.us.edgesuite.net/
-local=/oec16-normal-useast5.tiktokv.us.edgesuite.net/
-local=/oec16-normal-useast8.tiktokv.us.edgesuite.net/
 local=/analytics-ipv6.tiktokw.us.edgesuite.net/
 local=/analytics16-normal-useast5.tiktokw.us.edgesuite.net/
 local=/analytics16-normal-useast8.tiktokw.us.edgesuite.net/
@@ -759,44 +753,6 @@ local=/mssdk31-normal-zr-alisg.tiktokv.com/
 local=/mssdk31-normal-zr-useast1a.tiktokv.com/
 local=/mssdk32-normal-zr-alisg.tiktokv.com/
 local=/mssdk32-normal-zr-useast1a.tiktokv.com/
-local=/oec15-normal.tiktokv.com/
-local=/oec15-normal-alisg.tiktokv.com/
-local=/oec15-normal-useast2a.tiktokv.com/
-local=/oec16-normal.tiktokv.com/
-local=/oec16-normal-alisg.tiktokv.com/
-local=/oec16-normal-gquic.tiktokv.com/
-local=/oec16-normal-gquic-alisg.tiktokv.com/
-local=/oec16-normal-gquic-useast1a.tiktokv.com/
-local=/oec16-normal-gquic-useast2a.tiktokv.com/
-local=/oec16-normal-ie.tiktokv.eu/
-local=/oec16-normal-no1a.tiktokv.eu/
-local=/oec16-normal-useast1a.tiktokv.com/
-local=/oec16-normal-useast2a.tiktokv.com/
-local=/oec16-normal-useast5.tiktokv.us/
-local=/oec16-normal-useast8.tiktokv.us/
-local=/oec16-normal-useastred.tiktokv.eu/
-local=/oec16-normal-ycru.tiktokv.com/
-local=/oec19-normal.tiktokv.com/
-local=/oec19-normal-alisg.tiktokv.com/
-local=/oec19-normal-no1a.tiktokv.eu/
-local=/oec19-normal-useast1a.tiktokv.com/
-local=/oec19-normal-useast2a.tiktokv.com/
-local=/oec19-normal-useast5.tiktokv.com/
-local=/oec19-normal-useast5.tiktokv.us/
-local=/oec19-normal-useast8.tiktokv.com/
-local=/oec19-normal-useast8.tiktokv.us/
-local=/oec22-normal.tiktokv.com/
-local=/oec22-normal-alisg.tiktokv.com/
-local=/oec22-normal-useast1a.tiktokv.com/
-local=/oec22-normal-useast2a.tiktokv.com/
-local=/oec31-normal.tiktokv.com/
-local=/oec31-normal-alisg.tiktokv.com/
-local=/oec31-normal-no1a.tiktokv.eu/
-local=/oec31-normal-useastred.tiktokv.eu/
-local=/oec32-normal.tiktokv.com/
-local=/oec32-normal-ie.tiktokv.eu/
-local=/oec32-normal-no1a.tiktokv.eu/
-local=/oec32-normal-useastred.tiktokv.eu/
 local=/rtc-logger.tiktokv.com/
 local=/rtc-logger.tiktokv.eu/
 local=/rtc-logger.tiktokv.us/
