@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797691620 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797751920 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 19 Dec 2026 14:47 UTC
-; Version: 2026.1219.1447.39
+; Last modified: 20 Dec 2026 07:32 UTC
+; Version: 2026.1220.0732.01
 ; Syntax: RPZ
-; Number of entries: 18694
+; Number of entries: 18696
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -307,8 +307,6 @@ beurl.app CNAME .
 *.beurl.app CNAME .
 biolinkr.app CNAME .
 *.biolinkr.app CNAME .
-biturl.app CNAME .
-*.biturl.app CNAME .
 bovi.app CNAME .
 *.bovi.app CNAME .
 capmetro.app CNAME .
@@ -1691,8 +1689,6 @@ toui.cc CNAME .
 *.toui.cc CNAME .
 twurl.cc CNAME .
 *.twurl.cc CNAME .
-txtr.cc CNAME .
-*.txtr.cc CNAME .
 ub0.cc CNAME .
 *.ub0.cc CNAME .
 uich.cc CNAME .
@@ -2969,6 +2965,8 @@ t.360scm.com CNAME .
 *.6url.com CNAME .
 6urls.com CNAME .
 *.6urls.com CNAME .
+733s.com CNAME .
+*.733s.com CNAME .
 77url.com CNAME .
 *.77url.com CNAME .
 7c34.com CNAME .
@@ -8915,8 +8913,6 @@ zsirkacsa.hu CNAME .
 *.zsirkacsa.hu CNAME .
 amz.icu CNAME .
 *.amz.icu CNAME .
-cloudfare.icu CNAME .
-*.cloudfare.icu CNAME .
 linkin.icu CNAME .
 *.linkin.icu CNAME .
 oo0oo.icu CNAME .
@@ -9865,6 +9861,8 @@ ttdt.info CNAME .
 *.ttdt.info CNAME .
 unclic.info CNAME .
 *.unclic.info CNAME .
+url-shortener.info CNAME .
+*.url-shortener.info CNAME .
 urlchecker.info CNAME .
 *.urlchecker.info CNAME .
 urli.info CNAME .
@@ -11359,6 +11357,8 @@ thelegends.land CNAME .
 *.thelegends.land CNAME .
 add.lat CNAME .
 *.add.lat CNAME .
+buu.lat CNAME .
+*.buu.lat CNAME .
 kua.lat CNAME .
 *.kua.lat CNAME .
 mv88.lat CNAME .
@@ -16423,6 +16423,8 @@ dwz.sh CNAME .
 *.dwz.sh CNAME .
 earl.sh CNAME .
 *.earl.sh CNAME .
+envs.sh CNAME .
+*.envs.sh CNAME .
 fll.sh CNAME .
 *.fll.sh CNAME .
 gbc.sh CNAME .
