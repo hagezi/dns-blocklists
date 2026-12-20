@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797778020 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797792420 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 20 Dec 2026 14:47 UTC
-; Version: 2026.1220.1447.39
+; Last modified: 20 Dec 2026 18:47 UTC
+; Version: 2026.1220.1847.36
 ; Syntax: RPZ
-; Number of entries: 18700
+; Number of entries: 18702
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -4581,8 +4581,6 @@ jaecoomy.com CNAME .
 *.jaecoomy.com CNAME .
 jaglil.com CNAME .
 *.jaglil.com CNAME .
-jalanpintas4d.com CNAME .
-*.jalanpintas4d.com CNAME .
 jayan-uvl.com CNAME .
 *.jayan-uvl.com CNAME .
 jbiv.com CNAME .
@@ -4947,6 +4945,8 @@ linksvid.com CNAME .
 *.linksvid.com CNAME .
 linktgd.com CNAME .
 *.linktgd.com CNAME .
+linktransform.com CNAME .
+*.linktransform.com CNAME .
 linkulb.com CNAME .
 *.linkulb.com CNAME .
 linkunshorten.com CNAME .
@@ -16575,6 +16575,8 @@ fastslinks.site CNAME .
 *.fastslinks.site CNAME .
 gglink.site CNAME .
 *.gglink.site CNAME .
+hisweb.site CNAME .
+*.hisweb.site CNAME .
 infs.site CNAME .
 *.infs.site CNAME .
 islinks.site CNAME .

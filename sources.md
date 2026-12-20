@@ -320,6 +320,7 @@ https://raw.githubusercontent.com/omerdduran/turk-adfilter/main/turk-adfilter-ba
 Feeds the NSFW list.
 
 ```
+https://netapi.com/api2/netapi-adult-strict.txt (CC-BY-4.0)
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Adult (Unlicense)
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Dating (Unlicense)
 https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/refs/heads/master/Lists/Shock (Unlicense)

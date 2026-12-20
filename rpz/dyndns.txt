@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797753540 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797808560 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's DynDNS - guards against dynamic DNS abuse!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 20 Dec 2026 07:59 UTC
-; Version: 2026.1220.0759.27
+; Last modified: 20 Dec 2026 23:16 UTC
+; Version: 2026.1220.2316.34
 ; Syntax: RPZ
-; Number of entries: 3778
+; Number of entries: 3784
 ;
 120v.ac CNAME .
 *.120v.ac CNAME .
@@ -272,6 +272,8 @@ yao.cl CNAME .
 *.yao.cl CNAME .
 urown.cloud CNAME .
 *.urown.cloud CNAME .
+cloudns.club CNAME .
+*.cloudns.club CNAME .
 51mypc.cn CNAME .
 *.51mypc.cn CNAME .
 iego.com.cn CNAME .
@@ -2586,8 +2588,6 @@ dynu.net CNAME .
 *.dynu.net CNAME .
 dynuddns.net CNAME .
 *.dynuddns.net CNAME .
-dynup.net CNAME .
-*.dynup.net CNAME .
 dynv4.net CNAME .
 *.dynv4.net CNAME .
 dynv6.net CNAME .
@@ -3202,6 +3202,8 @@ https443.org CNAME .
 *.https443.org CNAME .
 iego.org CNAME .
 *.iego.org CNAME .
+inet2.org CNAME .
+*.inet2.org CNAME .
 iownyour.org CNAME .
 *.iownyour.org CNAME .
 ip-dynamic.org CNAME .
@@ -3422,6 +3424,8 @@ netcraze.pro CNAME .
 *.netcraze.pro CNAME .
 netcabo.pt CNAME .
 *.netcabo.pt CNAME .
+cloudns.pw CNAME .
+*.cloudns.pw CNAME .
 x443.pw CNAME .
 *.x443.pw CNAME .
 24-7.ro CNAME .
@@ -3694,6 +3698,8 @@ changeip.us CNAME .
 *.changeip.us CNAME .
 cleansite.us CNAME .
 *.cleansite.us CNAME .
+cloudns.us CNAME .
+*.cloudns.us CNAME .
 ddns.us CNAME .
 *.ddns.us CNAME .
 dns1.us CNAME .
