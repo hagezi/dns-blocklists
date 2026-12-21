@@ -114,12 +114,17 @@ device-api.asnapieu.com
 # https://duckduckgo.github.io/tracker-radar-wiki/domains/posthog.com.html
 i.posthog.com
 
-# Ad-Shield: Some websites may break when blocked at the DNS level.
-# Unblocking these domains can restore functionality but will allow ads on affected pages.
-# If unblocked, use a browser-based ad blocker to filter ads.
+# Ad-Shield
+# Blocking these domains at the DNS level can break sites that use Ad-Shield
+# (scrambled or missing content). A content blocker doesn't always prevent this:
+# in some setups, e.g. Safari on iOS/iPadOS with uBOL or wBlock (without the
+# AdGuard Base filter), the page still breaks as long as the domains are blocked.
+# Unblocking these domains restores functionality. Whether you then see ads
+# depends on your setup: with a content blocker that handles Ad-Shield, affected
+# pages usually stay ad-free. Without one, expect ads on those pages.
 # Ad-Shield domain list:
 # https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/share/ad-shield.txt
-# The domain below may need to be unblocked for certain "Ad-Shield contaminated" sites to work properly:
+# Domains to unblock for "Ad-Shield contaminated" sites:
 adshield-fallback-dev-wskxz.b-cdn.net
 adshield-fallback-staging-yp6cs.b-cdn.net
 # *.html-load.com

@@ -264,6 +264,7 @@ https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domai
 https://raw.githubusercontent.com/spmedia/Crypto-Scam-and-Crypto-Phishing-Threat-Intel-Feed/refs/heads/main/detected_urls.txt (MIT)
 https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt (GPL-3.0)
 https://raw.githubusercontent.com/umbette/adguard-ai-hunter/main/filters/threat_blacklist.txt (AGPL-3.0)
+https://siberkapan.org/domains/siberkapan/txt (CC-BY-4.0)
 https://www.kushari.org/downloads/mal.txt (Use permitted)
 https://www.szpi.gov.cz/ViewFile.aspx?docid=3000211 (custom: Czech open data (CZ Act 106/1999))
 ```
