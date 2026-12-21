@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797838320 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797864420 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 21 Dec 2026 07:32 UTC
-; Version: 2026.1221.0732.26
+; Last modified: 21 Dec 2026 14:47 UTC
+; Version: 2026.1221.1447.43
 ; Syntax: RPZ
-; Number of entries: 18706
+; Number of entries: 18708
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -1513,6 +1513,8 @@ ctfn.cc CNAME .
 *.ctfn.cc CNAME .
 dl100.cc CNAME .
 *.dl100.cc CNAME .
+dolp.cc CNAME .
+*.dolp.cc CNAME .
 drrop.cc CNAME .
 *.drrop.cc CNAME .
 ez1.cc CNAME .
@@ -8215,6 +8217,8 @@ l.webopt.eu CNAME .
 *.l.webopt.eu CNAME .
 x1a.eu CNAME .
 *.x1a.eu CNAME .
+x2c.eu CNAME .
+*.x2c.eu CNAME .
 xl8.eu CNAME .
 *.xl8.eu CNAME .
 xlnk.eu CNAME .
@@ -17151,8 +17155,6 @@ edm.to CNAME .
 *.edm.to CNAME .
 escape.to CNAME .
 *.escape.to CNAME .
-fanlink.to CNAME .
-*.fanlink.to CNAME .
 fff.to CNAME .
 *.fff.to CNAME .
 ffm.to CNAME .
