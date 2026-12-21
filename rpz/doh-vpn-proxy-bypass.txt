@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797808560 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797840120 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS/VPN/Tor/Proxy Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 20 Dec 2026 23:16 UTC
-; Version: 2026.1220.2316.47
+; Last modified: 21 Dec 2026 08:02 UTC
+; Version: 2026.1221.0802.26
 ; Syntax: RPZ
-; Number of entries: 30860
+; Number of entries: 30888
 ;
 bebra.ac CNAME .
 *.bebra.ac CNAME .
@@ -27,6 +27,8 @@ vpn.ac CNAME .
 *.vpn.ac CNAME .
 brightbanyan.academy CNAME .
 *.brightbanyan.academy CNAME .
+adblock.mask.ad CNAME .
+*.adblock.mask.ad CNAME .
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
 standard.mask.ad CNAME .
@@ -645,6 +647,8 @@ dns.fancyorg.at CNAME .
 *.dns.fancyorg.at CNAME .
 dns.family.fraiss.at CNAME .
 *.dns.family.fraiss.at CNAME .
+adguard.fraiss-kollmanitsch.at CNAME .
+*.adguard.fraiss-kollmanitsch.at CNAME .
 dns.kescher.at CNAME .
 *.dns.kescher.at CNAME .
 kudns.kescher.at CNAME .
@@ -785,6 +789,8 @@ buuba.bid CNAME .
 *.buuba.bid CNAME .
 justmysocks.bid CNAME .
 *.justmysocks.bid CNAME .
+dns.rhz.bid CNAME .
+*.dns.rhz.bid CNAME .
 thebestestproxyever.bid CNAME .
 *.thebestestproxyever.bid CNAME .
 123proxy.biz CNAME .
@@ -4391,12 +4397,12 @@ college.bostoncareercounselor.com CNAME .
 *.college.bostoncareercounselor.com CNAME .
 bostoncareer-chose.com.bostoncareercounselor.com CNAME .
 *.bostoncareer-chose.com.bostoncareercounselor.com CNAME .
-lookingfora-job.com.bostoncareercounselor.com CNAME .
-*.lookingfora-job.com.bostoncareercounselor.com CNAME .
 scienceislif.e.bostoncareercounselor.com CNAME .
 *.scienceislif.e.bostoncareercounselor.com CNAME .
 geom.etryislife.bostoncareercounselor.com CNAME .
 *.geom.etryislife.bostoncareercounselor.com CNAME .
+mathisli.fe.bostoncareercounselor.com CNAME .
+*.mathisli.fe.bostoncareercounselor.com CNAME .
 frittledb.bostoncareercounselor.com CNAME .
 *.frittledb.bostoncareercounselor.com CNAME .
 frittledsocool.bostoncareercounselor.com CNAME .
@@ -4443,8 +4449,6 @@ psecurly-by-void.bostoncareercounselor.com CNAME .
 *.psecurly-by-void.bostoncareercounselor.com CNAME .
 raven-new.bostoncareercounselor.com CNAME .
 *.raven-new.bostoncareercounselor.com CNAME .
-scienceislife.bostoncareercounselor.com CNAME .
-*.scienceislife.bostoncareercounselor.com CNAME .
 shadow-good.bostoncareercounselor.com CNAME .
 *.shadow-good.bostoncareercounselor.com CNAME .
 sciencei.slife.bostoncareercounselor.com CNAME .
@@ -4453,6 +4457,8 @@ solidlogic.bostoncareercounselor.com CNAME .
 *.solidlogic.bostoncareercounselor.com CNAME .
 studystuff.bostoncareercounselor.com CNAME .
 *.studystuff.bostoncareercounselor.com CNAME .
+thatswhattheywantyoutothink.bostoncareercounselor.com CNAME .
+*.thatswhattheywantyoutothink.bostoncareercounselor.com CNAME .
 tutorials.bostoncareercounselor.com CNAME .
 *.tutorials.bostoncareercounselor.com CNAME .
 ultra.bostoncareercounselor.com CNAME .
@@ -13999,6 +14005,8 @@ adguard-home.de CNAME .
 *.adguard-home.de CNAME .
 agh.alematho.de CNAME .
 *.agh.alematho.de CNAME .
+dns.alkhateb.de CNAME .
+*.dns.alkhateb.de CNAME .
 adbox-v10.any64.de CNAME .
 *.adbox-v10.any64.de CNAME .
 gorinosa.any64.de CNAME .
@@ -21189,6 +21197,8 @@ adguard.lege.despagne.net CNAME .
 *.adguard.lege.despagne.net CNAME .
 adguard.rennes.despagne.net CNAME .
 *.adguard.rennes.despagne.net CNAME .
+dns.deuzenne.net CNAME .
+*.dns.deuzenne.net CNAME .
 dewassh.net CNAME .
 *.dewassh.net CNAME .
 dewvpn.net CNAME .
@@ -23757,8 +23767,6 @@ brooklyndancefestival.org CNAME .
 *.brooklyndancefestival.org CNAME .
 blooket.broomleigh.org CNAME .
 *.blooket.broomleigh.org CNAME .
-classroom.broomleigh.org CNAME .
-*.classroom.broomleigh.org CNAME .
 goguardian.broomleigh.org CNAME .
 *.goguardian.broomleigh.org CNAME .
 linewize.broomleigh.org CNAME .
@@ -24629,6 +24637,8 @@ sabeendns.duckdns.org CNAME .
 *.sabeendns.duckdns.org CNAME .
 salvadoserver.duckdns.org CNAME .
 *.salvadoserver.duckdns.org CNAME .
+secdnsencr.duckdns.org CNAME .
+*.secdnsencr.duckdns.org CNAME .
 shadowbrowser.duckdns.org CNAME .
 *.shadowbrowser.duckdns.org CNAME .
 site-2.duckdns.org CNAME .
@@ -24659,6 +24669,8 @@ uhomelab.duckdns.org CNAME .
 *.uhomelab.duckdns.org CNAME .
 unixfox.duckdns.org CNAME .
 *.unixfox.duckdns.org CNAME .
+vasya-dns.duckdns.org CNAME .
+*.vasya-dns.duckdns.org CNAME .
 vdskn.duckdns.org CNAME .
 *.vdskn.duckdns.org CNAME .
 wanttolearndns3.duckdns.org CNAME .
@@ -25391,6 +25403,10 @@ secretsline.org CNAME .
 *.secretsline.org CNAME .
 serverapi.org CNAME .
 *.serverapi.org CNAME .
+dns-filter.serverforge.org CNAME .
+*.dns-filter.serverforge.org CNAME .
+dns-filter.fmt-2.serverforge.org CNAME .
+*.dns-filter.fmt-2.serverforge.org CNAME .
 shadowrocketios.org CNAME .
 *.shadowrocketios.org CNAME .
 shadowsocks.org CNAME .
@@ -26341,6 +26357,8 @@ adguard.dbase.in.rs CNAME .
 *.adguard.dbase.in.rs CNAME .
 unblockit.rsvp CNAME .
 *.unblockit.rsvp CNAME .
+adguard.0325.ru CNAME .
+*.adguard.0325.ru CNAME .
 1735r.ru CNAME .
 *.1735r.ru CNAME .
 24checklifeapp.ru CNAME .
@@ -26627,6 +26645,8 @@ kizvpn.ru CNAME .
 *.kizvpn.ru CNAME .
 klimora.ru CNAME .
 *.klimora.ru CNAME .
+nd.knnomsk.ru CNAME .
+*.nd.knnomsk.ru CNAME .
 komo4ek.ru CNAME .
 *.komo4ek.ru CNAME .
 kondrcloud.ru CNAME .
@@ -26667,6 +26687,8 @@ thanostheoldgrapeguy.lbry.ru CNAME .
 *.thanostheoldgrapeguy.lbry.ru CNAME .
 vcsamadethis.lbry.ru CNAME .
 *.vcsamadethis.lbry.ru CNAME .
+adguard.lubchenkoys.ru CNAME .
+*.adguard.lubchenkoys.ru CNAME .
 lumaay.ru CNAME .
 *.lumaay.ru CNAME .
 lunqaro.ru CNAME .
@@ -27327,6 +27349,8 @@ customudp.site CNAME .
 *.customudp.site CNAME .
 adg.delton.site CNAME .
 *.adg.delton.site CNAME .
+adg-s1.delton.site CNAME .
+*.adg-s1.delton.site CNAME .
 adg-s2.delton.site CNAME .
 *.adg-s2.delton.site CNAME .
 adg-s3.delton.site CNAME .
@@ -28603,6 +28627,8 @@ zxcvb.pp.ua CNAME .
 *.3245.uk CNAME .
 365vpn.uk CNAME .
 *.365vpn.uk CNAME .
+contact.40spb.uk CNAME .
+*.contact.40spb.uk CNAME .
 dns.airmaxcloud.uk CNAME .
 *.dns.airmaxcloud.uk CNAME .
 annual2025.uk CNAME .
@@ -29201,6 +29227,8 @@ dns.dugi.io.vn CNAME .
 *.dns.dugi.io.vn CNAME .
 chungocoai.name.vn CNAME .
 *.chungocoai.name.vn CNAME .
+adg1.minhtuan.name.vn CNAME .
+*.adg1.minhtuan.name.vn CNAME .
 adguard.quydang.name.vn CNAME .
 *.adguard.quydang.name.vn CNAME .
 phongg.vn CNAME .

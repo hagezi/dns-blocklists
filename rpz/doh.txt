@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797794220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797840120 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,11 +10,13 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 20 Dec 2026 19:17 UTC
-; Version: 2026.1220.1917.13
+; Last modified: 21 Dec 2026 08:02 UTC
+; Version: 2026.1221.0802.18
 ; Syntax: RPZ
-; Number of entries: 7116
+; Number of entries: 7146
 ;
+adblock.mask.ad CNAME .
+*.adblock.mask.ad CNAME .
 extra.mask.ad CNAME .
 *.extra.mask.ad CNAME .
 standard.mask.ad CNAME .
@@ -105,6 +107,8 @@ dns.fancyorg.at CNAME .
 *.dns.fancyorg.at CNAME .
 dns.family.fraiss.at CNAME .
 *.dns.family.fraiss.at CNAME .
+adguard.fraiss-kollmanitsch.at CNAME .
+*.adguard.fraiss-kollmanitsch.at CNAME .
 dns.kescher.at CNAME .
 *.dns.kescher.at CNAME .
 kudns.kescher.at CNAME .
@@ -169,6 +173,8 @@ doh.best CNAME .
 *.doh.best CNAME .
 appart.yoannchappaz.best CNAME .
 *.appart.yoannchappaz.best CNAME .
+dns.rhz.bid CNAME .
+*.dns.rhz.bid CNAME .
 oracle001.330k.biz CNAME .
 *.oracle001.330k.biz CNAME .
 adguard.aminetwork.biz CNAME .
@@ -2059,6 +2065,8 @@ adguard-home.de CNAME .
 *.adguard-home.de CNAME .
 agh.alematho.de CNAME .
 *.agh.alematho.de CNAME .
+dns.alkhateb.de CNAME .
+*.dns.alkhateb.de CNAME .
 midgard.asguardian.de CNAME .
 *.midgard.asguardian.de CNAME .
 nilfheim.asguardian.de CNAME .
@@ -4073,6 +4081,8 @@ adguard.lege.despagne.net CNAME .
 *.adguard.lege.despagne.net CNAME .
 adguard.rennes.despagne.net CNAME .
 *.adguard.rennes.despagne.net CNAME .
+dns.deuzenne.net CNAME .
+*.dns.deuzenne.net CNAME .
 dns.isp.dhoho.net CNAME .
 *.dns.isp.dhoho.net CNAME .
 dns.digitalsize.net CNAME .
@@ -4981,6 +4991,8 @@ sabeendns.duckdns.org CNAME .
 *.sabeendns.duckdns.org CNAME .
 salvadoserver.duckdns.org CNAME .
 *.salvadoserver.duckdns.org CNAME .
+secdnsencr.duckdns.org CNAME .
+*.secdnsencr.duckdns.org CNAME .
 site-2.duckdns.org CNAME .
 *.site-2.duckdns.org CNAME .
 site-3.duckdns.org CNAME .
@@ -5009,6 +5021,8 @@ uhomelab.duckdns.org CNAME .
 *.uhomelab.duckdns.org CNAME .
 unixfox.duckdns.org CNAME .
 *.unixfox.duckdns.org CNAME .
+vasya-dns.duckdns.org CNAME .
+*.vasya-dns.duckdns.org CNAME .
 vdskn.duckdns.org CNAME .
 *.vdskn.duckdns.org CNAME .
 wanttolearndns3.duckdns.org CNAME .
@@ -5253,6 +5267,10 @@ moise-et-maurice-gardent-la-maison.schneiderus.org CNAME .
 *.moise-et-maurice-gardent-la-maison.schneiderus.org CNAME .
 dns.scuola.org CNAME .
 *.dns.scuola.org CNAME .
+dns-filter.serverforge.org CNAME .
+*.dns-filter.serverforge.org CNAME .
+dns-filter.fmt-2.serverforge.org CNAME .
+*.dns-filter.fmt-2.serverforge.org CNAME .
 purpose.shamanlanding.org CNAME .
 *.purpose.shamanlanding.org CNAME .
 dns.silen.org CNAME .
@@ -5817,6 +5835,8 @@ dns.quiet.rocks CNAME .
 *.dns.quiet.rocks CNAME .
 adguard.dbase.in.rs CNAME .
 *.adguard.dbase.in.rs CNAME .
+adguard.0325.ru CNAME .
+*.adguard.0325.ru CNAME .
 1735r.ru CNAME .
 *.1735r.ru CNAME .
 dns.24ping.ru CNAME .
@@ -5999,12 +6019,16 @@ juicysalmon.ru CNAME .
 *.juicysalmon.ru CNAME .
 adguard.k-likhachev.ru CNAME .
 *.adguard.k-likhachev.ru CNAME .
+nd.knnomsk.ru CNAME .
+*.nd.knnomsk.ru CNAME .
 komo4ek.ru CNAME .
 *.komo4ek.ru CNAME .
 kondrcloud.ru CNAME .
 *.kondrcloud.ru CNAME .
 kopcm.ru CNAME .
 *.kopcm.ru CNAME .
+adguard.lubchenkoys.ru CNAME .
+*.adguard.lubchenkoys.ru CNAME .
 mak-na.ru CNAME .
 *.mak-na.ru CNAME .
 malanser.ru CNAME .
@@ -6209,6 +6233,8 @@ cats.charlesaibyvirtuals.site CNAME .
 *.cats.charlesaibyvirtuals.site CNAME .
 adg.delton.site CNAME .
 *.adg.delton.site CNAME .
+adg-s1.delton.site CNAME .
+*.adg-s1.delton.site CNAME .
 adg-s2.delton.site CNAME .
 *.adg-s2.delton.site CNAME .
 adg-s3.delton.site CNAME .
@@ -6581,6 +6607,8 @@ dns.xxxxxxxx.pp.ua CNAME .
 *.dns.xxxxxxxx.pp.ua CNAME .
 zxcvb.pp.ua CNAME .
 *.zxcvb.pp.ua CNAME .
+contact.40spb.uk CNAME .
+*.contact.40spb.uk CNAME .
 dns.airmaxcloud.uk CNAME .
 *.dns.airmaxcloud.uk CNAME .
 adguard.camn.uk CNAME .
@@ -6719,6 +6747,8 @@ dns.dugi.io.vn CNAME .
 *.dns.dugi.io.vn CNAME .
 chungocoai.name.vn CNAME .
 *.chungocoai.name.vn CNAME .
+adg1.minhtuan.name.vn CNAME .
+*.adg1.minhtuan.name.vn CNAME .
 adguard.quydang.name.vn CNAME .
 *.adguard.quydang.name.vn CNAME .
 phongg.vn CNAME .

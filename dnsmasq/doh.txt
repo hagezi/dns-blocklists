@@ -6,14 +6,15 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 20 Dec 2026 19:17 UTC
-# Version: 2026.1220.1917.13
+# Last modified: 21 Dec 2026 08:02 UTC
+# Version: 2026.1221.0802.18
 # Syntax: DNSMasq v2.86 or newer
-# Number of entries: 3558
+# Number of entries: 3573
 #
 local=/ss.0001.xyz/
 local=/ns.00dani.me/
 local=/dns.010812.xyz/
+local=/adguard.0325.ru/
 local=/adg.041312.xyz/
 local=/cc.075555.xyz/
 local=/dns.080590.xyz/
@@ -80,6 +81,7 @@ local=/dns.3dcapitaltrust.net/
 local=/adg.3k.work/
 local=/dns.3wv.de/
 local=/dns.4-the.win/
+local=/contact.40spb.uk/
 local=/doh.42l.fr/
 local=/as-1.tyo.jp.a.443.mx/
 local=/ns1.4netguides.org/
@@ -213,6 +215,7 @@ local=/dns.aliyun.com/
 local=/resolvers-cn.httpdns.aliyuncs.com/
 local=/httpdns-api.aliyuncs.com/
 local=/httpdns-sc.aliyuncs.com/
+local=/dns.alkhateb.de/
 local=/dns.alloxr.info/
 local=/micro.alloxr.info/
 local=/adguard.almanasports.com/
@@ -759,6 +762,7 @@ local=/dns.deldown.de/
 local=/vm.delfini.online/
 local=/dns.deltain.ru/
 local=/adg.delton.site/
+local=/adg-s1.delton.site/
 local=/adg-s2.delton.site/
 local=/adg-s3.delton.site/
 local=/dns.demon-inc.tw/
@@ -769,6 +773,7 @@ local=/adguard.lege.despagne.net/
 local=/adguard.rennes.despagne.net/
 local=/adguard.dessoi.cloud/
 local=/doh-primary-pool.detoxifypornblocker.com/
+local=/dns.deuzenne.net/
 local=/dns.dev-umbrellagov.com/
 local=/adguard.devel.win/
 local=/adguard.ext.devkon.org/
@@ -1093,6 +1098,7 @@ local=/rexdns.duckdns.org/
 local=/rsanchez88.duckdns.org/
 local=/sabeendns.duckdns.org/
 local=/salvadoserver.duckdns.org/
+local=/secdnsencr.duckdns.org/
 local=/site-2.duckdns.org/
 local=/site-3.duckdns.org/
 local=/soporte-premium.duckdns.org/
@@ -1107,6 +1113,7 @@ local=/tungdnsne.duckdns.org/
 local=/tupah421.duckdns.org/
 local=/uhomelab.duckdns.org/
 local=/unixfox.duckdns.org/
+local=/vasya-dns.duckdns.org/
 local=/vdskn.duckdns.org/
 local=/wanttolearndns3.duckdns.org/
 local=/wired-guardian.duckdns.org/
@@ -1301,6 +1308,7 @@ local=/ro-bu.foxyfy.net/
 local=/us-ny.foxyfy.net/
 local=/us-sj.foxyfy.net/
 local=/dns.family.fraiss.at/
+local=/adguard.fraiss-kollmanitsch.at/
 local=/resolver.frank-ruan.com/
 local=/wandana.franklinfamily.au/
 local=/agent.frankutils.xyz/
@@ -1766,6 +1774,7 @@ local=/dns1.klcd.eu/
 local=/dns2.klcd.eu/
 local=/rally.kllevr.com/
 local=/adguard.kngnet.de/
+local=/nd.knnomsk.ru/
 local=/dns.knyfie.com/
 local=/dns.kobo.dev/
 local=/doh.koduarve.ee/
@@ -1868,6 +1877,7 @@ local=/ddd.loukky.com/
 local=/n5.lsasss.com/
 local=/dns.lsho.top/
 local=/dns1.luan.contact/
+local=/adguard.lubchenkoys.ru/
 local=/adguard.lucarius.nl/
 local=/dns.luismm2311.com/
 local=/doh.lujiacai.top/
@@ -1904,6 +1914,7 @@ local=/home.marcrnt.de/
 local=/ag.marschi.de/
 local=/dns.marschi.de/
 local=/ddns.martinmore.online/
+local=/adblock.mask.ad/
 local=/extra.mask.ad/
 local=/standard.mask.ad/
 local=/doh.maskab.com/
@@ -2064,6 +2075,7 @@ local=/dns.n4x2.com/
 local=/dns.naamva.ru/
 local=/doh-ca.naftalie.net/
 local=/dns.nako.kr/
+local=/adg1.minhtuan.name.vn/
 local=/adguard.quydang.name.vn/
 local=/chungocoai.name.vn/
 local=/dns.narl.app/
@@ -2470,6 +2482,7 @@ local=/dns.rgnv.dev/
 local=/dns.rhscz.eu/
 local=/dns1.rhscz.eu/
 local=/dns2.rhscz.eu/
+local=/dns.rhz.bid/
 local=/adguard.richardapplegate.io/
 local=/dns.rin.sh/
 local=/dns.rinux.win/
@@ -2567,6 +2580,8 @@ local=/korridor.semia-infra.net/
 local=/adguard.senthil.us/
 local=/forzalaquila.servebeer.com/
 local=/privatnas.servebeer.com/
+local=/dns-filter.fmt-2.serverforge.org/
+local=/dns-filter.serverforge.org/
 local=/doh.serverhost.no/
 local=/adguard.servernation.xyz/
 local=/node9.servernode.store/
