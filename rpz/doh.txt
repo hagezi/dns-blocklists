@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797840120 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797894960 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 21 Dec 2026 08:02 UTC
-; Version: 2026.1221.0802.18
+; Last modified: 21 Dec 2026 23:16 UTC
+; Version: 2026.1221.2316.14
 ; Syntax: RPZ
-; Number of entries: 7146
+; Number of entries: 7150
 ;
 adblock.mask.ad CNAME .
 *.adblock.mask.ad CNAME .
@@ -6173,6 +6173,8 @@ dns.yandex.ru CNAME .
 *.dns.yandex.ru CNAME .
 ns6.ygy.ru CNAME .
 *.ns6.ygy.ru CNAME .
+doh.yspv.ru CNAME .
+*.doh.yspv.ru CNAME .
 dns.ytpom.ru CNAME .
 *.dns.ytpom.ru CNAME .
 dns2.ytpom.ru CNAME .
@@ -6433,6 +6435,8 @@ dns.henriquemartins.top CNAME .
 *.dns.henriquemartins.top CNAME .
 dns-us.ibmcloud.top CNAME .
 *.dns-us.ibmcloud.top CNAME .
+imperio.top CNAME .
+*.imperio.top CNAME .
 ai.in3377.top CNAME .
 *.ai.in3377.top CNAME .
 adguardhome.ittoolman.top CNAME .
