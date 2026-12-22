@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797878820 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797924660 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,8 +8,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 21 Dec 2026 18:47 UTC
-; Version: 2026.1221.1847.18
+; Last modified: 22 Dec 2026 07:31 UTC
+; Version: 2026.1222.0731.21
 ; Syntax: RPZ
 ; Number of entries: 18706
 ;
@@ -1461,8 +1461,6 @@ small.cat CNAME .
 *.5or.cc CNAME .
 7fth.cc CNAME .
 *.7fth.cc CNAME .
-88nb.cc CNAME .
-*.88nb.cc CNAME .
 89bet69.cc CNAME .
 *.89bet69.cc CNAME .
 9o9.cc CNAME .
@@ -7083,6 +7081,8 @@ vinurl.com CNAME .
 *.vinurl.com CNAME .
 viraatlabs.com CNAME .
 *.viraatlabs.com CNAME .
+viralblade.com CNAME .
+*.viralblade.com CNAME .
 viralpep.com CNAME .
 *.viralpep.com CNAME .
 virl.com CNAME .
@@ -15303,8 +15303,6 @@ nanourl.org CNAME .
 *.nanourl.org CNAME .
 netizen303.org CNAME .
 *.netizen303.org CNAME .
-ngers.org CNAME .
-*.ngers.org CNAME .
 nimje.org CNAME .
 *.nimje.org CNAME .
 url.nimsindia.org CNAME .
@@ -17153,6 +17151,8 @@ edm.to CNAME .
 *.edm.to CNAME .
 escape.to CNAME .
 *.escape.to CNAME .
+fanlink.to CNAME .
+*.fanlink.to CNAME .
 fff.to CNAME .
 *.fff.to CNAME .
 ffm.to CNAME .

@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797894960 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797926340 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 21 Dec 2026 23:16 UTC
-; Version: 2026.1221.2316.14
+; Last modified: 22 Dec 2026 07:59 UTC
+; Version: 2026.1222.0759.55
 ; Syntax: RPZ
-; Number of entries: 7150
+; Number of entries: 7178
 ;
 adblock.mask.ad CNAME .
 *.adblock.mask.ad CNAME .
@@ -793,6 +793,8 @@ dns.bgeneto.com CNAME .
 *.dns.bgeneto.com CNAME .
 httpdns.bilivideo.com CNAME .
 *.httpdns.bilivideo.com CNAME .
+jp1.dns.biuwk.com CNAME .
+*.jp1.dns.biuwk.com CNAME .
 sgp1.dns.biuwk.com CNAME .
 *.sgp1.dns.biuwk.com CNAME .
 nick.bladeforge.com CNAME .
@@ -989,6 +991,8 @@ dns.dns-heimdall.com CNAME .
 *.dns.dns-heimdall.com CNAME .
 dns.dns-over-https.com CNAME .
 *.dns.dns-over-https.com CNAME .
+dns.dns214412.com CNAME .
+*.dns.dns214412.com CNAME .
 ns1.recursive.dnsbycomodo.com CNAME .
 *.ns1.recursive.dnsbycomodo.com CNAME .
 ns2.recursive.dnsbycomodo.com CNAME .
@@ -1925,6 +1929,8 @@ whatcaniplay.com CNAME .
 *.whatcaniplay.com CNAME .
 dmithk.whzxc.com CNAME .
 *.dmithk.whzxc.com CNAME .
+adguard.wildvideozoo.com CNAME .
+*.adguard.wildvideozoo.com CNAME .
 adguard.willhotard.com CNAME .
 *.adguard.willhotard.com CNAME .
 dns.wincservices.com CNAME .
@@ -2001,6 +2007,8 @@ xyz3.zmjflow.com CNAME .
 *.xyz3.zmjflow.com CNAME .
 dns.zmobiletech.com CNAME .
 *.dns.zmobiletech.com CNAME .
+dns2.zmobiletech.com CNAME .
+*.dns2.zmobiletech.com CNAME .
 cdn.zovcor.com CNAME .
 *.cdn.zovcor.com CNAME .
 httpdns.zybang.com CNAME .
@@ -2869,6 +2877,8 @@ x.laoban.fun CNAME .
 *.x.laoban.fun CNAME .
 adhome.maige.fun CNAME .
 *.adhome.maige.fun CNAME .
+adguardhome.mangowreath.fun CNAME .
+*.adguardhome.mangowreath.fun CNAME .
 dns.syang.fun CNAME .
 *.dns.syang.fun CNAME .
 dns.zky666.fun CNAME .
@@ -3317,6 +3327,8 @@ dns.yassinserv.qzz.io CNAME .
 *.dns.yassinserv.qzz.io CNAME .
 zouter.zhang3118.qzz.io CNAME .
 *.zouter.zhang3118.qzz.io CNAME .
+dns.redlinelabs.io CNAME .
+*.dns.redlinelabs.io CNAME .
 doh.rezhajul.io CNAME .
 *.doh.rezhajul.io CNAME .
 adguard.richardapplegate.io CNAME .
@@ -3815,6 +3827,8 @@ domain.name CNAME .
 *.domain.name CNAME .
 dns.therifleman.name CNAME .
 *.dns.therifleman.name CNAME .
+vihoma.name CNAME .
+*.vihoma.name CNAME .
 bh.wael.name CNAME .
 *.bh.wael.name CNAME .
 dns.wael.name CNAME .
@@ -4197,6 +4211,8 @@ pihole4.hoerli.net CNAME .
 *.pihole4.hoerli.net CNAME .
 isolacje.homeip.net CNAME .
 *.isolacje.homeip.net CNAME .
+ts-dns.homeip.net CNAME .
+*.ts-dns.homeip.net CNAME .
 resolver1.hosting-cloud.net CNAME .
 *.resolver1.hosting-cloud.net CNAME .
 resolver2.hosting-cloud.net CNAME .
@@ -4991,6 +5007,8 @@ sabeendns.duckdns.org CNAME .
 *.sabeendns.duckdns.org CNAME .
 salvadoserver.duckdns.org CNAME .
 *.salvadoserver.duckdns.org CNAME .
+sanopen.duckdns.org CNAME .
+*.sanopen.duckdns.org CNAME .
 secdnsencr.duckdns.org CNAME .
 *.secdnsencr.duckdns.org CNAME .
 site-2.duckdns.org CNAME .
@@ -5025,6 +5043,8 @@ vasya-dns.duckdns.org CNAME .
 *.vasya-dns.duckdns.org CNAME .
 vdskn.duckdns.org CNAME .
 *.vdskn.duckdns.org CNAME .
+voxda-dns2.duckdns.org CNAME .
+*.voxda-dns2.duckdns.org CNAME .
 wanttolearndns3.duckdns.org CNAME .
 *.wanttolearndns3.duckdns.org CNAME .
 wired-guardian.duckdns.org CNAME .
@@ -6059,10 +6079,14 @@ rockstars.netphoenix.ru CNAME .
 *.rockstars.netphoenix.ru CNAME .
 dns.omee4.ru CNAME .
 *.dns.omee4.ru CNAME .
+brazil.one-telecom.ru CNAME .
+*.brazil.one-telecom.ru CNAME .
 dns.pastorov.ru CNAME .
 *.dns.pastorov.ru CNAME .
 wg.pastorov.ru CNAME .
 *.wg.pastorov.ru CNAME .
+dns2.pc-assist.ru CNAME .
+*.dns2.pc-assist.ru CNAME .
 vendetta.pekoron.ru CNAME .
 *.vendetta.pekoron.ru CNAME .
 dns.petqa.ru CNAME .
@@ -6173,8 +6197,6 @@ dns.yandex.ru CNAME .
 *.dns.yandex.ru CNAME .
 ns6.ygy.ru CNAME .
 *.ns6.ygy.ru CNAME .
-doh.yspv.ru CNAME .
-*.doh.yspv.ru CNAME .
 dns.ytpom.ru CNAME .
 *.dns.ytpom.ru CNAME .
 dns2.ytpom.ru CNAME .
@@ -6517,6 +6539,8 @@ dns.ycode.top CNAME .
 *.dns.ycode.top CNAME .
 dns.yingroad.top CNAME .
 *.dns.yingroad.top CNAME .
+fei.youtop.top CNAME .
+*.fei.youtop.top CNAME .
 dns.yyaan.top CNAME .
 *.dns.yyaan.top CNAME .
 zhengkaiyun.top CNAME .
@@ -6811,6 +6835,8 @@ agh.kyusang.win CNAME .
 *.agh.kyusang.win CNAME .
 dns.meeo.win CNAME .
 *.dns.meeo.win CNAME .
+dns.plasx.win CNAME .
+*.dns.plasx.win CNAME .
 dns.rinux.win CNAME .
 *.dns.rinux.win CNAME .
 roycom.win CNAME .
@@ -7073,6 +7099,8 @@ dns.libost.xyz CNAME .
 *.dns.libost.xyz CNAME .
 us.libost.xyz CNAME .
 *.us.libost.xyz CNAME .
+nxs.likeoo.xyz CNAME .
+*.nxs.likeoo.xyz CNAME .
 adg.lintasjrg.xyz CNAME .
 *.adg.lintasjrg.xyz CNAME .
 lukscasino-542-tr.xyz CNAME .
