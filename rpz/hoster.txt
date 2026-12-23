@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797951540 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1797994680 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Badware Hoster - guards against malicious hosting services!
@@ -11,10 +11,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 22 Dec 2026 14:59 UTC
-; Version: 2026.1222.1459.03
+; Last modified: 23 Dec 2026 02:58 UTC
+; Version: 2026.1223.0258.03
 ; Syntax: RPZ
-; Number of entries: 2756
+; Number of entries: 2752
 ;
 come.ac CNAME .
 *.come.ac CNAME .
@@ -438,8 +438,6 @@ blackapplehost.com CNAME .
 *.blackapplehost.com CNAME .
 blinkweb.com CNAME .
 *.blinkweb.com CNAME .
-blltly.com CNAME .
-*.blltly.com CNAME .
 blogcheese.com CNAME .
 *.blogcheese.com CNAME .
 blogspot.com CNAME .
@@ -540,8 +538,6 @@ dinamikajambi.com CNAME .
 *.dinamikajambi.com CNAME .
 diowebhost.com CNAME .
 *.diowebhost.com CNAME .
-doodlekit.com CNAME .
-*.doodlekit.com CNAME .
 dox4.com CNAME .
 *.dox4.com CNAME .
 dreamstation.com CNAME .

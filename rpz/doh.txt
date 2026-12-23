@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797952620 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798012920 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,8 +10,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 22 Dec 2026 15:17 UTC
-; Version: 2026.1222.1517.30
+; Last modified: 23 Dec 2026 08:02 UTC
+; Version: 2026.1223.0802.08
 ; Syntax: RPZ
 ; Number of entries: 7176
 ;
@@ -5477,8 +5477,6 @@ gl33tch.pro CNAME .
 *.gl33tch.pro CNAME .
 httpdns.pro CNAME .
 *.httpdns.pro CNAME .
-ntwrkh.pro CNAME .
-*.ntwrkh.pro CNAME .
 dns.privateservices.pro CNAME .
 *.dns.privateservices.pro CNAME .
 cdn.refined.pro CNAME .
@@ -6197,6 +6195,8 @@ dns.yandex.ru CNAME .
 *.dns.yandex.ru CNAME .
 ns6.ygy.ru CNAME .
 *.ns6.ygy.ru CNAME .
+doh.yspv.ru CNAME .
+*.doh.yspv.ru CNAME .
 dns.ytpom.ru CNAME .
 *.dns.ytpom.ru CNAME .
 dns2.ytpom.ru CNAME .

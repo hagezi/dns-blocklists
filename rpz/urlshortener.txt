@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797950880 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798011180 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 22 Dec 2026 14:48 UTC
-; Version: 2026.1222.1448.25
+; Last modified: 23 Dec 2026 07:33 UTC
+; Version: 2026.1223.0733.18
 ; Syntax: RPZ
-; Number of entries: 18708
+; Number of entries: 18702
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -3411,8 +3411,6 @@ blipnut.com CNAME .
 *.blipnut.com CNAME .
 blkstats.com CNAME .
 *.blkstats.com CNAME .
-blltly.com CNAME .
-*.blltly.com CNAME .
 shortener.blueeyestech.com CNAME .
 *.shortener.blueeyestech.com CNAME .
 blynkn.com CNAME .
@@ -4125,6 +4123,8 @@ flowcode.com CNAME .
 *.flowcode.com CNAME .
 flowhits.com CNAME .
 *.flowhits.com CNAME .
+fly4win.com CNAME .
+*.fly4win.com CNAME .
 flyurls.com CNAME .
 *.flyurls.com CNAME .
 fneezet.com CNAME .
@@ -12187,8 +12187,6 @@ shrtme.link CNAME .
 *.shrtme.link CNAME .
 shrtq.link CNAME .
 *.shrtq.link CNAME .
-sicepat.link CNAME .
-*.sicepat.link CNAME .
 sidji.link CNAME .
 *.sidji.link CNAME .
 siguiente.link CNAME .
@@ -12547,8 +12545,6 @@ csj.lol CNAME .
 *.csj.lol CNAME .
 cutt.lol CNAME .
 *.cutt.lol CNAME .
-diato.lol CNAME .
-*.diato.lol CNAME .
 ice.lol CNAME .
 *.ice.lol CNAME .
 idfk.lol CNAME .
@@ -16575,8 +16571,6 @@ elx.site CNAME .
 *.elx.site CNAME .
 empukjeru.site CNAME .
 *.empukjeru.site CNAME .
-fastslinks.site CNAME .
-*.fastslinks.site CNAME .
 gglink.site CNAME .
 *.gglink.site CNAME .
 hisweb.site CNAME .
@@ -16883,6 +16877,8 @@ sku.su CNAME .
 *.sku.su CNAME .
 suo.su CNAME .
 *.suo.su CNAME .
+tri.su CNAME .
+*.tri.su CNAME .
 vrv.su CNAME .
 *.vrv.su CNAME .
 yal.su CNAME .
@@ -17803,8 +17799,6 @@ shrnk.co.uk CNAME .
 *.shrnk.co.uk CNAME .
 smarturl.co.uk CNAME .
 *.smarturl.co.uk CNAME .
-thekb.co.uk CNAME .
-*.thekb.co.uk CNAME .
 trimlink.co.uk CNAME .
 *.trimlink.co.uk CNAME .
 url.co.uk CNAME .
