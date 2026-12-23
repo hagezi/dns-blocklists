@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798011180 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798037220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 23 Dec 2026 07:33 UTC
-; Version: 2026.1223.0733.18
+; Last modified: 23 Dec 2026 14:47 UTC
+; Version: 2026.1223.1447.35
 ; Syntax: RPZ
-; Number of entries: 18702
+; Number of entries: 18698
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -655,6 +655,8 @@ lol.as CNAME .
 *.lol.as CNAME .
 opr.as CNAME .
 *.opr.as CNAME .
+petrobr.as CNAME .
+*.petrobr.as CNAME .
 ppa.as CNAME .
 *.ppa.as CNAME .
 rozhl.as CNAME .
@@ -5323,8 +5325,6 @@ url.near-real.com CNAME .
 *.url.near-real.com CNAME .
 nearurl.com CNAME .
 *.nearurl.com CNAME .
-neflixenomovies.com CNAME .
-*.neflixenomovies.com CNAME .
 neonslug.com CNAME .
 *.neonslug.com CNAME .
 nepolls.com CNAME .
@@ -6569,6 +6569,8 @@ tinlr.com CNAME .
 *.tinlr.com CNAME .
 tinlyy.com CNAME .
 *.tinlyy.com CNAME .
+tiny-l.com CNAME .
+*.tiny-l.com CNAME .
 tiny-links.com CNAME .
 *.tiny-links.com CNAME .
 tiny123.com CNAME .
@@ -8681,8 +8683,6 @@ shorturl.gg CNAME .
 *.shorturl.gg CNAME .
 shr.gg CNAME .
 *.shr.gg CNAME .
-shrink.gg CNAME .
-*.shrink.gg CNAME .
 slot633.gg CNAME .
 *.slot633.gg CNAME .
 thts.gg CNAME .
@@ -11989,8 +11989,6 @@ lef.link CNAME .
 *.lef.link CNAME .
 linea.link CNAME .
 *.linea.link CNAME .
-link2link.link CNAME .
-*.link2link.link CNAME .
 linkloom.link CNAME .
 *.linkloom.link CNAME .
 linkthis.link CNAME .
@@ -12433,8 +12431,6 @@ gonature.live CNAME .
 *.gonature.live CNAME .
 goninja.live CNAME .
 *.goninja.live CNAME .
-googleidmaps.live CNAME .
-*.googleidmaps.live CNAME .
 gskvn.live CNAME .
 *.gskvn.live CNAME .
 jamesastaten.live CNAME .
