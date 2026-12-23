@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798038960 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798067760 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's DynDNS - guards against dynamic DNS abuse!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 23 Dec 2026 15:16 UTC
-; Version: 2026.1223.1516.38
+; Last modified: 23 Dec 2026 23:16 UTC
+; Version: 2026.1223.2316.05
 ; Syntax: RPZ
-; Number of entries: 3782
+; Number of entries: 3784
 ;
 120v.ac CNAME .
 *.120v.ac CNAME .
@@ -1520,8 +1520,6 @@ rayplee.com CNAME .
 *.rayplee.com CNAME .
 recruitment7.com CNAME .
 *.recruitment7.com CNAME .
-recyclesolutionsllc.com CNAME .
-*.recyclesolutionsllc.com CNAME .
 redundantdns.com CNAME .
 *.redundantdns.com CNAME .
 ridespirals.com CNAME .
@@ -2052,6 +2050,8 @@ wiki.gd CNAME .
 *.wiki.gd CNAME .
 work.gd CNAME .
 *.work.gd CNAME .
+info.gf CNAME .
+*.info.gf CNAME .
 cf.gs CNAME .
 *.cf.gs CNAME .
 inc.gs CNAME .
@@ -3732,6 +3732,8 @@ noip.us CNAME .
 *.noip.us CNAME .
 ns01.us CNAME .
 *.ns01.us CNAME .
+ns02.us CNAME .
+*.ns02.us CNAME .
 onmypc.us CNAME .
 *.onmypc.us CNAME .
 oray.us CNAME .

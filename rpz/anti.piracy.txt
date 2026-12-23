@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798038840 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798067580 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Anti-Piracy - blocks piracy sites!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 23 Dec 2026 15:14 UTC
-; Version: 2026.1223.1514.15
+; Last modified: 23 Dec 2026 23:13 UTC
+; Version: 2026.1223.2313.34
 ; Syntax: RPZ
-; Number of entries: 128500
+; Number of entries: 128470
 ;
 futemax.abogado CNAME .
 *.futemax.abogado CNAME .
@@ -990,6 +990,8 @@ roditeli-roditelej-lordfilm.art CNAME .
 *.roditeli-roditelej-lordfilm.art CNAME .
 ronin-lordfilm.art CNAME .
 *.ronin-lordfilm.art CNAME .
+tracker.sakurato.art CNAME .
+*.tracker.sakurato.art CNAME .
 serdce-na-troih-lordfilm.art CNAME .
 *.serdce-na-troih-lordfilm.art CNAME .
 serdce-zverja-lordfilm.art CNAME .
@@ -4496,8 +4498,6 @@ sandrotracker.biz CNAME .
 *.sandrotracker.biz CNAME .
 sdmoviespoint1.biz CNAME .
 *.sdmoviespoint1.biz CNAME .
-serieflix.biz CNAME .
-*.serieflix.biz CNAME .
 serienjunkies.biz CNAME .
 *.serienjunkies.biz CNAME .
 serienstream.biz CNAME .
@@ -5428,8 +5428,6 @@ cuevana.boutique CNAME .
 *.cuevana.boutique CNAME .
 laroza.boutique CNAME .
 *.laroza.boutique CNAME .
-lookmovie2.boutique CNAME .
-*.lookmovie2.boutique CNAME .
 lordfilm.boutique CNAME .
 *.lordfilm.boutique CNAME .
 movierulz.boutique CNAME .
@@ -19630,8 +19628,6 @@ bollyflixmeme.com CNAME .
 *.bollyflixmeme.com CNAME .
 bollyflixup.com CNAME .
 *.bollyflixup.com CNAME .
-bollyflixvip.com CNAME .
-*.bollyflixvip.com CNAME .
 bollyfr.com CNAME .
 *.bollyfr.com CNAME .
 bolmovies.com CNAME .
@@ -21578,8 +21574,6 @@ ekinox-production.com CNAME .
 *.ekinox-production.com CNAME .
 ekinox-productions.com CNAME .
 *.ekinox-productions.com CNAME .
-ekinox-store.com CNAME .
-*.ekinox-store.com CNAME .
 ekinoxcoach.com CNAME .
 *.ekinoxcoach.com CNAME .
 ekinoxia.com CNAME .
@@ -23868,8 +23862,6 @@ iwatchfullmovies.com CNAME .
 *.iwatchfullmovies.com CNAME .
 ixinews.com CNAME .
 *.ixinews.com CNAME .
-www.izofile.com CNAME .
-*.www.izofile.com CNAME .
 j123movies.com CNAME .
 *.j123movies.com CNAME .
 jagobd.com CNAME .
@@ -24306,8 +24298,6 @@ linxdown.com CNAME .
 *.linxdown.com CNAME .
 lionsgateplay.com CNAME .
 *.lionsgateplay.com CNAME .
-lisatrialidea.com CNAME .
-*.lisatrialidea.com CNAME .
 litaapks.com CNAME .
 *.litaapks.com CNAME .
 liteaio.com CNAME .
@@ -26830,8 +26820,6 @@ romtohome.com CNAME .
 *.romtohome.com CNAME .
 root-warez.com CNAME .
 *.root-warez.com CNAME .
-rootsofts.com CNAME .
-*.rootsofts.com CNAME .
 rootwarez.com CNAME .
 *.rootwarez.com CNAME .
 royal-orleans.com CNAME .
@@ -26998,8 +26986,6 @@ seriesflix4.com CNAME .
 *.seriesflix4.com CNAME .
 seriesflixai.com CNAME .
 *.seriesflixai.com CNAME .
-seriesflixapk.com CNAME .
-*.seriesflixapk.com CNAME .
 seriesflixbiz.com CNAME .
 *.seriesflixbiz.com CNAME .
 seriesflixbr.com CNAME .
@@ -28696,6 +28682,8 @@ torrentkittyhub.com CNAME .
 *.torrentkittyhub.com CNAME .
 torrentkittyurl.com CNAME .
 *.torrentkittyurl.com CNAME .
+torrentlatino.com CNAME .
+*.torrentlatino.com CNAME .
 torrentleach.com CNAME .
 *.torrentleach.com CNAME .
 torrentleex.com CNAME .
@@ -35414,8 +35402,6 @@ doodstream.fun CNAME .
 *.doodstream.fun CNAME .
 eurostream.fun CNAME .
 *.eurostream.fun CNAME .
-eurostreamings.fun CNAME .
-*.eurostreamings.fun CNAME .
 film-pertutti.fun CNAME .
 *.film-pertutti.fun CNAME .
 filmix.fun CNAME .
@@ -66834,8 +66820,6 @@ lordfilmss.mobi CNAME .
 *.lordfilmss.mobi CNAME .
 megakino.mobi CNAME .
 *.megakino.mobi CNAME .
-mkvcinemas.mobi CNAME .
-*.mkvcinemas.mobi CNAME .
 motchillhay.mobi CNAME .
 *.motchillhay.mobi CNAME .
 movierulz.mobi CNAME .
@@ -67896,8 +67880,6 @@ motchillz.movie CNAME .
 *.motchillz.movie CNAME .
 movie4k.movie CNAME .
 *.movie4k.movie CNAME .
-mycima.movie CNAME .
-*.mycima.movie CNAME .
 netmirror.movie CNAME .
 *.netmirror.movie CNAME .
 torrent.movie CNAME .
@@ -70966,6 +70948,8 @@ tigerblack.net CNAME .
 *.tigerblack.net CNAME .
 time-popcorn.net CNAME .
 *.time-popcorn.net CNAME .
+tinyls.net CNAME .
+*.tinyls.net CNAME .
 tiraz.net CNAME .
 *.tiraz.net CNAME .
 to-soap2day.net CNAME .
@@ -73672,8 +73656,6 @@ reddit-soccerstreamss.online CNAME .
 *.reddit-soccerstreamss.online CNAME .
 redstream.online CNAME .
 *.redstream.online CNAME .
-reviewphimhay.online CNAME .
-*.reviewphimhay.online CNAME .
 rick-i-morty-lordfilm.online CNAME .
 *.rick-i-morty-lordfilm.online CNAME .
 riper.online CNAME .
@@ -75552,8 +75534,6 @@ motchill50.org CNAME .
 *.motchill50.org CNAME .
 motchill60.org CNAME .
 *.motchill60.org CNAME .
-motchill70.org CNAME .
-*.motchill70.org CNAME .
 motchillco.org CNAME .
 *.motchillco.org CNAME .
 motchillcv.org CNAME .
@@ -79808,8 +79788,6 @@ myflixer.rocks CNAME .
 *.myflixer.rocks CNAME .
 piratebayproxy.rocks CNAME .
 *.piratebayproxy.rocks CNAME .
-rawkbawx.rocks CNAME .
-*.rawkbawx.rocks CNAME .
 soap2day.rocks CNAME .
 *.soap2day.rocks CNAME .
 soap2days.rocks CNAME .
@@ -85592,8 +85570,6 @@ domovenok-kuzya-film-lordfilm.ru CNAME .
 *.domovenok-kuzya-film-lordfilm.ru CNAME .
 domovenok-kuzya-film-lordfilms.ru CNAME .
 *.domovenok-kuzya-film-lordfilms.ru CNAME .
-domzadomom.ru CNAME .
-*.domzadomom.ru CNAME .
 donni-darko-film-lordfilm.ru CNAME .
 *.donni-darko-film-lordfilm.ru CNAME .
 dont-breather-lordfilm.ru CNAME .
@@ -105702,6 +105678,8 @@ torrentkino.ru CNAME .
 *.torrentkino.ru CNAME .
 torrentmir.ru CNAME .
 *.torrentmir.ru CNAME .
+torrentmiz.ru CNAME .
+*.torrentmiz.ru CNAME .
 torrents-games.ru CNAME .
 *.torrents-games.ru CNAME .
 torrents-nn.ru CNAME .
@@ -110722,8 +110700,6 @@ lordfilmdwe.sbs CNAME .
 *.lordfilmdwe.sbs CNAME .
 lordfilmedge.sbs CNAME .
 *.lordfilmedge.sbs CNAME .
-lordfilmelixir.sbs CNAME .
-*.lordfilmelixir.sbs CNAME .
 lordfilmfargo.sbs CNAME .
 *.lordfilmfargo.sbs CNAME .
 lordfilmfireside.sbs CNAME .
@@ -114858,8 +114834,6 @@ streamzy.stream CNAME .
 *.streamzy.stream CNAME .
 stremflix.stream CNAME .
 *.stremflix.stream CNAME .
-tanti-film.stream CNAME .
-*.tanti-film.stream CNAME .
 tennis.stream CNAME .
 *.tennis.stream CNAME .
 time4tv.stream CNAME .
@@ -115776,6 +115750,8 @@ streamsports.tech CNAME .
 *.streamsports.tech CNAME .
 tanti-film.tech CNAME .
 *.tanti-film.tech CNAME .
+torrent.tdjs.tech CNAME .
+*.torrent.tdjs.tech CNAME .
 torrentclub.tech CNAME .
 *.torrentclub.tech CNAME .
 torrentdiagnostic.tech CNAME .
@@ -118358,8 +118334,6 @@ lordfilmexhibits.top CNAME .
 *.lordfilmexhibits.top CNAME .
 lordfilmfasad.top CNAME .
 *.lordfilmfasad.top CNAME .
-lordfilmfaucet.top CNAME .
-*.lordfilmfaucet.top CNAME .
 lordfilmfilin.top CNAME .
 *.lordfilmfilin.top CNAME .
 lordfilmflaw.top CNAME .
@@ -118502,8 +118476,6 @@ lordfilmkvo.top CNAME .
 *.lordfilmkvo.top CNAME .
 lordfilmlavanda.top CNAME .
 *.lordfilmlavanda.top CNAME .
-lordfilmleaning.top CNAME .
-*.lordfilmleaning.top CNAME .
 lordfilmlebed.top CNAME .
 *.lordfilmlebed.top CNAME .
 lordfilmlednik.top CNAME .
@@ -118614,8 +118586,6 @@ lordfilmpi.top CNAME .
 *.lordfilmpi.top CNAME .
 lordfilmpihta.top CNAME .
 *.lordfilmpihta.top CNAME .
-lordfilmplanet.top CNAME .
-*.lordfilmplanet.top CNAME .
 lordfilmplato.top CNAME .
 *.lordfilmplato.top CNAME .
 lordfilmplink.top CNAME .
