@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798067760 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798099320 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS/VPN/Tor/Proxy Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 23 Dec 2026 23:16 UTC
-; Version: 2026.1223.2316.19
+; Last modified: 24 Dec 2026 08:02 UTC
+; Version: 2026.1224.0802.50
 ; Syntax: RPZ
-; Number of entries: 30870
+; Number of entries: 30868
 ;
 bebra.ac CNAME .
 *.bebra.ac CNAME .
@@ -15309,6 +15309,8 @@ dns.mestdag.fr CNAME .
 *.dns.mestdag.fr CNAME .
 guard.miracloud.fr CNAME .
 *.guard.miracloud.fr CNAME .
+blockerads.multimediaconcept.fr CNAME .
+*.blockerads.multimediaconcept.fr CNAME .
 pdns1.n00b.fr CNAME .
 *.pdns1.n00b.fr CNAME .
 vpn.nbvalente.fr CNAME .
@@ -15573,8 +15575,6 @@ archervpn.help CNAME .
 *.archervpn.help CNAME .
 archvpn.help CNAME .
 *.archvpn.help CNAME .
-aviravpn.help CNAME .
-*.aviravpn.help CNAME .
 beenvpn.help CNAME .
 *.beenvpn.help CNAME .
 bestvpn.help CNAME .
@@ -27001,8 +27001,6 @@ yexmorio.ru CNAME .
 *.yexmorio.ru CNAME .
 ns6.ygy.ru CNAME .
 *.ns6.ygy.ru CNAME .
-doh.yspv.ru CNAME .
-*.doh.yspv.ru CNAME .
 dns.ytpom.ru CNAME .
 *.dns.ytpom.ru CNAME .
 dns2.ytpom.ru CNAME .

@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798066020 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798080420 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 23 Dec 2026 22:47 UTC
-; Version: 2026.1223.2247.41
+; Last modified: 24 Dec 2026 02:47 UTC
+; Version: 2026.1224.0247.04
 ; Syntax: RPZ
-; Number of entries: 18690
+; Number of entries: 18692
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -5079,6 +5079,8 @@ kutt.mariodian.com CNAME .
 *.kutt.mariodian.com CNAME .
 marketclan.com CNAME .
 *.marketclan.com CNAME .
+herramientas.marketingcubano.com CNAME .
+*.herramientas.marketingcubano.com CNAME .
 marketinghelperpro.com CNAME .
 *.marketinghelperpro.com CNAME .
 marktive.com CNAME .
@@ -5519,8 +5521,6 @@ pegasurl.com CNAME .
 *.pegasurl.com CNAME .
 pencetdulu.com CNAME .
 *.pencetdulu.com CNAME .
-safelink.pengembangsebelah.com CNAME .
-*.safelink.pengembangsebelah.com CNAME .
 penjagaudara.com CNAME .
 *.penjagaudara.com CNAME .
 perrinator.com CNAME .
@@ -10467,6 +10467,8 @@ shct.io CNAME .
 *.shct.io CNAME .
 shlink.io CNAME .
 *.shlink.io CNAME .
+shln.io CNAME .
+*.shln.io CNAME .
 shme.io CNAME .
 *.shme.io CNAME .
 shoort.io CNAME .
@@ -12045,8 +12047,6 @@ nov.link CNAME .
 *.nov.link CNAME .
 nxss.link CNAME .
 *.nxss.link CNAME .
-obio.link CNAME .
-*.obio.link CNAME .
 ohmy.link CNAME .
 *.ohmy.link CNAME .
 ok.link CNAME .
@@ -18613,6 +18613,8 @@ mylnks.xyz CNAME .
 *.mylnks.xyz CNAME .
 n7s.xyz CNAME .
 *.n7s.xyz CNAME .
+pc-helper.xyz CNAME .
+*.pc-helper.xyz CNAME .
 pgnt.xyz CNAME .
 *.pgnt.xyz CNAME .
 piggy.xyz CNAME .
