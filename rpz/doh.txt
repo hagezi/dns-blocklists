@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798111020 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798139760 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,8 +10,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 24 Dec 2026 11:17 UTC
-; Version: 2026.1224.1117.52
+; Last modified: 24 Dec 2026 19:16 UTC
+; Version: 2026.1224.1916.16
 ; Syntax: RPZ
 ; Number of entries: 7170
 ;
@@ -5669,8 +5669,6 @@ prg01.dnscry.pt CNAME .
 *.prg01.dnscry.pt CNAME .
 rdd01.dnscry.pt CNAME .
 *.rdd01.dnscry.pt CNAME .
-rix01.dnscry.pt CNAME .
-*.rix01.dnscry.pt CNAME .
 sao01.dnscry.pt CNAME .
 *.sao01.dnscry.pt CNAME .
 sea01.dnscry.pt CNAME .
@@ -6505,6 +6503,8 @@ s1.srch.top CNAME .
 *.s1.srch.top CNAME .
 adguard.stoian.top CNAME .
 *.adguard.stoian.top CNAME .
+local.sufly.top CNAME .
+*.local.sufly.top CNAME .
 dns.taoday.top CNAME .
 *.dns.taoday.top CNAME .
 thenotionplus.top CNAME .
