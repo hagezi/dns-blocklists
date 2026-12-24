@@ -6,10 +6,10 @@
 # Issues: https://github.com/hagezi/dns-blocklists/issues
 # Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 # Expires: 8 hours
-# Last modified: 24 Dec 2026 07:53 UTC
-# Version: 2026.1224.0753.44
+# Last modified: 24 Dec 2026 11:09 UTC
+# Version: 2026.1224.1109.16
 # Syntax: Domains Wildcard (without subdomains)
-# Number of entries: 134415
+# Number of entries: 134643
 #
 *.telemetry.001-studio.com
 *.ad.001zb.com
@@ -348,6 +348,7 @@
 *.display.360totalsecurity.com
 *.hot.m.shouji.360tpcdn.com
 *.softdl.360tpcdn.com
+*.tr.360training.com
 *.adssettings.365scores.com
 *.bettingads.365scores.com
 *.sentry.365talents.com
@@ -723,6 +724,7 @@
 *.supportmetrics.v.aaplimg.com
 *.analytics.aaraglegal.com
 *.matomo.asw.aareon.com
+*.svopn.aaronbrothers.com
 *.metrics.aarons.com
 *.log.bc.aarp.org
 *.sv.aarp.org
@@ -5817,7 +5819,9 @@
 *.analytics.ahm-labs.com
 *.umami.ahmednabik.com
 *.matomo.ahnenforschung-bayern.de
+*.ahoi-logging-backend-api.ahoikapptn.com
 *.aczloyalty-sentry-prod.nb.gslb.eu.aholddelhaize.com
+*.event.ahook.org
 *.ipaddress.ahoygames.com
 *.analytics.ahrefs.com
 *.analytics-staging.ahrefs.dev
@@ -6862,6 +6866,7 @@
 *.countly-pf-alb-1209451045.ap-northeast-1.elb.amazonaws.com
 *.k8s-umami-umaminex-06896a3d77-1894516666.ap-northeast-1.elb.amazonaws.com
 *.mns2-sentry-alb-584228475.ap-northeast-1.elb.amazonaws.com
+*.prd-tracking-alb-415675151.ap-northeast-1.elb.amazonaws.com
 *.prod-databridge-external-alb-1023055160.ap-northeast-1.elb.amazonaws.com
 *.sentry-external-alb-1519094430.ap-northeast-1.elb.amazonaws.com
 *.span-prd-track-elb-ssl-2113859888.ap-northeast-1.elb.amazonaws.com
@@ -6947,6 +6952,7 @@
 *.gtm-prod-tagging-1648074714.eu-central-1.elb.amazonaws.com
 *.gtmssa-gtmss-vm5x79kbcysu-1999992700.eu-central-1.elb.amazonaws.com
 *.horus-prod-collector-ext-alb-551732903.eu-central-1.elb.amazonaws.com
+*.k8s-cctracki-tracking-6ca960b650-686607281.eu-central-1.elb.amazonaws.com
 *.lb-matomo-service-224191394.eu-central-1.elb.amazonaws.com
 *.lb-vlyby-tracking-572276785.eu-central-1.elb.amazonaws.com
 *.limango-sentry-203333057.eu-central-1.elb.amazonaws.com
@@ -7093,6 +7099,7 @@
 *.beacons2-ipv4-516150149.us-east-1.elb.amazonaws.com
 *.bhv-analytics-prd-1854775698.us-east-1.elb.amazonaws.com
 *.cardapio-api-analytics-prd-alb-19443409.us-east-1.elb.amazonaws.com
+*.clientstats1-dummy-server-lb-398743415.us-east-1.elb.amazonaws.com
 *.cobrowse-prod-1836182388.us-east-1.elb.amazonaws.com
 *.collectors-719813691.us-east-1.elb.amazonaws.com
 *.dsp-adserver-alb-799935063.us-east-1.elb.amazonaws.com
@@ -7107,6 +7114,7 @@
 *.gocart-web-prod-ue1-alb-1461435473.us-east-1.elb.amazonaws.com
 *.gomlab-log-17054681.us-east-1.elb.amazonaws.com
 *.gtm-yccus-alb-580386940.us-east-1.elb.amazonaws.com
+*.hp-p-tracking-207934450.us-east-1.elb.amazonaws.com
 *.hyros-prod-tracking-elb-1961909740.us-east-1.elb.amazonaws.com
 *.internal-analytics-na-us-e1-1-prod-894632035.us-east-1.elb.amazonaws.com
 *.k8s-sentry-sentry-1f62735a4f-85067121.us-east-1.elb.amazonaws.com
@@ -7199,6 +7207,8 @@
 *.zi-script-telemetry-dev-lb-1243666571.us-east-1.elb.amazonaws.com
 *.ad-interactions-prod-lb-773417274.us-east-2.elb.amazonaws.com
 *.ana-collector-alb-us-iron-1002573089.us-east-2.elb.amazonaws.com
+*.clicks-inges-2kpotiq2exz9-741556541.us-east-2.elb.amazonaws.com
+*.cluster-sensor-event-upload-slb-2002569139.us-east-2.elb.amazonaws.com
 *.event-tracking-prod-1378027167.us-east-2.elb.amazonaws.com
 *.gamedot-adx-alb-1894220976.us-east-2.elb.amazonaws.com
 *.horus-prod-collector-ext-alb-864123751.us-east-2.elb.amazonaws.com
@@ -7295,6 +7305,7 @@
 *.homeq-widget.s3.eu-north-1.amazonaws.com
 *.saphi-ads-images.s3.eu-north-1.amazonaws.com
 *.rum.eu-north-1.amazonaws.com
+*.it-adt-playeranalytics-prod-lb-48df7ec15be9ee39.elb.eu-south-1.amazonaws.com
 *.rum.eu-south-2.amazonaws.com
 *.apiproxy-log-nlb-d0872ab45f5e09a4.elb.eu-west-1.amazonaws.com
 *.apiproxy-logging-s1-bc2f1b420f34a65d.elb.eu-west-1.amazonaws.com
@@ -7532,6 +7543,7 @@
 *.apiproxy-logging-s2-0b45f5f991947a1f.elb.us-west-2.amazonaws.com
 *.apiproxy-logging-s3-2f6e65ada0fecdc5.elb.us-west-2.amazonaws.com
 *.apiproxy-logging-s4-a123fa8d414246ea.elb.us-west-2.amazonaws.com
+*.eventtracking-access-nlb-bbc02e49247960d0.elb.us-west-2.amazonaws.com
 *.juniper-domains-nlb-d1eb38478f6cca47.elb.us-west-2.amazonaws.com
 *.414259695207-crash-report-service-crashes.s3.us-west-2.amazonaws.com
 *.ads-prod-narrowcasting.s3.us-west-2.amazonaws.com
@@ -7699,6 +7711,7 @@
 *.posta.andriake.com
 *.analytics.andritz.com
 *.matomo.android-digital.de
+*.events.andronix.app
 *.ads.androworks.org
 *.analytic.anessoft.com
 *.matomo.anettakieltyka.pl
@@ -7767,6 +7780,7 @@
 *.matomo.annevonderheyde.de
 *.analytic.anniebing.com
 *.bm.annonce.cz
+*.t.announcekit.app
 *.web.mapp.anntaylor.com
 *.posthog.anny.cloud
 *.sentry.anny.cloud
@@ -8171,6 +8185,7 @@
 *.gtm-pn3kzb6d-zmnjm.uc.r.appspot.com
 *.gtm-pxdh67v-zgqyz.uc.r.appspot.com
 *.gtm-tcm4sq2-yjdmm.uc.r.appspot.com
+*.gtm-w3flptp-zde2z.uc.r.appspot.com
 *.gtm-w8dlnmm-ztawm.uc.r.appspot.com
 *.gtm-wgq9r67-ztk4m.uc.r.appspot.com
 *.gtm-wn68dktw-owvln.uc.r.appspot.com
@@ -8479,6 +8494,7 @@
 *.postdoctorat.ase.ro
 *.metrics.asejaera.fi
 *.ads.asexstories.com
+*.track.asf-solutions.de
 *.analytics.asfinag.at
 *.sentry.asgardsrealm.net
 *.analytics.ash.bzh
@@ -8555,6 +8571,7 @@
 *.telemetry.astro.build
 *.analytics-ingest.astroarunpandit.org
 *.log2.astrobrowsers.com
+*.newrelic-log-api.astrocade.com
 *.rtb.astrodsp.com
 *.umami.astrohacker.com
 *.sentry.astroline.today
@@ -8563,6 +8580,7 @@
 *.ad.asu.edu
 *.sstm2.asu.edu
 *.events.asurion.com
+*.osp-logging-prod.platform.asurion53.com
 *.analytics.asus.com
 *.csapi.asus.com
 *.stats.asus-linux.org
@@ -8931,6 +8949,7 @@
 *.matomo.autoschrauber.de
 *.plankton-gtm.a.autoscout24.com
 *.sst.autoscout24.ch
+*.tracking.autoscout24.ch
 *.sentry.autoset.lt
 *.analytics.autoshopdashboard.com
 *.sst.autosphere-motors.be
@@ -9534,6 +9553,7 @@
 *.metrics-h9hwc2bvbqbgaueg.a02.azurefd.net
 *.mixpanel-proxy-agg3gufkaha9gcbw.a02.azurefd.net
 *.sgtm-e4hve8gpevcucddr.a02.azurefd.net
+*.tracker-apis-chdcgkfudma5had3.a02.azurefd.net
 *.afd-multicycle-matomo-fxfyf9cfbyhhfmfb.a03.azurefd.net
 *.adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net
 *.rum-battle-net-b6ezg0f2g9b9f4ea.b01.azurefd.net
@@ -9633,6 +9653,7 @@
 *.naus-analytics-prod.azurewebsites.net
 *.ob-analytics.azurewebsites.net
 *.obe-analytics-svc.azurewebsites.net
+*.pae-tracking.azurewebsites.net
 *.pdf-suite-gtm-tagging-prd-cc-1.azurewebsites.net
 *.pinpoll-tracking-live-windows.azurewebsites.net
 *.prd-eus2-rc-df-analytics-gtm.azurewebsites.net
@@ -10024,6 +10045,7 @@
 *.sst.baldai1.lt
 *.srv.baldur-garten.ch
 *.srv.baldur-garten.de
+*.track.baldur-garten.de
 *.sgtm.baldwinfilters.com
 *.sentry.bale.sh
 *.logs.balena-cloud.com
@@ -10033,6 +10055,7 @@
 *.ads.ball-pythons.net
 *.123p.balldurham.com
 *.mc.ballotsbacksaw.qpon
+*.events.ballszn.com
 *.analytics.balmac.ch
 *.sst.balmain.com
 *.matomo.balthasar-ress.de
@@ -10078,6 +10101,7 @@
 *.adserver.banjaluka.net
 *.log.banjixiaoguanjia.com
 *.sentry.banjixiaoguanjia.com
+*.logs.my.idfcfirst.bank.in
 *.analytics.bankenverband.de
 *.s.bankier.pl
 *.stat.bankier.pl
@@ -10390,6 +10414,7 @@
 *.bjads.bejbej.ca
 *.p.bekerle.com
 *.matomo.bel-pol.pl
+*.events.belajar.id
 *.lsv5.belambra.fr
 *.analytics-api.belbet.by
 *.analytics-api.belenka.ch
@@ -10476,6 +10501,7 @@
 *.cdn.bescore.com
 *.statistics-registration.api.beslist.nl
 *.ct.beslist.nl
+*.tracking.besoccer.com
 *.sst.besserepreise.com
 *.umami.best-lasercutter.com
 *.matomo.best-of-zillertal.at
@@ -11063,6 +11089,7 @@
 *.ads-bloomberg-com.shared.bloomberga.com
 *.a.bloomberglaw.com
 *.a.bloombergtax.com
+*.unicorn.bloomchic.com
 *.posthog.bloomgrowth.com
 *.ap1-api.eng.bloomreach.com
 *.eu2-api.eng.bloomreach.com
@@ -11346,6 +11373,7 @@
 *.stat.boosty.to
 *.rbdata.boostymark.com
 *.register.boostymark.com
+*.d.p.bootbarn.com
 *.e.p.bootbarn.com
 *.se.p.bootbarn.com
 *.tm.boots.com
@@ -11536,6 +11564,8 @@
 *.sst.breezandvakanties.nl
 *.statistik.breidenbacherhof.com
 *.gtm.breitling.com
+*.tracking.brekz.be
+*.tracking.brekz.de
 *.piwik.bremen.de
 *.stats.bremerhaven.de
 *.matomo.bremicker-vt.de
@@ -11930,6 +11960,7 @@
 *.sf16-short-sg.bytedapm.com
 *.sf16-short-va.bytedapm.com
 *.adtrack.bitgm.cn.bytedns1.com
+*.rtc-log-report.bytedance.com.bytedns1.com
 *.analytics.oceanengine.com.bytedns1.com
 *.api-access.pangolin-sdk-toutiao.com.bytedns1.com
 *.gromore.pangolin-sdk-toutiao.com.bytedns1.com
@@ -12112,6 +12143,7 @@
 *.phevents.cambly.com
 *.engine.camconnections.live
 *.matomo.camediaonline.com
+*.evt.cameo.com
 *.applog.camera360.com
 *.collect.camera360.com
 *.dispatcher.camera360.com
@@ -12386,6 +12418,7 @@
 *.sgtm.caseificio4madonne.it
 *.adx.caseking.de
 *.analytics.caseking.es
+*.track.caseking.de
 *.track.caseking.es
 *.metrics.caser.gg
 *.metrics.caser.gold
@@ -12490,6 +12523,7 @@
 *.mapi.cdf853fbd82bdbdb82a147f059590ad2.com
 *.matomo.cdg88.fr
 *.analytics.cdgf.org
+*.tracking-2.cdiscount.com.cdidns.net
 *.cdtm.cdiscount.com
 *.tracking.cdiscount.com
 *.metrics.cdkeys.com
@@ -12534,6 +12568,7 @@
 *.quan-event-tracking.log-global.aliyuncs.com.w.cdngslb.com
 *.sentry.amflowbikes.com.w.cdngslb.com
 *.v2-feed-ad.ap4r.com.w.cdngslb.com
+*.rtc-log-report.bytedance.com.w.cdngslb.com
 *.sentry.chametw.com.w.cdngslb.com
 *.sentry-io.djiops.com.w.cdngslb.com
 *.analytics.emqx.com.w.cdngslb.com
@@ -13219,6 +13254,7 @@
 *.tagging.api.motive.co.cdn.cloudflare.net
 *.tagging-applications-0.api.motive.co.cdn.cloudflare.net
 *.sentry-v2.staticimg.co.cdn.cloudflare.net
+*.tracker-beam.tempo.co.cdn.cloudflare.net
 *.sentry.epay.163.com.cdn.cloudflare.net
 *.analytics.8x8.com.cdn.cloudflare.net
 *.bugsnag.8x8.com.cdn.cloudflare.net
@@ -13241,6 +13277,7 @@
 *.telemetry.broadcom.com.cdn.cloudflare.net
 *.analytics.cambiumast.com.cdn.cloudflare.net
 *.telemetry.canva.com.cdn.cloudflare.net
+*.tracking.cdiscount.com.cdn.cloudflare.net
 *.metrics.chronodrive.com.cdn.cloudflare.net
 *.measure.closed.com.cdn.cloudflare.net
 *.metrics.comparethemarket.com.cdn.cloudflare.net
@@ -13267,6 +13304,7 @@
 *.sgtm.geappliances.com.cdn.cloudflare.net
 *.cf-log.booster.gearupportal.com.cdn.cloudflare.net
 *.analytics.geodis.com.cdn.cloudflare.net
+*.track.eu.getblueshift.com.cdn.cloudflare.net
 *.analytics.getpostman.com.cdn.cloudflare.net
 *.globale-analytics-sdk.global-e.com.cdn.cloudflare.net
 *.otel.graphisoft.com.cdn.cloudflare.net
@@ -13296,6 +13334,7 @@
 *.analytics.notonthehighstreet.com.cdn.cloudflare.net
 *.sentry.noxiaohao.com.cdn.cloudflare.net
 *.plausible-ou4h.onrender.com.cdn.cloudflare.net
+*.tracking.gateway.opayweb.com.cdn.cloudflare.net
 *.crashes.infra.owhealth.com.cdn.cloudflare.net
 *.telemetry-service.paltalk.com.cdn.cloudflare.net
 *.ads.phonepe.com.cdn.cloudflare.net
@@ -13317,6 +13356,7 @@
 *.sentry.shoplazza.com.cdn.cloudflare.net
 *.snowplow-collector.simplybusiness.com.cdn.cloudflare.net
 *.analytics.solaredge.com.cdn.cloudflare.net
+*.events.sostrenegrene.com.cdn.cloudflare.net
 *.analytics.sportsengineplay.com.cdn.cloudflare.net
 *.sst.stanstedexpress.com.cdn.cloudflare.net
 *.analytics.stash.com.cdn.cloudflare.net
@@ -13359,6 +13399,7 @@
 *.analytics.vpcomm.umich.edu.cdn.cloudflare.net
 *.piwik.vidacaixa.es.cdn.cloudflare.net
 *.sdk.fra-01.braze.eu.cdn.cloudflare.net
+*.rest.fra-02.braze.eu.cdn.cloudflare.net
 *.sst.mms-sst.eu.cdn.cloudflare.net
 *.analytics.lebara.fr.cdn.cloudflare.net
 *.sst.lucca.fr.cdn.cloudflare.net
@@ -15230,6 +15271,7 @@
 *.edgetrksvc.ebay.co.uk
 *.pulsar.ebay.co.uk
 *.rover.ebay.co.uk
+*.sofe.ebay.co.uk
 *.analytics.edaily.co.kr
 *.analytics.edata.co.za
 *.webstats.eder.co.at
@@ -15433,6 +15475,7 @@
 *.ads.nzcity.co.nz
 *.trac.oferting.co.uk
 *.tracking.prd.infra.olx.co.id
+*.tracking.olx.co.id
 *.ads.one.co.il
 *.metrics.oneills.co.uk
 *.otel.oneroof.co.nz
@@ -15504,6 +15547,7 @@
 *.log.ato.santander.co.uk
 *.analytics.santander.co.uk
 *.events.santander.co.uk
+*.logging.saramin.co.kr
 *.webtrack.savoysystems.co.uk
 *.gateway.cloud.sbs.co.kr
 *.adservice.sbs.co.kr
@@ -16389,6 +16433,7 @@
 *.zucks.co.jp
 *.analytics.co-medical.com
 *.statistik.co2online.de
+*.d.mk.emna.coach.com
 *.se.mk.emna.coach.com
 *.tpr-ss-analytics-ca.coach.com
 *.tpr-ss-analytics-de.coach.com
@@ -16476,6 +16521,7 @@
 *.matomo.coinsbee.com
 *.ads.coinserom.com
 *.analytics.cointiply.com
+*.d.sp.colehaan.com
 *.e.sp.colehaan.com
 *.se.sp.colehaan.com
 *.a.colehaan.com
@@ -16703,6 +16749,7 @@
 *.p1-ad.adukwai.com.cdn.dnsv1.com.cn
 *.analytics.meituan.net.cdn.dnsv1.com.cn
 *.analytics.aty.sohu.com.dsa.dnsv1.com.cn
+*.track.sohu.com.dsa.dnsv1.com.cn
 *.analytics.doctorpe.com.br
 *.delivery.doisongphapluat.com.vn
 *.analytics.dominos.com.au
@@ -16720,6 +16767,7 @@
 *.pulsar.ebay.com.au
 *.pulsar.ebay.com.my
 *.pulsar.ebay.com.sg
+*.sofe.ebay.com.au
 *.analytics-prod.ecobaby.com.au
 *.gke.econodata.com.br
 *.analytics.eduxe.com.br
@@ -16907,6 +16955,7 @@
 *.soureicdn.lojastorra.com.br
 *.entrada.lojaterapiasdeluz.com.br
 *.analytics.lomadee.com.br
+*.hy.loovi.com.br
 *.oatm.loreal-paris.com.br
 *.sst.lsed.com.br
 *.pv.ltn.com.tw
@@ -18618,6 +18667,7 @@
 *.dd.copaair.com
 *.gtm-server.copaairlines-mktg.com
 *.smetrics.copart.com
+*.track.copernica.nl
 *.tracking.copernica.net
 *.abidemiassatou.dataspace.copernicus.eu
 *.analytics.copernicus.eu
@@ -18716,6 +18766,7 @@
 *.mercury.coupang.com
 *.weblog.coupang.com
 *.pcp.coupert.com
+*.c.couponfollow.com
 *.p030.courant.com
 *.matomo.app.courbevoie.fr
 *.cmp.courrierinternational.com
@@ -18807,6 +18858,7 @@
 *.sgtm.crescendobolig.dk
 *.clickstream.cresendo.net
 *.umami.cretan.com
+*.events.crezu.com
 *.log.cribnotes.jp
 *.tag.cribnotes.jp
 *.sgtm.cricut.com
@@ -18846,6 +18898,7 @@
 *.sst.uk.crucial.com
 *.analytics.cruisebound.com
 *.evnt.cruisecritic.com
+*.events.crumbl.com
 *.ss3.zone.crunch.com
 *.eec.crunchyroll.com
 *.metrics.crunchyroll.com
@@ -18909,6 +18962,7 @@
 *.z492.ctinsider.com
 *.analytics.ctl.io
 *.v5-se-bjtc-reading-ad.qznovelvod.com.ctlcdn.cn
+*.tracking.ctm.net
 *.main.ctolabperfstats.com
 *.p.ctpost.com
 *.t810.ctpost.com
@@ -18933,6 +18987,7 @@
 *.matomo.cubro.pl
 *.metrics-v2.cubus.com
 *.joao.cuccfree.com
+*.stack-tracking.corpweb.aws.cudasvc.com
 *.sst.cuencasolar.es
 *.analytics.cuentamo.com
 *.ssgtm.cuerpomente.com
@@ -19233,6 +19288,7 @@
 *.stage-ingest.datachine.com
 *.analytics.datacite.org
 *.matomo.datack.fr
+*.track.datacorex9.com
 *.ad.datadeliver.net
 *.sentry.datadesign.me
 *.metrics.agent.datadoghq.com
@@ -19369,6 +19425,7 @@
 *.123p.dawnofthedawg.com
 *.rybbit.daxinsc.com
 *.data.operations-analytics.daxko.com
+*.data.pendoanalytics.dayforcehcm.com
 *.sgtm.dayinsure.com
 *.telemetry.dayli.eu
 *.telemetry.dayli.se
@@ -19687,7 +19744,6 @@
 *.sgtm.delo.si
 *.metrics.delocal.hu
 *.sgtm.delonghi.com
-*.fft.delovoemesto.ru
 *.sgtm.delta.nl
 *.sst.delta-v.de
 *.analytics.deltarune.wiki
@@ -20089,6 +20145,9 @@
 *.analytics.digiko.tech
 *.beacon.digima.com
 *.matomo.diginauten.tools
+*.tracking.diginetica.net
+*.tracking-app.diginetica.net
+*.web2web.diginetica.net
 *.matomo.digiserve.at
 *.matomo.digisign.org
 *.matomo.digital-city.solutions
@@ -20208,6 +20267,7 @@
 *.events.prd.api.discomax.com
 *.telegraph.prd.api.discomax.com
 *.launcher.disconetwork.com
+*.track.discope.io
 *.client-metrics.discordapp.net
 *.sgtm.discountlens.ch
 *.analytics.discoverability.co
@@ -20334,6 +20394,7 @@
 *.collector.einstein.dna.fi
 *.analytics.dna.fi
 *.sst.dna-next.nl
+*.event-collector.prod.dnaaws.net
 *.exponea-api.dnb.com
 *.ads.dnevnik.hr
 *.analytics.dnews.gr
@@ -20352,6 +20413,9 @@
 *.crash.rnote.com.eo.dnse0.com
 *.vhs.wwstat.com.eo.dnse0.com
 *.zhihu-web-analytics.zhihu.com.eo.dnse0.com
+*.event.salewisely.com.eo.dnse1.com
+*.event.vmoscloud.com.eo.dnse1.com
+*.event.vsphone.com.eo.dnse1.com
 *.metrics-picture.dreport.meituan.net.eo.dnse1.com
 *.analytics.amarea.cn.eo.dnse2.com
 *.tracking.ksztone.com.eo.dnse2.com
@@ -20375,6 +20439,7 @@
 *.7zip.top.pages.dnsoe4.com
 *.autohotkey.top.pages.dnsoe4.com
 *.autohotkey.top.pages.dnsoe5.com
+*.pdns.dnspod.cn
 *.v1-feed-ad.ap4r.com.cdn.dnsv1.com
 *.ads.games.laohu.com.cdn.dnsv1.com
 *.beacon.cdn.qq.com.cdn.dnsv1.com
@@ -20738,6 +20803,7 @@
 *.log.dramablite.com
 *.log.dramaboxdb.com
 *.metrics.dramaboxdb.com
+*.event.dramacove.live
 *.logger.dramapage.com
 *.logger.dramastack.video
 *.sst.drankdozijn.de
@@ -20776,6 +20842,7 @@
 *.rybbit.dricle.be
 *.sst.drieklomp.nl
 *.analytics.driesvannoten.com
+*.events.driffle.com
 *.gtm.driffle.com
 *.api.drift.com
 *.mixpanel.drift.co
@@ -21158,6 +21225,7 @@
 *.s3-ca-crosspromo.easybrain.com
 *.s3-ca-liveops.easybrain.com
 *.s3-playable-ads.easybrain.com
+*.event-tracking-api.easycash.id
 *.sentry.easycash.id
 *.out.easycounter.com
 *.trk-lb3.easydmp.net
@@ -21298,6 +21366,7 @@
 *.sst.ecomare.nl
 *.data.ecomdata.de
 *.matomo.ecomento.de
+*.events.ecomid.com
 *.crossadsapi.ecomobileapp.com
 *.pixel.ecomposer.app
 *.sst.ecomreal.com
@@ -21354,6 +21423,7 @@
 *.sst.direct-labs.lc.chat.edgekey.net
 *.advertising-cdn.dpgmedia.cloud.edgekey.net
 *.dpgdsp-adv.dpgmedia.cloud.edgekey.net
+*.s2.adform.net.cn-v1.edgekey.net
 *.matomo.4life.com.edgekey.net
 *.featureflags-api.aa.com.edgekey.net
 *.elsp-digitalproduct-analytics.abb.com.edgekey.net
@@ -21400,6 +21470,7 @@
 *.cognos-analytic-v12-0.desjardins.com.edgekey.net
 *.beacons.digital.disneyadvertising.com.edgekey.net
 *.analytics.disneyinternational.com.edgekey.net
+*.edgetrksvc.ebay.com.edgekey.net
 *.pulsar.ebay.com.edgekey.net
 *.s325135053.sc.en25.com.edgekey.net
 *.analytics.etoro.com.edgekey.net
@@ -21630,8 +21701,10 @@
 *.telemetry-config.playstation.com.edgesuite.net
 *.sentry24.practo.com.edgesuite.net
 *.apps.smartadserver.com.edgesuite.net
+*.cdn1.smartadserver.com.edgesuite.net
 *.csync.smartadserver.com.edgesuite.net
 *.csync-global.smartadserver.com.edgesuite.net
+*.tagmanager.smartadserver.com.edgesuite.net
 *.ad-cdn.technoratimedia.com.edgesuite.net
 *.analytics.us.tiktok.com.edgesuite.net
 *.analytics-exp.us.tiktok.com.edgesuite.net
@@ -23252,6 +23325,7 @@
 *.sentry.etrack1.dev
 *.mb.etrackingserver.de
 *.metrics.etrailer.com
+*.tracking.etrias.nl
 *.analytics.etrusco.com
 *.crashes.ets2mp.com
 *.plausible.etstack.app
@@ -23341,6 +23415,7 @@
 *.sst.online.eurospin.com
 *.analytics.eurostep.it
 *.matomo.eurotransport.de
+*.events.eurovaistine.lt
 *.sentry.eurovaistine.lt
 *.sgtm.eurowag.com
 *.adserver.euroweeklynews.com
@@ -23658,6 +23733,7 @@
 *.analytics.fahrzeug-codierung.de
 *.umami.faht.media
 *.matomo.fair.bi
+*.events.api.faire.com
 *.matomo.fairkom.net
 *.matomo.fairlymade.dev
 *.sgtm.fairmont.com
@@ -23680,6 +23756,7 @@
 *.sgtm.falnic.com
 *.flux.faloo.com
 *.s.faloo.com
+*.tracker.falter.at
 *.tracking.falukuriren.se
 *.analytics.familar.fi
 *.matomo.famileo.com
@@ -24002,6 +24079,7 @@
 *.analytics.fichtelapp.de
 *.analytics.fiddl.art
 *.clix.fidelity.com
+*.sv.fidelity.com
 *.sentry.fidibo.net
 *.analytics.fiege.com
 *.matomo.field-digital.de
@@ -24475,6 +24553,7 @@
 *.matomo.flixcdn.space
 *.stats.flixcloud.cc
 *.umami.flixera.co
+*.events.flizpay.de
 *.px.flncy.net
 *.ad.flo.financial
 *.matomo.floa.com
@@ -24510,9 +24589,11 @@
 *.analytics.flowwow.com
 *.sentry.flowwow.com
 *.adserver.flowzz.com
+*.tracking.flowzz.com
 *.analytics.floydhamilton.tech
 *.matomo1.flozz.net
 *.collector.flrn.st
+*.stats.flth.de
 *.mobileanalytics.fltplan.com
 *.pulse.ftools.fluege.de
 *.cdn.fluentos.com
@@ -24584,6 +24665,7 @@
 *.sp.focus.de
 *.sgtm.focusgarden.pl
 *.b.focusplus.de
+*.events.focustown.app
 *.traffic.focuusing.com
 *.tracking.foerdernundwohnen.de
 *.stat-ext.foi.se
@@ -24737,6 +24819,7 @@
 *.analytics.fotofabriek.nl
 *.cp.fotogramas.es
 *.analytics.fotopodcast.de
+*.datasink-sa.fotor.com
 *.ads.fotosidan.se
 *.apm.eu-west-1.aws.found.io
 *.apm.us-east-1.aws.found.io
@@ -24758,6 +24841,7 @@
 *.blue.fox59.com
 *.blue.fox8.com
 *.sgtm.foxdealer.com
+*.tracking.foxecom.app
 *.123p.foxesofleicester.com
 *.sentry.foxford.ru
 *.logger.foxitcloud.com
@@ -25308,6 +25392,7 @@
 *.40hardcore.galleryprogram.com
 *.matomo.galliera.it
 *.log.gallup.is
+*.track.data.gamania.com
 *.api-analytics.gamatrah.shop
 *.analytic.gambulls.com
 *.sgtm.game.es
@@ -25710,6 +25795,7 @@
 *.ads.genius.app
 *.librato-collector.genius.com
 *.metrics.genius.com
+*.event.fanhub.geniussports.com
 *.tag.fanhub.geniussports.com
 *.ads.genloc.network
 *.ads.genoads.com
@@ -26058,6 +26144,7 @@
 *.analytics.glassdoor.com
 *.analytics.glassesshop.com
 *.sgtm.glassesshop.com
+*.d.promo.glassesusa.com
 *.gtm.glassesusa.com
 *.analytics.glasshome.app
 *.plausible.glate.ch
@@ -26110,6 +26197,7 @@
 *.trackid.globoid.globo.com
 *.track.horizonaws.globo.com
 *.stats.video.globo.com
+*.a.globo.io
 *.ads.globo.com
 *.ads-library.globo.com
 *.horizon.globo.com
@@ -26488,6 +26576,8 @@
 *.webbplatsanalys.goteborg.se
 *.matomo.goteborgco.se
 *.sst.gotickets.com
+*.logging1.live.corecollab.ucc-prod.eva.goto.com
+*.logging-prod.ucc.goto.com
 *.sgtm.gotogate.com
 *.kad.gotokeep.com
 *.analytics-v2.gotolstoy.com
@@ -26700,7 +26790,6 @@
 *.ad.graphikon.com
 *.otel.graphisoft.com
 *.sst.graphisoft.com
-*.stats.graphylabs.com
 *.sgtm.gratis.com
 *.analytics.gratis-spruch.de
 *.geo.grattis.ru
@@ -27098,6 +27187,7 @@
 *.gtm.ground.news
 *.analytics.groundtruth-data.com
 *.id.group-ib.com
+*.events.rscomponents.groupbycloud.com
 *.tracking.groupe-atlantic.com
 *.stat-plausible.groupe-audeo.com
 *.tracking.groupe-ldlc.com
@@ -27504,6 +27594,7 @@
 *.tech-sentry.harpersbazaar.de
 *.www-sst.harpersbazaar.com
 *.metrics.harryanddavid.com
+*.svopn.harryanddavid.com
 *.analytics.harshalranjhani.in
 *.analytics.hartfordhealthcare.org
 *.analytics.hartkorn-gewuerze.de
@@ -28218,6 +28309,7 @@
 *.log.hiapkdownload.com
 *.sgtm.hiatt-hardware.com
 *.sst.hiberworld.com
+*.api.pf.hibid.com
 *.reports.hibu.com
 *.connect-dre.hispace.hicloud.com
 *.adx-dra.op.hicloud.com
@@ -28298,6 +28390,7 @@
 *.analytics.hiiker.com
 *.collect-sa.hik-partner.com
 *.collect-us.hik-partner.com
+*.web-monitor.hikcentralconnect.com
 *.apps.hiko.software
 *.matomo.hikoki-powertools.eu
 *.ad.dl.hildesheimer-allgemeine.de
@@ -28331,6 +28424,7 @@
 *.plausible.hiomx.com
 *.product-analytics.hioscar.com
 *.analytics.hiphop.de
+*.event-collector.hipicon.com
 *.sst.hippebeebjes.nl
 *.stats.hippocampe.studio
 *.ads.hippokranet.com
@@ -28480,6 +28574,7 @@
 *.analytics.hogapage.de
 *.statistik.hohenschwangau.de
 *.posthog.prod.hoichoi.dev
+*.d.emails.hoka.com
 *.e.emails.hoka.com
 *.se.emails.hoka.com
 *.ads.hokej-shop.sk
@@ -29182,6 +29277,7 @@
 *.sentry.vdr.ideals.tools
 *.cookiebar.ideasoft.dev
 *.analytics.ideasolutions.it
+*.stat.ideasthings.com
 *.chuv-matomo.ideative.host
 *.sentry2.ideawisegroup.com
 *.analytics.ideaxdigital.com
@@ -29253,6 +29349,7 @@
 *.tracking.iform.nu
 *.analytics.ifortuna.cz
 *.analytics.ifortuna.sk
+*.api.ifriend.ai
 *.events.ifunny.co
 *.logs.ifunny.co
 *.prebid-cache-k8s.ifunny.co
@@ -29288,6 +29385,7 @@
 *.analytics.inferno.iheart.com
 *.leads.radioedit.iheart.com
 *.smy.iheart.com
+*.tjs.iheartjane.com
 *.user-events.iheartjane.com
 *.gtm-metrics.iherb.com
 *.logx-experimentation.iherb.com
@@ -29337,6 +29435,7 @@
 *.umami.ikxin.com
 *.analytics.ikyu.com
 *.sol.ikz-online.de
+*.events.prod.il.fi
 *.events.il.fi
 *.ad.prod.ilcdn.fi
 *.ad-cf.prod.ilcdn.fi
@@ -29566,6 +29665,7 @@
 *.sher.index.hu
 *.analytics.indexmasterclass.com
 *.adc.indextops.com
+*.track.indiamart.com
 *.sentry.indian-tv.cz
 *.123p.indianafeverreport.com
 *.ua.indianexpress.com
@@ -29773,6 +29873,7 @@
 *.analytics.inngest.com
 *.analytics-cdn.inngest.com
 *.deals.innocode.no
+*.faro.innogames.de
 *.sentry-prod.innogames.de
 *.sgtm.innogy.cz
 *.analytics.innologica.com
@@ -30169,6 +30270,20 @@
 *.otel-collector.island.io
 *.otel-collector-eu-central-1.island.io
 *.stats.ismyswitchpatched.com
+*.f-p-useast2a.isnssdk.com
+*.h5.isnssdk.com
+*.hotapi-va.isnssdk.com
+*.i.isnssdk.com
+*.i16-tb.isnssdk.com
+*.ichannel.isnssdk.com
+*.log.isnssdk.com
+*.log-mva.isnssdk.com
+*.mon.isnssdk.com
+*.pangolin16.isnssdk.com
+*.share-sg.isnssdk.com
+*.tnc16-alisg.isnssdk.com
+*.tnc16-useast1a.isnssdk.com
+*.tnc31-normal-alisg.isnssdk.com
 *.statistics.iso-ev.de
 *.matomo.iso-gruppe.com
 *.matomo.isof.se
@@ -30830,6 +30945,7 @@
 *.watchmovies.just4umedia.com
 *.cat.justanswer.com
 *.log.justanswer.com
+*.sima.justanswer.com
 *.trk.justanswer.com
 *.va.justanswer.com
 *.123p.justblogbaby.com
@@ -30912,6 +31028,7 @@
 *.analytics.kabocom.com
 *.data-c030428347.kachelmannwetter.com
 *.data-c031428347.kachelmannwetter.com
+*.bundles-stats.kachingappz.app
 *.sentry.kadince.com
 *.stats.kado.de
 *.matomo.kadocom.com
@@ -31084,6 +31201,7 @@
 *.tpr-analytics-tzt6hs5.katespade.jp
 *.tpr-ss-analytics-de.katespade.de
 *.tpr-ss-analytics-na.katespade.com
+*.d.mk.emna.katespadeoutlet.com
 *.se.mk.emna.katespadeoutlet.com
 *.tpr-ss-analytics-na.katespadeoutlet.com
 *.statistik.kath-akademie-bayern.de
@@ -31352,6 +31470,7 @@
 *.ad4989.xcache.kinxcdn.com
 *.ads.kinxxx.com
 *.plausible.kinzig.news
+*.stats.kioskoymas.com
 *.analytics.kiosksatellite.com
 *.kv-analytics.kiotviet.vn
 *.sst.kipcaravans.nl
@@ -31642,6 +31761,7 @@
 *.tracking.kpwebben.se
 *.borg-live.kr3m.com
 *.tracking-live.kr3m.com
+*.tracking-qa.kr3m.com
 *.analytics.krackeddesignz.com
 *.ssgtm.krackonline.com
 *.statistik.kraemer-it.de
@@ -31879,6 +31999,7 @@
 *.sentry.grtcloud.net.w.kunluncan.com
 *.log.accessflux.com.w.kunlungr.com
 *.analytics.yicai.com.w.kunlungr.com
+*.track.yuanball.com.w.kunlungr.com
 *.ad.foxitreader.cn.w.kunlunle.com
 *.analytics.kunruch.com
 *.stats.kunstderunvernunft.de
@@ -32003,6 +32124,7 @@
 *.t.la-croix.com
 *.s.la-spa.fr
 *.analytics.la-z-boy.com
+*.data.patient.pendo.cws.labcorp.com
 *.image.labcorpmessage.com
 *.api-metrics.labdigmonitoring.com
 *.analytics.labeldoo.net
@@ -32259,6 +32381,7 @@
 *.aff-policy.lbesecapi.com
 *.aff-report.lbesecapi.com
 *.psi.lbesecapi.com
+*.event-tracking.lbkrs.com
 *.analytics.lbry.com
 *.analytics.lbsd.at
 *.p.lbserver.xyz
@@ -32360,6 +32483,7 @@
 *.matomo.leem.org
 *.analytics.leemediagroup.com
 *.sgtm.leetdesk.com
+*.tracking-api.i-prod.leetify.com
 *.hog.leetify.com
 *.mod.leftnewsex.com
 *.ski.leftnewsex.com
@@ -32448,6 +32572,7 @@
 *.sdk-services.uds.lenovo.com
 *.a.lenovo.com
 *.click.lenovo.com
+*.idresolve.lenovo.com
 *.chifsr.lenovomm.com
 *.fsr.lenovomm.com
 *.lds.lenovomm.com
@@ -32474,7 +32599,6 @@
 *.myanalytics-nrc-prod.apps.nrc.lepida.it
 *.analytics.lepida.it
 *.cmp.lepoint.fr
-*.sst.lepona.de
 *.gtm.lercio.it
 *.sst.lernstudio-barbarossa.de
 *.matomo.lernstuebchen-grundschule.de
@@ -32654,6 +32778,7 @@
 *.tag.lifmo.ai
 *.analytics.lifuji.com
 *.crm-campaign-prod.liga.net
+*.crm-tracker-prod.liga.net
 *.ads.ligazakon.net
 *.analytics.lightball.de
 *.telemetry.lightburnsoftware.com
@@ -32856,6 +32981,7 @@
 *.errors.liv.tv
 *.telemetry.liv.tv
 *.agps.location.live.net
+*.tracerequest.designerapp.officeapps.live.com
 *.cac-visio-telemetry.officeapps.live.com
 *.euc-excel-telemetry.officeapps.live.com
 *.euc-powerpoint-telemetry.officeapps.live.com
@@ -32947,6 +33073,7 @@
 *.ads.livetv934.me
 *.ads.livetv949.me
 *.ad-api.livewfcast.com
+*.stats.livezhat.com
 *.stats.livingactive.de
 *.statistik.livingdata.de
 *.sst.livinity.com
@@ -33123,6 +33250,7 @@
 *.trading-area.lotmentcapital-v3.com
 *.metrics.lotos-pharma.com
 *.analytics.lottiefiles.com
+*.events.lottiefiles.com
 *.sst.lotto.com
 *.data.lotto24.de
 *.sgtm.lottomatica.it
@@ -33210,6 +33338,7 @@
 *.analytics.lucaswillems.com
 *.analytics.lucasys.com
 *.sst.lucca.fr
+*.track-api.lucensoftware.com
 *.analytics.lucid.app
 *.meta.lucida.su
 *.analytics.lucide.dev
@@ -33432,6 +33561,7 @@
 *.ad.mackolikfeeds.com
 *.analytics.macle.com
 *.sentry.maclear.dev
+*.stats.macmaniacs.at
 *.e488.macombdaily.com
 *.pub.macommune.info
 *.analytics.maconline.de
@@ -33802,6 +33932,9 @@
 *.tracking.masterclass.com
 *.ads1.masters.bg
 *.matomo.mat-ostrowwlkp.pl
+*.track.matas.dk
+*.track.matas.no
+*.track.matas.se
 *.metrics.matchingstory.net
 *.sst.matchis.nl
 *.matomo.matchpanda.org
@@ -33939,6 +34072,7 @@
 *.sentry-newmy.mci.ir
 *.matomo.mckinneycompetitions.com
 *.app-metrics.mcmakler.de
+*.www2.mcmaster.com
 *.analytics.mcms.online
 *.matomo.mcmus.com
 *.cdn.mcnn.pl
@@ -34011,6 +34145,7 @@
 *.digital-cloud-us-main.medallia.com
 *.rum-gateway.medallia.com
 *.data.pendo.medalogix.com
+*.gtm.medbridge.com
 *.ads.medcanonestop.com
 *.analytics.medcram.de
 *.logs.medevio.cz
@@ -34155,6 +34290,7 @@
 *.sentry-relay.mehrwerk.de
 *.metrics.mehrwert.de
 *.analytics.meiertobler.ch
+*.track.meikai.ai
 *.telemetry.meilisearch.com
 *.api.meilleur-artisan.com
 *.matomo.meilon.de
@@ -34383,6 +34519,7 @@
 *.sst.metro.it
 *.cps-sentry.metro-markets.org
 *.analytics.metrobyt-mobile.com
+*.martech.metrobyt-mobile.com
 *.edge.metroleads.com
 *.stats.lb.metrological.com
 *.digitaldat.metromadrid.es
@@ -34735,6 +34872,7 @@
 *.ad.minigameltd.com
 *.ta-report.minigameltd.com
 *.analytics.minirodini.com
+*.tracking.marketing.news.miniso.com
 *.tracking.minitool.com
 *.analytics.minkenberg.de
 *.matomo.mino-living.de
@@ -35435,6 +35573,7 @@
 *.a.mts.ru
 *.dsp.mts.ru
 *.obs.mts.ru
+*.pn.mts.ru
 *.rtb.mts.ru
 *.vma.mts.ru
 *.mixpanel.mts-link.ru
@@ -35540,6 +35679,7 @@
 *.matomo.mv-sachsen-anhalt.de
 *.piwik.mvgm.de
 *.sentry.web-prod.yc.mvideo.ru
+*.log-stream.mvideo.ru
 *.analytics.mvv.de
 *.auswertung.mvv-muenchen.de
 *.analytics.mvz-mag.de
@@ -35609,6 +35749,7 @@
 *.sentry-new.public.mybestpro.com
 *.hit.mybestpro.com
 *.collector-prod.myboardservices.com
+*.d.crdlmkt.mybobs.com
 *.sgtm.mybobs.com
 *.analytics.prod.mybuddy.ai
 *.sgtm.mycall.no
@@ -36205,6 +36346,7 @@
 *.wlp-cardservices.edge.nc0.co
 *.wyndham.edge.nc0.co
 *.t.nc0.co
+*.lightning.ncaa.com
 *.h353.ncadvertiser.com
 *.widgetsapi.ncls1.com
 *.analytics.nclscy.de
@@ -36442,6 +36584,7 @@
 *.beaconimages-prod.dradis.netflix.com
 *.customerevents.dradis.netflix.com
 *.ichnaea.dradis.netflix.com
+*.ichnaea-web.dradis.netflix.com
 *.logs.dradis.netflix.com
 *.analytics.jobs.netflix.net
 *.ads.netflix.com
@@ -36682,6 +36825,7 @@
 *.analytics.nextstepmedia.gr
 *.analytics.nextt.it
 *.analytics.nextweb.gr
+*.pw.nexusmods.com
 *.data.nexxt.com
 *.matomo.nexxtmobile.de
 *.ss.neye.dk
@@ -37432,6 +37576,7 @@
 *.ads-reporting.css.olx.io
 *.analytics.olx.ba
 *.baxter.olx.org
+*.tracking.olx.in
 *.tracking.olx-st.com
 *.laquesis.data.olxcdn.com
 *.ninja.data.olxcdn.com
@@ -39145,6 +39290,7 @@
 *.stat.op.hu
 *.tracking.op.se
 *.tags.op-palvelut.fi
+*.tracking.gateway.opayweb.com
 *.analytics.opcoep.fr
 *.tagger.opecloud.com
 *.tagger-scmp.opecloud.com
@@ -39242,7 +39388,6 @@
 *.log.thumbnails.opera.com
 *.adx.opera.com
 *.af.opera.com
-*.ams-af.opera.com
 *.crashstats-collector.opera.com
 *.crashstats-collector-2.opera.com
 *.oa.opera.com
@@ -39895,6 +40040,7 @@
 *.sst.oscaro.com
 *.sst.oscaro.es
 *.analytics.oscloud.cz
+*.trk.osdrtb.net
 *.metric.osfm.org
 *.analytics.oshaeducatoncenter.com
 *.matomo.osiedleskanda.pl
@@ -39933,6 +40079,7 @@
 *.matomo.otopomorze.pl
 *.matomo.ototapicer.pl
 *.123p.otowns11.com
+*.events.otpless.tech
 *.stats.otrs.com
 *.t002.ottcn.com
 *.otel.otter.ai
@@ -39984,6 +40131,7 @@
 *.metrics-capacitor.outsystems.com
 *.envoy-hl.envoy-csync.core-002-ew4.ov1o.com
 *.tracker.oval.id
+*.tracker.us.forvismazars.ovalix.ai
 *.hustoon.over-blog.com
 *.a5.overclockers.ua
 *.ads.overclockzone.com
@@ -40489,6 +40637,7 @@
 *.rvv.pdnegocios.cl
 *.rvv3.pdnegocios.cl
 *.analytics.auth2.pdq.com
+*.checkout-clarity-events.pdqprod.link
 *.web-pixel-ingestor.pdqprod.link
 *.cdn.pdst.fm
 *.ping.pdst.fm
@@ -40523,6 +40672,7 @@
 *.track.peavoidud.com
 *.sentry.pecom.ru
 *.ad.pecsinapilap.hu
+*.events.pedir.delivery
 *.matomo.pedrodomy.pl
 *.sst.peech.dk
 *.analytics.peek.us
@@ -40774,6 +40924,7 @@
 *.phenomtrackapi-ir.phenompeople.com
 *.beacon-webvitals-cdn.phenompro.com
 *.sentry.phgtlsm.com
+*.api.phia.com
 *.analytics.phidel.dev
 *.ads.philaseiten.de
 *.gtm.philippka.de
@@ -41268,6 +41419,8 @@
 *.analytics.polizei-bw.de
 *.analytics.poll.graphics
 *.tr7593.pollin.de
+*.events.pollo.ai
+*.pollo-log.pollo.ai
 *.tags.pollo.ai
 *.rybbit.pollorebozado.com
 *.plausible.pollunit.com
@@ -42478,6 +42631,7 @@
 *.a6-remad.qm989.com
 *.logger.qmai.cn
 *.plausible.qmcapp.com
+*.event.qnap.com
 *.sstrk.qobuz.com
 *.b2s.qonto.com
 *.sgmt-cdn.qonto.com
@@ -43103,6 +43257,7 @@
 *.t.raptorsmartadvisor.com
 *.123p.raptorsrapture.com
 *.i.rarecarat.com
+*.tracking.rarecarat.com
 *.sst.rasenkante24.de
 *.matomo.rash.al
 *.tracking.rasierteladies.de
@@ -43365,6 +43520,7 @@
 *.umami.reedu.de
 *.analytics.reef.com
 *.secureupdate.reefong.com
+*.collector.production.reelevant.io
 *.collector.reelevant.com
 *.scripts-repo.reelevant.com
 *.umami.reelix.ac
@@ -43378,6 +43534,7 @@
 *.track.refinetix.com
 *.bmrg.reflected.net
 *.telemetry.refluenced.com
+*.tr.refly.org
 *.sys.refocus.ru
 *.sst.reformhaus.de
 *.tracker.refresher.sk
@@ -43470,6 +43627,7 @@
 *.metrics.rejeanne-underwear.com
 *.sst.rejsesiden.dk
 *.ad.rejuvacare.com
+*.svopn.rejuvenation.com
 *.analytics.rekaz.io
 *.ads.rekini.lv
 *.ad.reklm.com
@@ -43605,6 +43763,7 @@
 *.metrics.resound.com
 *.analytics-2das42.respark.dev
 *.tracking.adv.ipf.respawn.fr
+*.tracker.respekt.cz
 *.umami.responsively.app
 *.umami.restaurant-ritter.com
 *.analytics.restaurantblackangus.com
@@ -43656,6 +43815,7 @@
 *.analytics.revidia.com
 *.sst.revieve.com
 *.123p.reviewingthebrew.com
+*.media.reviewjournal.com
 *.replay.reviews.io
 *.widget.reviews.io
 *.analytics.reviewwatch.app
@@ -43714,6 +43874,7 @@
 *.sst.rh-koeln.de
 *.matomo.rhein-main-universitaeten.de
 *.serverside.rhein-zeitung.de
+*.tagman.rheinenergie.com
 *.matomo.rheinhessen-urlaub.de
 *.matomo.rheinischepostmediengruppe.de
 *.adserver.rheinpfalz.de
@@ -43983,6 +44144,7 @@
 *.rsmappapi-cdp.rossmann.net
 *.synerise.rossmann.pl
 *.usercentrics-analytics.rossmann.net
+*.api-pharma-tracking.rossmann-apo.de
 *.ad.rosszlanyok.hu
 *.stats.rotaract.de
 *.matomo.polaris.rotary.ch
@@ -44806,6 +44968,7 @@
 *.server-side-tagging-760112602971.us-east1.run.app
 *.sgtm-production-server-846326749004.us-east1.run.app
 *.webanalytics-listener-685646918301.us-east1.run.app
+*.ad-tracker-777690811792.us-east4.run.app
 *.server-side-tagging-421606215210.us-west1.run.app
 *.server-side-tagging-941346829819.us-west1.run.app
 *.error.runalyze.com
@@ -44855,6 +45018,7 @@
 *.errors.rw.rw
 *.analytics.asta.rwth-aachen.de
 *.analytics.rwu.de
+*.sonar.ryanair.com
 *.lcloud-verifybillinginformation.ryhta.com
 *.pallotyni.ryn.pl
 *.sst.ryobitools.eu
@@ -44982,6 +45146,7 @@
 *.sst.salling.dk
 *.data.sallybeauty.com
 *.c.salon24.pl
+*.tracking.salontopper.nl
 *.wbv-fis-matomo-hetzner1.saltation.de
 *.analytics.saltro.nl
 *.analytic.saludyriesgos.com
@@ -45001,6 +45166,7 @@
 *.usersync.samplicio.us
 *.u625.sampolehti.fi
 *.config.samqaicongen.com
+*.event-collector.samsara.com
 *.advertising.samsclub.com
 *.beacon.samsclub.com
 *.dapglass.samsclub.com
@@ -45139,6 +45305,7 @@
 *.er.sanoma-sndp.fi
 *.adimages.sanomawsoy.fi
 *.adserver.sanomawsoy.fi
+*.dc.sanook.com
 *.analytics.santa-secret.ru
 *.u654.santacruzsentinel.com
 *.analytics.santearmees.fr
@@ -45307,6 +45474,7 @@
 *.piwik.schaper-software.de
 *.matomo.scharsich.dev
 *.matomo.schaubuehne.com
+*.opt-events.scheels.com
 *.servertagmanager.scheppach.com
 *.ads.inventory.schibsted.io
 *.cogwheel.inventory.schibsted.io
@@ -45529,6 +45697,7 @@
 *.smetrics.seat-italia.it
 *.datadome.seatgeek.com
 *.mp.seatgeek.com
+*.tracker.seatgeek.com
 *.tracking.seatgeek.com
 *.matomo.seatti.co
 *.matomo.prod.seatti-internal.co
@@ -45664,6 +45833,7 @@
 *.stats.app.senecalearning.com
 *.sgtm.senevita.ch
 *.ad.senior.pl
+*.tracking.seniorenvoordeelkaart.be
 *.banners.seniorfriendfinder.com
 *.geobanner.seniorfriendfinder.com
 *.sst.seniorlife.fi
@@ -45792,6 +45962,7 @@
 *.c.sf-syn.com
 *.log.sfanytime.com
 *.q777.sfchronicle.com
+*.cuspanel.sfd.pl
 *.track.sfdermato.org
 *.matomo.sferaemocji.pl
 *.analytics.sferaufficio.com
@@ -45926,6 +46097,9 @@
 *.wasp.sheego.de
 *.rainbow.sheepesports.com
 *.assets.sheetmusicplus.com
+*.tracking-us.news.edmmarket.shein.com
+*.tracking-us.news.emailmarket.shein.com
+*.tracking.news.market.shein.com
 *.analytics.shein.com
 *.count.shein.com
 *.zpnv.shein.com
@@ -45956,6 +46130,7 @@
 *.plausible.shiidotech.com
 *.track.shiksha.com
 *.reklama.shinden.eu
+*.events.shine.com
 *.matomo.zaob.shinestory.pl
 *.appmon.shinhan.com
 *.nlog.shinhan.com
@@ -46021,6 +46196,7 @@
 *.analytics.shop4trac.com
 *.sgtm.shopaleena.com
 *.tracking.shopback.com
+*.tracking-euw1.shopback.com
 *.sst.shopcarelli.com
 *.tracking.shopcider.com
 *.trustbadge.shopclimb.com
@@ -46084,6 +46260,7 @@
 *.sentry-relay.shopline.io
 *.event.us1.shoplive.cloud
 *.event.shoplive.cloud
+*.event.shopliveapi.com
 *.data.shopmonkey.io
 *.notification-analytics-api.shopney.co
 *.analytics.shoppertrak.com
@@ -46111,6 +46288,7 @@
 *.columbus.shortest-route.com
 *.cook.shortest-route.com
 *.analytics.shorthand.com
+*.event.shorttv.live
 *.ad-mxq.shortv.net
 *.shotss.shotgun.live
 *.tel.shottr.cc
@@ -46570,6 +46748,7 @@
 *.stats0.small.pl
 *.sentry.infra.smallable.com
 *.matomo.smallbig.pl
+*.platform-tracking.smallcase.com
 *.sentry-ecosystem.smallcase.com
 *.analytics.smallpdf.com
 *.sst.smallpdf.com
@@ -46636,6 +46815,7 @@
 *.sentry.srv.smdm.at
 *.beam.remp.sme.sk
 *.tracker.remp.sme.sk
+*.track.sme.it
 *.monitor.smedata.sk
 *.app-logger-new.smeetz.com
 *.sentry.smena.space
@@ -46671,6 +46851,7 @@
 *.analytics.smsfast.io
 *.tracking.smt.se
 *.v.smtcdns.net
+*.track.smtpeter.com
 *.track.smtpmessage.com
 *.stats-new.smugmug.com
 *.analytics-api.smzdm.com
@@ -46993,6 +47174,7 @@
 *.sst.sos-ricambi.it
 *.sst.sos-zubehoer.de
 *.cache.soso.com
+*.events.sostrenegrene.com
 *.mp.sostrenegrene.com
 *.ads.soul.media
 *.analytics.soul.media
@@ -48258,6 +48440,7 @@
 *.telemetry.tableausoftware.com
 *.umami-next.post.tablecheck.com
 *.analytics.tableforge.gg
+*.events.tableplus.com
 *.analytics.tablesoccer.org
 *.st.taburetka.ua
 *.analytics.tabxpert.com
@@ -48477,6 +48660,7 @@
 *.evs.sgp.taskrabbit.com
 *.matomo.tasmanic.pro
 *.analytics.tasnimmedia.com
+*.trk-amc.tason.com
 *.gtmss.tassimo.com
 *.analytics.tasteezy.net
 *.sst.tastingcollection.com
@@ -48600,6 +48784,7 @@
 *.st.teamshirts.de
 *.sgtm.teamsystem.com
 *.errors.teamtailor.com
+*.events.teamunwind.com
 *.events.teamviewer.com
 *.ping.teamviewer.com
 *.sentry.teamviewer.com
@@ -48762,6 +48947,7 @@
 *.sst.telemach.me
 *.analytics.aem-modules-prod.awsprod.external.telenet.be
 *.analytics.teleon.tv
+*.metis.teleparty.com
 *.sentry.telepasskmaster.com
 *.stat.teleport.media
 *.cmp.telerama.fr
@@ -48996,6 +49182,7 @@
 *.matomo.theater-magdeburg.de
 *.matomo.theaterakademie.de
 *.sp.e2.theathletic.com
+*.data-cdn.theatlantic.com
 *.ads.thebangkokinsight.com
 *.sst.thebanker.com
 *.matomo.thebase.com
@@ -49318,6 +49505,7 @@
 *.sst.ticketonline.de
 *.matomo.tickettune.de
 *.s.ticktick.com
+*.tracking-dashboard.api.tickxcore.com
 *.metrics.tide.co
 *.e76d78a-ab4760-db52-652cd4fy-u43jda.tidepull.cc
 *.tracking.tidningenangermanland.se
@@ -49704,6 +49892,7 @@
 *.sst.timemoto.com
 *.offer.timenterprise.it
 *.z216.times-standard.com
+*.tracker.timesa.pl
 *.telemetry.timescale.com
 *.r566.timescall.com
 *.n818.timesherald.com
@@ -49788,6 +49977,7 @@
 *.api-cloudcore-ad-service.prod.tivoservice.com
 *.matomo-abt.tiw.agency
 *.api-event.tix.id
+*.faro.monitoring.tixforgigs.dev
 *.otel.monitoring.tixforgigs.dev
 *.sentry.tixi.bg
 *.pxl-eu.tixityrabovuro.com
@@ -49969,6 +50159,7 @@
 *.subdo.torrentrapid.com
 *.link.torrentwal.com
 *.sentry.torrero.cloud
+*.d.mktg.torrid.com
 *.e.mktg.torrid.com
 *.se.mktg.torrid.com
 *.analytics.torrid.com
@@ -50077,6 +50268,7 @@
 *.capi.tr.ee
 *.pixel.traceaiplus.com
 *.engine.traceparts.com
+*.tracker.tracepixels.com
 *.matomo.tracingthepast.org
 *.analytics.trackad.ai
 *.ad.trackedblds.com
@@ -50200,6 +50392,7 @@
 *.inference-location-livenet.trafficmanager.net
 *.ir-tracking.trafficmanager.net
 *.legacywatson.trafficmanager.net
+*.measure-vnd.trafficmanager.net
 *.nextbank-sentry.trafficmanager.net
 *.office-events-data.trafficmanager.net
 *.oms-analytics.trafficmanager.net
@@ -50249,6 +50442,7 @@
 *.analytics.transcribe.org
 *.analytics.transcribewithvibe.com
 *.analytics.transcribeyt.com
+*.tracking.transfera.com
 *.cp.transfermarkt.be
 *.cp.transfermarkt.com
 *.cp.transfermarkt.de
@@ -50295,6 +50489,7 @@
 *.t.travelaudience.com
 *.analytics-api.travelcircus.de
 *.gtm.traveldeal.nl
+*.tracking.traveldeal.nl
 *.analytics.travelessence.nl
 *.statistik.travelinspired.de
 *.analytics.travelklima.de
@@ -50404,6 +50599,7 @@
 *.ads.triptease.io
 *.api.triptease.io
 *.creative-tracker.api.tritondigital.com
+*.yield-op-tracker.api.tritondigital.com
 *.accuradio.tritondigital.com
 *.ads.tritondigital.com
 *.lt110.tritondigital.com
@@ -50839,6 +51035,8 @@
 *.evs.shop.prod.cdp.uaudio.com
 *.track.uaw.org
 *.ad.students.ubc.ca
+*.tracking.ibm.uber.com
+*.tracking.ibt.uber.com
 *.px-ads.uber.com
 *.gtm.uberinternal.com
 *.analytics.uberspace.de
@@ -50944,6 +51142,7 @@
 *.kipmwh3pdc.ufs.sh
 *.sst.ugap.fr
 *.yoda.ugc.fr
+*.d.emails.ugg.com
 *.e.emails.ugg.com
 *.se.emails.ugg.com
 *.sentry.monitoring.ugnas.com
@@ -51660,6 +51859,7 @@
 *.cdpprdus.vans.com
 *.analytics-staging.vansant.be
 *.adserver.vanso.com
+*.eu-log-rcv.vansound.com
 *.sea-log-rcv.vansound.com
 *.analytics.vansprint.de
 *.z269.vantaansanomat.fi
@@ -51938,6 +52138,7 @@
 *.sst.verisure.it
 *.sst.verisure.no
 *.telemetry.veritas.com
+*.events.verizon.com
 *.analytics.verkeerscentrum.be
 *.errors.service.verkkokauppa.com
 *.metrics.service.verkkokauppa.com
@@ -52016,6 +52217,7 @@
 *.matomo.vhug.de
 *.sentry.vhwmcs.net
 *.collector.vhx.tv
+*.tracking.vi.nl
 *.sst.vi-travel.nl
 *.analytics.via-now.com
 *.pricetag.viabill.com
@@ -52030,6 +52232,7 @@
 *.sentry.viajesparati.com
 *.matomo.snverlag.viakom.cloud
 *.matomo.vialink.fr
+*.tracking.vialuxury.com
 *.ads.viamedica.pl
 *.parse.viapplogs.net
 *.advertising.viasat.com
@@ -52291,6 +52494,7 @@
 *.adserver.virginmedia.com
 *.ssgtm.virginmedia.com
 *.sgtm.virginmobile.pl
+*.d.mk.virginvoyages.com
 *.se.mk.virginvoyages.com
 *.ss3.tie.virginvoyages.com
 *.analytics.virginvoyages.com
@@ -52661,6 +52865,7 @@
 *.s-logperf.vnexpress.net
 *.ads.robloxapp.vnggames.com
 *.metrics.robloxapp.vnggames.com
+*.notification-tracking.vnggames.net
 *.sentry.vnggames.com
 *.ads.vnhell.com
 *.tracking.vnncdn.net
@@ -52840,6 +53045,7 @@
 *.sentry.vtvdigital.org
 *.sgtm.vuanem.com
 *.sponsors.vuejs.org
+*.gtm.vueling.com
 *.swetrix-api.vuetifyjs.com
 *.umami.vukajlija.com
 *.sst.vulpesgoods.com
@@ -52995,6 +53201,7 @@
 *.ad1666.wargamer.pl
 *.redir.wargaming.net
 *.sentry.wargaming.net
+*.tenor.wargaming.net
 *.trck.wargaming.net
 *.track.wargaming-aff.com
 *.l630.warkaudenlehti.fi
@@ -53664,6 +53871,7 @@
 *.metrics.weekend.lt
 *.matomo.weekend-mindfulness.pl
 *.metrics.weekendesk.com
+*.tracking.weekendjeweg.nl
 *.sentry.weekly.pl
 *.sst.weerg.com
 *.tag.weezmo.com
@@ -53729,7 +53937,6 @@
 *.stats.cas.welocal.world
 *.ads.welocal.cloud
 *.ads3.welocal.cloud
-*.prod.welocal.cloud
 *.stats.welocal.world
 *.plausible.welsot.com
 *.web-logger.prod.ps.welt.de
@@ -54031,6 +54238,7 @@
 *.analytics.windsor.ai
 *.sst.windsor.de
 *.sentry2.windyapp.co
+*.t.windyapp.co
 *.analytic-integration.wine.care
 *.sgtm.wineandbarrels.com
 *.ads.wineenthusiast.com
@@ -54236,6 +54444,7 @@
 *.analytics.wondrexperience.com
 *.scribe.wongnai.com
 *.analytics.wonsukchoi.com
+*.woolog.wooclap.com
 *.analytics.woodmarttheme.com
 *.blue.woodtv.com
 *.sgtm.woolpower.se
@@ -54592,6 +54801,7 @@
 *.r.wz.de
 *.analytics.wz-it.com
 *.matomo.wzb.eu
+*.pm-track.wzutils.com
 *.ads.x.com
 *.ads-api.x.com
 *.analytics.x.com
@@ -54968,6 +55178,7 @@
 *.adsp.xunlei.com
 *.advertpay-vip-ssl.xunlei.com
 *.api-shoulei-ssl.xunlei.com
+*.etl-xlmc-ssl.xunlei.com
 *.log-vip-ssl.xunlei.com
 *.res-etl-ssl.xunlei.com
 *.sentry.xunlei.com
@@ -55027,12 +55238,10 @@
 *.geo.query.yahoo.com
 *.onepush.query.yahoo.com
 *.xmlp.search.yahoo.com
-*.edge-mcdn.secure.yahoo.com
 *.tivan.video.yahoo.com
 *.360.yahoo.com
 *.3p-geo.yahoo.com
 *.3p-udc.yahoo.com
-*.admanagerplus.yahoo.com
 *.admarketing.yahoo.net
 *.ads.yahoo.com
 *.adserver.yahoo.com
@@ -55225,6 +55434,7 @@
 *.cnt.yeptube.com
 *.track.yes.pl
 *.adgirl.yes24.com
+*.ycstream.yes24.com
 *.metrics.yesim.app
 *.counter.yesky.com
 *.analytics.yesmomentum.de
@@ -55384,6 +55594,7 @@
 *.log.yougameover.com
 *.analytics.yougile.com
 *.server-side.yougov.com
+*.tracker.yougov.com
 *.esearch.youjizz.com
 *.yjo.youjizz.com
 *.amdc.m.youku.com
@@ -55475,6 +55686,7 @@
 *.sentry-dev.ytme.tech
 *.pb.ytmp3tube.com
 *.ss.yuaiahaircare.dk
+*.track.yuanball.com
 *.frog.yuanfudao.com
 *.sentry-next.yuanfudao.com
 *.cnuspider.yuanshen.com
@@ -55553,6 +55765,7 @@
 *.piwik.zagalski.pl
 *.stats.zahnarzt-drseidel.de
 *.sst.zahnheld.de
+*.events.zba-prod.zahs.tv
 *.events.zahs.tv
 *.api.zaius.com
 *.bans.zajenata.bg
@@ -55918,8 +56131,10 @@
 *.apptics.zoho.in
 *.logsapi.zoho.com
 *.logsapi.zoho.eu
+*.logsapi.zoho.in
 *.ma.zoho.com
 *.ma.zoho.eu
+*.marketinghub.zoho.com
 *.marketinghub.zoho.eu
 *.pagesense.zoho.com
 *.pagesense-collect.zoho.com
@@ -58618,6 +58833,7 @@
 *.63ab07717ab2c30001333240.click
 *.63cf61e813.com
 *.63squares.com
+*.63wtvn4rt3.com
 *.64011db6.org
 *.64430aeb03.com
 *.64786087.xyz
@@ -61043,6 +61259,7 @@
 *.adinmo.com
 *.adinplay.com
 *.adinserter.pro
+*.adinsertplatform.com
 *.adinsight.com
 *.adinte.jp
 *.adintelligence.net
@@ -61640,6 +61857,7 @@
 *.ads-goal.com
 *.ads-heads.ru
 *.ads-i2i.jp
+*.ads-lightad.com
 *.ads-links.com
 *.ads-lot.ru
 *.ads-notify.com
@@ -61953,6 +62171,7 @@
 *.adstanding.com
 *.adstarget.net
 *.adstargets.com
+*.adstat.pro
 *.adstate.com
 *.adstattrack.com
 *.adstdg.net
@@ -62388,6 +62607,7 @@
 *.adwdadd.sbs
 *.adwddaw.top
 *.adweave.cc
+*.adweb.gr
 *.adwebdesigns.com
 *.adwebone.com
 *.adwerx.com
@@ -66505,7 +66725,6 @@
 *.aukcja-73956842.cfd
 *.aukcja-741837452.cfd
 *.aukcja-742567421.cfd
-*.aukcja-74526142.cfd
 *.aukcja-78451147.cfd
 *.aukcja-78461384.cfd
 *.aukgiecbioahe.website
@@ -69488,6 +69707,7 @@
 *.bit-ely.com
 *.bit-gpt.app
 *.bit-gpt-app.com
+*.bit-gpt-app.net
 *.bit-indexai.com
 *.bit-iq.co
 *.bit-kingz.fr
@@ -69677,6 +69897,7 @@
 *.bjygagpjabhbt.website
 *.bjzghd.com
 *.bjzm365.com
+*.bk789-login.com
 *.bk8.com
 *.bk8.live
 *.bk8app.net
@@ -69719,7 +69940,6 @@
 *.bkv.com
 *.bkvgymxeiresc.online
 *.bkvoydbakinlq.online
-*.bkyzscpwkzncx.space
 *.bl-1.com
 *.bl230126pb.com
 *.blablacar-suspension.fr
@@ -70758,6 +70978,7 @@
 *.bplay-argentina.com
 *.bplenterprises.com
 *.bpornd.com
+*.bppb.link
 *.bpqdwnklzaklg.site
 *.bpro1.top
 *.bptibdkuxvrxg.space
@@ -71784,6 +72005,7 @@
 *.bvmlt.top
 *.bvnnxhmypzrpbe.com
 *.bvnswoiconvxd.site
+*.bvnxsdf.bond
 *.bvog.com
 *.bvondaruven.shop
 *.bvot9hruq9h2i39gi35h35hk.cfd
@@ -73533,6 +73755,7 @@
 *.cdn-global-mb.com
 *.cdn-global-mst.com
 *.cdn-gw-dv.vip
+*.cdn-library.su
 *.cdn-metric.com
 *.cdn-mst-ru.com
 *.cdn-net.com
@@ -73743,6 +73966,7 @@
 *.centralonline.shop
 *.centralparkebikerentals.com
 *.centralsave.com
+*.centraltag.com
 *.centre-compte.fr
 *.centre-hospitalier-ruffec.fr
 *.centre-hospitalier-saint-louis.fr
@@ -74369,6 +74593,7 @@
 *.china-zhenao.com
 *.china012.com
 *.chinabestex.com
+*.chinabrt.com
 *.chinaciaf.org
 *.chinaplanning.org
 *.chinataiwan.org
@@ -77826,7 +78051,6 @@
 *.creatopy.net
 *.creatorssky.com
 *.creatortraffic.com
-*.creaznf.bond
 *.creceluna.com
 *.crecon.com
 *.credalixy.com
@@ -78475,6 +78699,7 @@
 *.cuohzhwjjwupd.online
 *.cuongtws.xyz
 *.cuonyqkrjmqie.space
+*.cuotanexa-partners.net
 *.cuozzjtmcmcgd.online
 *.cupbearergrowllurch.com
 *.cupcakesandshakes.com
@@ -80472,7 +80697,6 @@
 *.digimedllc.com
 *.digimind.fr
 *.diginear.com
-*.diginetica.net
 *.diginpat.com
 *.digipote.fr
 *.digipulse.online
@@ -81435,6 +81659,7 @@
 *.doratree.com
 *.dorcelcash.com
 *.doregeneracji.pl
+*.doreviankintarro.net
 *.doriahedgingetymons.cyou
 *.dorkexspffjmk.online
 *.dorkland.fr
@@ -83103,7 +83328,6 @@
 *.efbkuemaoscnc.space
 *.efclqcsealqvh.online
 *.efcmdpfbepeba.site
-*.efeamip.top
 *.efecto7.com
 *.efeedbacktrk.com
 *.efendirestaurants.com
@@ -84313,7 +84537,6 @@
 *.ersrhabzobxse.site
 *.erst-group.com
 *.erste-hilfe-poessneck.de
-*.erstzwd.bond
 *.ert3my6gucx3obctb34fui2hf.cfd
 *.ertya.com
 *.ertyu.com
@@ -84884,7 +85107,6 @@
 *.evsembu.com
 *.evvivabet.fr
 *.evvivabet-casino.fr
-*.evxzvrc.bond
 *.evynujgbglxzi.space
 *.evzmbveddp.com
 *.ew0ctzt3vd.com
@@ -85596,7 +85818,6 @@
 *.famwillems.nl
 *.fan-yong.com
 *.fanatics.bet
-*.fanatikbet257.com
 *.fancieswameful.cyou
 *.fancifuidates.com
 *.fanclub.rocks
@@ -86128,6 +86349,7 @@
 *.fepete.ch
 *.fera.review
 *.feraciumus.com
+*.feradonmanilosaki.com
 *.feral-heart.com
 *.feralfop.com
 *.ferank.fr
@@ -86287,7 +86509,6 @@
 *.fh-dxy.com
 *.fh-wgt.com
 *.fhamortgagehelp.com
-*.fhbhwdepmifbv.website
 *.fhbukww9wotn51x51.cyou
 *.fhdsuqjm.com
 *.fhefrnwqsjozv.site
@@ -86862,6 +87083,7 @@
 *.fkzcrofqtjawk.space
 *.fkzovmouhli.com
 *.fl0hg5wlr.com
+*.fl29112.lat
 *.fl7i15bxzr.com
 *.flabileoxyopiawholism.cfd
 *.flackethatress.com
@@ -87512,7 +87734,6 @@
 *.fortunateambiguous.com
 *.fortunatelychastise.com
 *.fortuneclockcasino.fr
-*.fortunegrassrecreate.com
 *.fortunejack-fr.fr
 *.fortunejackpartners.com
 *.fortuneo-contact.fr
@@ -89729,6 +89950,7 @@
 *.getaawp.com
 *.getabetterbrowser.com
 *.getacovidtest.com
+*.getadlib.com
 *.getadmiral.com
 *.getads.co
 *.getads.online
@@ -89964,6 +90186,7 @@
 *.gfigiicejfeeaafiaadh.world
 *.gfiobicsiwurg.space
 *.gfjcmnxyiuugp.site
+*.gfjfgl3cc6.com
 *.gfobrtfibwfaz.space
 *.gfpv.net
 *.gfpxw.com
@@ -91835,6 +92058,7 @@
 *.gs-ad.jp
 *.gsaetcrojmuba.site
 *.gscontxt.net
+*.gsdthkz.bond
 *.gsecondscreen.com
 *.gsfaasgyuskxq.site
 *.gsgjouugzxt.com
@@ -92185,6 +92409,7 @@
 *.gyh1lh20owj.ru
 *.gyh4u2mzcvmij3yg.cfd
 *.gyhzfsekgvrud.online
+*.gylab.com
 *.gylescalma.cyou
 *.gylhoperszqyh.site
 *.gym-base.de
@@ -92483,7 +92708,6 @@
 *.hamamelprincessa.com
 *.hamanalife.rest
 *.hamaraswaraj.in
-*.hamburgerblatt.live
 *.hamburgerblatt.net
 *.hamburgmode.com
 *.hameemislam.com
@@ -97441,7 +97665,6 @@
 *.ismwhoosis.cfd
 *.ismyagiosdiodont.cyou
 *.isn.nl
-*.isnssdk.com
 *.iso100.ru
 *.isoamylhagbuts.com
 *.isobarswhitier.qpon
@@ -99616,7 +99839,6 @@
 *.kapetracking.com
 *.kapiche.com
 *.kapital-one.net
-*.kapital-one.pro
 *.kaplanindex.com
 *.kaplanlawpractice.com
 *.kaporal-stores.fr
@@ -99647,6 +99869,7 @@
 *.karsticsoars.cfd
 *.kartalescortkizlar.com
 *.kartcalques.rest
+*.kartenaboch99.site
 *.kartinki.cz
 *.karupspc.com
 *.kashgawarning.cfd
@@ -100970,6 +101193,7 @@
 *.ks96.vip
 *.ksa8888.com
 *.ksand.com
+*.ksartenaboch67.site
 *.ksceuuupvjpes.space
 *.ksdnewr.com
 *.ksds.jp
@@ -101234,7 +101458,6 @@
 *.kwanti.com
 *.kwanzoo.com
 *.kwbdjazbglump.space
-*.kwbrtpsruanue.site
 *.kwdddymzcebzh.site
 *.kwgjchwfrauim.online
 *.kwgvshdzl.com
@@ -102978,6 +103201,7 @@
 *.livdnkbosjtwv.website
 *.live-draw-hk-tercepat.xyz
 *.live-microsoft.fr
+*.live-microsoft.online
 *.live-stream.eu
 *.live-tv.top
 *.live-website.com
@@ -103781,7 +104005,6 @@
 *.lr-ingest.io
 *.lr-intake.com
 *.lr8znx4rnowrb5owqkq1kmh.cfd
-*.lrabpzlebrgxh.website
 *.lrafahzbolzqk.space
 *.lrahczlcvkioo.online
 *.lraline.com
@@ -104043,6 +104266,7 @@
 *.luckywins-casino.fr
 *.lucrevante.net
 *.lucrinearraign.com
+*.lucronai.net
 *.lucroustoxcatl.com
 *.lucrumvoyaged.com
 *.ludashi.com
@@ -104071,6 +104295,7 @@
 *.luisrivera.com
 *.lukpiot0dz.ru
 *.lukycat.com
+*.luladiffusion.com
 *.luljmaambnzkd.website
 *.lullianweezle.com
 *.lullscomarca.com
@@ -108372,7 +108597,6 @@
 *.napgame24h.com
 *.napierkiaki.qpon
 *.napiujsag.hu
-*.napl.pl
 *.naplau.com
 *.napmfrdfkulkh.site
 *.nappaviduity.cfd
@@ -108433,6 +108657,7 @@
 *.natalesivers.com
 *.nataliawalthphotography.com
 *.natero.com
+*.natexo-programmatic.com
 *.nathanaonnen.shop
 *.national-net.com
 *.nationalcasinolp.com
@@ -108642,6 +108867,7 @@
 *.needtosellmyhousefast.com
 *.needyoudate.com
 *.neekstore.com
+*.nefta.io
 *.nefujrvspmhmo.site
 *.negate.io
 *.negatedebits.com
@@ -108985,6 +109211,7 @@
 *.nextlevel.sl
 *.nextlevelagency.com
 *.nextleveltracking.eu
+*.nextmillennium.com
 *.nextmillennium.io
 *.nextmillmedia.com
 *.nextsale.io
@@ -112301,6 +112528,7 @@
 *.pauuyzkjladqm.space
 *.pav04trk.com
 *.pavanesbedizen.com
+*.paved.com
 *.pavilioncollect.com
 *.pavirobe.run
 *.pavramzdvprsi.online
@@ -112856,6 +113084,7 @@
 *.pharm-store.com
 *.pharmacal.com
 *.pharmacie-centrale-annecy.fr
+*.pharmacie-du-lion-thionville.fr
 *.pharmacie-espacesaintquentin.fr
 *.pharmacie-gare-austerlitz.fr
 *.pharmacie-sterling.fr
@@ -113105,7 +113334,6 @@
 *.pilinedates.qpon
 *.pilinehallingwat.cyou
 *.pilkarskisklep.com
-*.pillar-mintblock.live
 *.pillar-trovera.cloud
 *.pillarmintblock.net
 *.pillarscorbeau.cfd
@@ -114049,6 +114277,7 @@
 *.popunder.net
 *.popunderstar.com
 *.popunderz.com
+*.popunderzone.com
 *.popupboost.com
 *.popupdl.ir
 *.popupdomination.com
@@ -114231,7 +114460,6 @@
 *.powertunnel.org
 *.pows-of-japan.net
 *.powv1deo.cc
-*.powvideo.net
 *.pox23.io
 *.poxedtigress.com
 *.poynt.net
@@ -114577,7 +114805,6 @@
 *.pro-url.com
 *.pro-web.net
 *.proactivationkey.com
-*.proadprovider.net
 *.proadscdn.com
 *.proapoetics.com
 *.proarmyduskingtaenial.cfd
@@ -116400,7 +116627,6 @@
 *.rampidads.com
 *.rampla.org
 *.rampmetrics.com
-*.ramsalt.com
 *.ramtaperla.com
 *.ramu.ru
 *.ramuleupbrim.com
@@ -117021,7 +117247,6 @@
 *.regie-sc.ch
 *.regiofondencia.store
 *.regiofondione.store
-*.regioncreditunions.live
 *.registropersonalbcp.site
 *.registry-clean-up.net
 *.regluespitons.click
@@ -117057,6 +117282,7 @@
 *.reindeersea.com
 *.reinvconge.casa
 *.reinvigorate.net
+*.reisbungslosch95.site
 *.reiseklarheit.de
 *.reishus.de
 *.reismansbakery.com
@@ -118075,6 +118301,7 @@
 *.rohiems.com
 *.rohn-shop.com
 *.roia.biz
+*.roiads.co
 *.roids.top
 *.roihunter.com
 *.roilayensttruish.cyou
@@ -118361,6 +118588,8 @@
 *.rsautorepair.com
 *.rsbrjk4ik.com
 *.rsecahgkyjzas.site
+*.rseibungslosch89.top
+*.rseibungslosch99.xyz
 *.rsepzlidkwtdt.site
 *.rsezsegxpjyps.site
 *.rsfgthx.bond
@@ -118856,7 +119085,6 @@
 *.saclongchamp-solde.fr
 *.saclongchampfr.fr
 *.sacralsbusby.com
-*.sacramentokingstar-supply-chain-inc.shop
 *.sacredphoenix.com
 *.sacsboutique.fr
 *.sacwumsf.com
@@ -119053,7 +119281,6 @@
 *.sancydubai.com
 *.sandales-enfant.fr
 *.sandalon.com
-*.sandbanking.xyz
 *.sandbella.com
 *.sandboxcms.com
 *.sandburceride.com
@@ -119269,7 +119496,6 @@
 *.sc-apps.com
 *.sc-static.net
 *.sc7.com
-*.sc88-live.net
 *.scadelakem.casa
 *.scadnet.com
 *.scagsdamlike.cyou
@@ -119691,7 +119917,6 @@
 *.securifyprotect.com
 *.securifythis.com
 *.securitetotale.fr
-*.security-backoffice.com
 *.security-updater.com
 *.securityannex.net
 *.securitymetrics.com
@@ -119773,6 +119998,7 @@
 *.sehiba.com
 *.sehtjv.com
 *.seifenbrause.de
+*.seikeec.com
 *.seinesanisoyl.cyou
 *.seineslimpsey.cfd
 *.seiningspanged.rest
@@ -119872,7 +120098,6 @@
 *.senaluno.com
 *.senbiaojita.com
 *.send-pulse.com
-*.send-wab-whatsapp.com
 *.sendalswaefu.com
 *.senddroid.com
 *.sendeewhine.cfd
@@ -120093,6 +120318,7 @@
 *.servicedirect.com
 *.servicelaptop.eu
 *.servicemagic.com
+*.serviceo.online
 *.servicepermisdeconduire.fr
 *.servicesadmedia.com
 *.servicetarget.com
@@ -120256,7 +120482,6 @@
 *.sfreetummies.cfd
 *.sfrundamoluengine.click
 *.sfsrch.com
-*.sfuji-office.date
 *.sfumhmojnljka.online
 *.sfwx.me
 *.sfyafvkqzyfaj.online
@@ -121502,6 +121727,7 @@
 *.smelly.cc
 *.smerfowo.pl
 *.smertotmikrotikov.org
+*.smfads.com
 *.smhrkykaujlhe.site
 *.smi.expert
 *.smi24.kz
@@ -127579,6 +127805,7 @@
 *.twinred.com
 *.twinscasino.fr
 *.twinshare.pro
+*.twipla.com
 *.twiqestibfawp.website
 *.twirbit.com
 *.twirkganzie.qpon
@@ -127719,6 +127946,7 @@
 *.u-telcom.net
 *.u-tk.com
 *.u1n.top
+*.u2i5wwueyiwvf1r3owyl.cfd
 *.u2l.ai
 *.u2l.io
 *.u3l.co
@@ -128370,6 +128598,7 @@
 *.unocdplmfnkib.website
 *.unodepurreic.rest
 *.unownedswipes.cyou
+*.unpackshortly.com
 *.unparedananafleecer.cfd
 *.unpbe.com
 *.unpedvitri.casa
@@ -130740,7 +130969,6 @@
 *.wadzexkuhqini.online
 *.waeschicote.cfd
 *.waetrgruopbe.info
-*.wafcmkroqmkwy.space
 *.waffingmythism.cyou
 *.wafmedia6.com
 *.wagatihobble.click
@@ -132304,6 +132532,7 @@
 *.wp-slimstat.com
 *.wp-worthy.de
 *.wp3.xyz
+*.wp3advesting.com
 *.wp3qhtu5.pro
 *.wpad.casa
 *.wpad.software
@@ -134326,7 +134555,6 @@
 *.zsmobi.com
 *.zsthrkv.bond
 *.zsujnaquvmknf.website
-*.zsupplyclothingmall.sbs
 *.zsvwiiqkwzswu.site
 *.zsyoqmtpsguex.website
 *.zt-za.fr
