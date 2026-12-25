@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798183920 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798210020 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 25 Dec 2026 07:32 UTC
-; Version: 2026.1225.0732.45
+; Last modified: 25 Dec 2026 14:47 UTC
+; Version: 2026.1225.1447.58
 ; Syntax: RPZ
-; Number of entries: 18678
+; Number of entries: 18676
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -9095,8 +9095,6 @@ l24.im CNAME .
 *.l24.im CNAME .
 little.im CNAME .
 *.little.im CNAME .
-lnk2.im CNAME .
-*.lnk2.im CNAME .
 luis.im CNAME .
 *.luis.im CNAME .
 moo.im CNAME .
@@ -10711,6 +10709,8 @@ c4x.ir CNAME .
 *.c4x.ir CNAME .
 clikr.ir CNAME .
 *.clikr.ir CNAME .
+cnz.ir CNAME .
+*.cnz.ir CNAME .
 go.ctdrs.ir CNAME .
 *.go.ctdrs.ir CNAME .
 d80.ir CNAME .
@@ -15817,6 +15817,8 @@ titly.pro CNAME .
 *.titly.pro CNAME .
 tnyurl.pro CNAME .
 *.tnyurl.pro CNAME .
+u99.pro CNAME .
+*.u99.pro CNAME .
 url2go.pro CNAME .
 *.url2go.pro CNAME .
 urlbit.pro CNAME .
@@ -16581,8 +16583,6 @@ sdr168.site CNAME .
 *.sdr168.site CNAME .
 secreet.site CNAME .
 *.secreet.site CNAME .
-shlinks.site CNAME .
-*.shlinks.site CNAME .
 shortenn.site CNAME .
 *.shortenn.site CNAME .
 shortslinks.site CNAME .
@@ -16917,8 +16917,6 @@ kutt.this.team CNAME .
 *.kutt.this.team CNAME .
 1xfn.tech CNAME .
 *.1xfn.tech CNAME .
-b2g.tech CNAME .
-*.b2g.tech CNAME .
 enbl.tech CNAME .
 *.enbl.tech CNAME .
 l.enes.tech CNAME .
