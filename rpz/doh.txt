@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798139760 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798185720 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 24 Dec 2026 19:16 UTC
-; Version: 2026.1224.1916.16
+; Last modified: 25 Dec 2026 08:02 UTC
+; Version: 2026.1225.0802.16
 ; Syntax: RPZ
-; Number of entries: 7170
+; Number of entries: 7164
 ;
 adblock.mask.ad CNAME .
 *.adblock.mask.ad CNAME .
@@ -311,8 +311,6 @@ connectdns.hardon.cc CNAME .
 *.connectdns.hardon.cc CNAME .
 dns.huanmave.cc CNAME .
 *.dns.huanmave.cc CNAME .
-d.hxhd.cc CNAME .
-*.d.hxhd.cc CNAME .
 irrelevant.cc CNAME .
 *.irrelevant.cc CNAME .
 bt.luoo.cc CNAME .
@@ -467,8 +465,6 @@ dns.krol.cloud CNAME .
 *.dns.krol.cloud CNAME .
 dns.lilith.cloud CNAME .
 *.dns.lilith.cloud CNAME .
-adguard.londonwebnerd.cloud CNAME .
-*.adguard.londonwebnerd.cloud CNAME .
 doh.nexen.cloud CNAME .
 *.doh.nexen.cloud CNAME .
 regiopolis.cloud CNAME .
@@ -647,8 +643,6 @@ aguard.abcvoltarioltd.com CNAME .
 *.aguard.abcvoltarioltd.com CNAME .
 dns.abhimankolte.com CNAME .
 *.dns.abhimankolte.com CNAME .
-abluehope.com CNAME .
-*.abluehope.com CNAME .
 vn.dns.abpvn.com CNAME .
 *.vn.dns.abpvn.com CNAME .
 adblockersite.com CNAME .
@@ -671,6 +665,8 @@ dns.adguarddns.com CNAME .
 *.dns.adguarddns.com CNAME .
 family.adguarddns.com CNAME .
 *.family.adguarddns.com CNAME .
+unfiltered.adguarddns.com CNAME .
+*.unfiltered.adguarddns.com CNAME .
 dns.adnull.com CNAME .
 *.dns.adnull.com CNAME .
 dns.adrianlam.com CNAME .
@@ -2025,8 +2021,6 @@ mabuktogel.creditcard CNAME .
 *.mabuktogel.creditcard CNAME .
 dns.lexnet.cy CNAME .
 *.dns.lexnet.cy CNAME .
-atris.cyou CNAME .
-*.atris.cyou CNAME .
 adguard.dantynes.cyou CNAME .
 *.adguard.dantynes.cyou CNAME .
 adguard.eischmann.cz CNAME .
@@ -5557,8 +5551,6 @@ fra01.dnscry.pt CNAME .
 *.fra01.dnscry.pt CNAME .
 fra02.dnscry.pt CNAME .
 *.fra02.dnscry.pt CNAME .
-gdn01.dnscry.pt CNAME .
-*.gdn01.dnscry.pt CNAME .
 geg01.dnscry.pt CNAME .
 *.geg01.dnscry.pt CNAME .
 grr01.dnscry.pt CNAME .
@@ -5685,8 +5677,6 @@ sjc01.dnscry.pt CNAME .
 *.sjc01.dnscry.pt CNAME .
 sjc02.dnscry.pt CNAME .
 *.sjc02.dnscry.pt CNAME .
-skg01.dnscry.pt CNAME .
-*.skg01.dnscry.pt CNAME .
 slc01.dnscry.pt CNAME .
 *.slc01.dnscry.pt CNAME .
 sof01.dnscry.pt CNAME .
@@ -6189,6 +6179,8 @@ dns.yandex.ru CNAME .
 *.dns.yandex.ru CNAME .
 ns6.ygy.ru CNAME .
 *.ns6.ygy.ru CNAME .
+doh.yspv.ru CNAME .
+*.doh.yspv.ru CNAME .
 dns.ytpom.ru CNAME .
 *.dns.ytpom.ru CNAME .
 dns2.ytpom.ru CNAME .
@@ -6617,6 +6609,8 @@ dns.korzhyk.pp.ua CNAME .
 *.dns.korzhyk.pp.ua CNAME .
 lindung.pp.ua CNAME .
 *.lindung.pp.ua CNAME .
+doh.opzmdns.pp.ua CNAME .
+*.doh.opzmdns.pp.ua CNAME .
 pad3w.pp.ua CNAME .
 *.pad3w.pp.ua CNAME .
 reskah.pp.ua CNAME .
