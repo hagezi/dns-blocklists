@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798211820 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798236600 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS/VPN/Tor/Proxy Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 25 Dec 2026 15:17 UTC
-; Version: 2026.1225.1517.21
+; Last modified: 25 Dec 2026 22:10 UTC
+; Version: 2026.1225.2210.13
 ; Syntax: RPZ
-; Number of entries: 30844
+; Number of entries: 30826
 ;
 bebra.ac CNAME .
 *.bebra.ac CNAME .
@@ -3605,8 +3605,6 @@ apolloskeep.com CNAME .
 *.apolloskeep.com CNAME .
 aportvpn.com CNAME .
 *.aportvpn.com CNAME .
-app-letsvpn.com CNAME .
-*.app-letsvpn.com CNAME .
 dns.apple.com CNAME .
 *.dns.apple.com CNAME .
 appleiosfree.com CNAME .
@@ -4403,8 +4401,6 @@ geometry.islife.bostoncareercounselor.com CNAME .
 *.geometry.islife.bostoncareercounselor.com CNAME .
 science.islife.bostoncareercounselor.com CNAME .
 *.science.islife.bostoncareercounselor.com CNAME .
-learningaboutjob.bostoncareercounselor.com CNAME .
-*.learningaboutjob.bostoncareercounselor.com CNAME .
 library.bostoncareercounselor.com CNAME .
 *.library.bostoncareercounselor.com CNAME .
 geometryis.life.bostoncareercounselor.com CNAME .
@@ -7153,6 +7149,8 @@ getblancvpn.com CNAME .
 *.getblancvpn.com CNAME .
 getcloak.com CNAME .
 *.getcloak.com CNAME .
+getdealsteal.com CNAME .
+*.getdealsteal.com CNAME .
 getflix.com CNAME .
 *.getflix.com CNAME .
 getfreeproxy.com CNAME .
@@ -10597,8 +10595,6 @@ draco.plan9-ns2.com CNAME .
 *.draco.plan9-ns2.com CNAME .
 planet-config.com CNAME .
 *.planet-config.com CNAME .
-planet-vpn-rus.com CNAME .
-*.planet-vpn-rus.com CNAME .
 planetconfig.com CNAME .
 *.planetconfig.com CNAME .
 planetfree-vpn.com CNAME .
@@ -15135,8 +15131,6 @@ nordvpn.fi CNAME .
 *.nordvpn.fi CNAME .
 nwps.fi CNAME .
 *.nwps.fi CNAME .
-tor2web.fi CNAME .
-*.tor2web.fi CNAME .
 ns.trcnet.fi CNAME .
 *.ns.trcnet.fi CNAME .
 dns.truong.fi CNAME .
@@ -15333,8 +15327,6 @@ lfbn-gre-1-319-7.w90-112.abo.wanadoo.fr CNAME .
 *.lfbn-gre-1-319-7.w90-112.abo.wanadoo.fr CNAME .
 dns.warrior.fr CNAME .
 *.dns.warrior.fr CNAME .
-wealthify.fr CNAME .
-*.wealthify.fr CNAME .
 wez.fr CNAME .
 *.wez.fr CNAME .
 adb-home.xaoimoon.fr CNAME .
@@ -15549,8 +15541,6 @@ airplanevpn.help CNAME .
 *.airplanevpn.help CNAME .
 amnezia-vpn.help CNAME .
 *.amnezia-vpn.help CNAME .
-amvpn.help CNAME .
-*.amvpn.help CNAME .
 archervpn.help CNAME .
 *.archervpn.help CNAME .
 archvpn.help CNAME .
@@ -15575,8 +15565,6 @@ byevpn.help CNAME .
 *.byevpn.help CNAME .
 chromeclass.help CNAME .
 *.chromeclass.help CNAME .
-coolervpn.help CNAME .
-*.coolervpn.help CNAME .
 dpivpn.help CNAME .
 *.dpivpn.help CNAME .
 durevvpn.help CNAME .
@@ -15765,8 +15753,6 @@ vpnunlimited.help CNAME .
 *.vpnunlimited.help CNAME .
 vvpn.help CNAME .
 *.vvpn.help CNAME .
-werevpn.help CNAME .
-*.werevpn.help CNAME .
 whitevpn.help CNAME .
 *.whitevpn.help CNAME .
 wivpn.help CNAME .
@@ -16781,8 +16767,6 @@ anyip.io CNAME .
 *.anyip.io CNAME .
 anyone.io CNAME .
 *.anyone.io CNAME .
-aoxlink.io CNAME .
-*.aoxlink.io CNAME .
 aoxvpn.io CNAME .
 *.aoxvpn.io CNAME .
 apivpn.io CNAME .
@@ -22325,8 +22309,6 @@ planet-vpn.net CNAME .
 *.planet-vpn.net CNAME .
 planet-vpn-free.net CNAME .
 *.planet-vpn-free.net CNAME .
-planet-vpn-rus.net CNAME .
-*.planet-vpn-rus.net CNAME .
 planet-vpnfree.net CNAME .
 *.planet-vpnfree.net CNAME .
 planetvpn-free.net CNAME .

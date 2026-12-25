@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797632220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798237080 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Microsoft Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 18 Dec 2026 22:17 UTC
-; Version: 2026.1218.2217.38
+; Last modified: 25 Dec 2026 22:18 UTC
+; Version: 2026.1225.2218.55
 ; Syntax: RPZ
-; Number of entries: 802
+; Number of entries: 798
 ;
 h4g3z1-native-winoffice.web.app CNAME .
 *.h4g3z1-native-winoffice.web.app CNAME .
@@ -544,8 +544,6 @@ o.xbox.com CNAME .
 *.o.xbox.com CNAME .
 beacons.xboxlive.com CNAME .
 *.beacons.xboxlive.com CNAME .
-measure.office.net.intern.schreinereistumpf.de CNAME .
-*.measure.office.net.intern.schreinereistumpf.de CNAME .
 js.cdn.applicationinsights.io CNAME .
 *.js.cdn.applicationinsights.io CNAME .
 js0.cdn.applicationinsights.io CNAME .
@@ -692,8 +690,6 @@ ism-telemetry.trafficmanager.net CNAME .
 *.ism-telemetry.trafficmanager.net CNAME .
 legacywatson.trafficmanager.net CNAME .
 *.legacywatson.trafficmanager.net CNAME .
-o365diagtelemetry.trafficmanager.net CNAME .
-*.o365diagtelemetry.trafficmanager.net CNAME .
 office-events-data.trafficmanager.net CNAME .
 *.office-events-data.trafficmanager.net CNAME .
 oms-analytics.trafficmanager.net CNAME .

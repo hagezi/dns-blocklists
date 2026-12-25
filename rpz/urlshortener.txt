@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798210020 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798236600 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,8 +8,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 25 Dec 2026 14:47 UTC
-; Version: 2026.1225.1447.58
+; Last modified: 25 Dec 2026 22:10 UTC
+; Version: 2026.1225.2210.22
 ; Syntax: RPZ
 ; Number of entries: 18676
 ;
@@ -6775,8 +6775,6 @@ unlockflowurls.com CNAME .
 *.unlockflowurls.com CNAME .
 unnajd.com CNAME .
 *.unnajd.com CNAME .
-unpixly.com CNAME .
-*.unpixly.com CNAME .
 unsololink.com CNAME .
 *.unsololink.com CNAME .
 uplcm.com CNAME .
@@ -12269,8 +12267,6 @@ unimma.link CNAME .
 *.unimma.link CNAME .
 uom.link CNAME .
 *.uom.link CNAME .
-upriserz.link CNAME .
-*.upriserz.link CNAME .
 ur.link CNAME .
 *.ur.link CNAME .
 ur0.link CNAME .
@@ -14907,6 +14903,8 @@ y2.nz CNAME .
 *.y2.nz CNAME .
 oo.om CNAME .
 *.oo.om CNAME .
+1699.one CNAME .
+*.1699.one CNAME .
 1oe9.one CNAME .
 *.1oe9.one CNAME .
 try.a-pay.one CNAME .
@@ -15321,6 +15319,8 @@ project418.org CNAME .
 *.project418.org CNAME .
 proxyrotate.org CNAME .
 *.proxyrotate.org CNAME .
+pushlimit.org CNAME .
+*.pushlimit.org CNAME .
 pymd.org CNAME .
 *.pymd.org CNAME .
 qrcd.org CNAME .

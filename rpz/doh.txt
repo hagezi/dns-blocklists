@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798211820 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798236600 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 25 Dec 2026 15:17 UTC
-; Version: 2026.1225.1517.12
+; Last modified: 25 Dec 2026 22:10 UTC
+; Version: 2026.1225.2210.04
 ; Syntax: RPZ
-; Number of entries: 7156
+; Number of entries: 7152
 ;
 adblock.mask.ad CNAME .
 *.adblock.mask.ad CNAME .
@@ -5553,8 +5553,6 @@ geg01.dnscry.pt CNAME .
 *.geg01.dnscry.pt CNAME .
 grr01.dnscry.pt CNAME .
 *.grr01.dnscry.pt CNAME .
-gva01.dnscry.pt CNAME .
-*.gva01.dnscry.pt CNAME .
 haf01.dnscry.pt CNAME .
 *.haf01.dnscry.pt CNAME .
 han01.dnscry.pt CNAME .
@@ -5679,8 +5677,6 @@ sto02.dnscry.pt CNAME .
 *.sto02.dnscry.pt CNAME .
 syd02.dnscry.pt CNAME .
 *.syd02.dnscry.pt CNAME .
-tbs01.dnscry.pt CNAME .
-*.tbs01.dnscry.pt CNAME .
 tia01.dnscry.pt CNAME .
 *.tia01.dnscry.pt CNAME .
 tll01.dnscry.pt CNAME .

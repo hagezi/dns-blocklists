@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797632280 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798237140 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's TikTok Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 18 Dec 2026 22:18 UTC
-; Version: 2026.1218.2218.00
+; Last modified: 25 Dec 2026 22:19 UTC
+; Version: 2026.1225.2219.15
 ; Syntax: RPZ
-; Number of entries: 1082
+; Number of entries: 1080
 ;
 h4g3z1-native-tiktok.web.app CNAME .
 *.h4g3z1-native-tiktok.web.app CNAME .
@@ -790,8 +790,6 @@ analytics-ttp2.tiktokw.eu.ttdns3.com CNAME .
 *.analytics-ttp2.tiktokw.eu.ttdns3.com CNAME .
 ad-instantpage.tiktokv.us.ttdns4.com CNAME .
 *.ad-instantpage.tiktokv.us.ttdns4.com CNAME .
-rtlog16-normal-useastred.tiktokv.eu.intern.schreinereistumpf.de CNAME .
-*.rtlog16-normal-useastred.tiktokv.eu.intern.schreinereistumpf.de CNAME .
 ad.tiktokv.eu CNAME .
 *.ad.tiktokv.eu CNAME .
 ad-format.tiktokv.eu CNAME .

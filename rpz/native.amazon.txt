@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1797632220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798237080 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Amazon Tracker - blocks built-in trackers from devices, apps, and OSes!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 18 Dec 2026 22:17 UTC
-; Version: 2026.1218.2217.30
+; Last modified: 25 Dec 2026 22:18 UTC
+; Version: 2026.1225.2218.47
 ; Syntax: RPZ
-; Number of entries: 750
+; Number of entries: 748
 ;
 advertising.amazon.ae CNAME .
 *.advertising.amazon.ae CNAME .
@@ -296,8 +296,6 @@ assoc-msdk-eu.amazon-adsystem.com CNAME .
 *.assoc-msdk-eu.amazon-adsystem.com CNAME .
 assoc-msdk-us.amazon-adsystem.com CNAME .
 *.assoc-msdk-us.amazon-adsystem.com CNAME .
-at-beta.amazon-adsystem.com CNAME .
-*.at-beta.amazon-adsystem.com CNAME .
 at-gamma-us-east.amazon-adsystem.com CNAME .
 *.at-gamma-us-east.amazon-adsystem.com CNAME .
 at-us-east.amazon-adsystem.com CNAME .
