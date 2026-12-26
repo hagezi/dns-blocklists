@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798236600 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798253220 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,8 +8,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 25 Dec 2026 22:10 UTC
-; Version: 2026.1225.2210.22
+; Last modified: 26 Dec 2026 02:47 UTC
+; Version: 2026.1226.0247.12
 ; Syntax: RPZ
 ; Number of entries: 18676
 ;
@@ -9961,6 +9961,8 @@ pbs.ink CNAME .
 *.pbs.ink CNAME .
 prel.ink CNAME .
 *.prel.ink CNAME .
+qurrl.ink CNAME .
+*.qurrl.ink CNAME .
 rcl.ink CNAME .
 *.rcl.ink CNAME .
 rool.ink CNAME .
@@ -12381,6 +12383,8 @@ casashort.live CNAME .
 *.casashort.live CNAME .
 clotplaynews.live CNAME .
 *.clotplaynews.live CNAME .
+conviva.live CNAME .
+*.conviva.live CNAME .
 cut.live CNAME .
 *.cut.live CNAME .
 daxlen.live CNAME .
@@ -16585,8 +16589,6 @@ secreet.site CNAME .
 *.secreet.site CNAME .
 shortenn.site CNAME .
 *.shortenn.site CNAME .
-shortslinks.site CNAME .
-*.shortslinks.site CNAME .
 shrinkme.site CNAME .
 *.shrinkme.site CNAME .
 shrturl.site CNAME .
@@ -17555,8 +17557,6 @@ fastlinks.com.tr CNAME .
 *.fastlinks.com.tr CNAME .
 siteonizleme.com.tr CNAME .
 *.siteonizleme.com.tr CNAME .
-xpol.com.tr CNAME .
-*.xpol.com.tr CNAME .
 e2link.tr CNAME .
 *.e2link.tr CNAME .
 invest.tr CNAME .
