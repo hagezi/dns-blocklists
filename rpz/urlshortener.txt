@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798253220 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798296480 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,8 +8,8 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 26 Dec 2026 02:47 UTC
-; Version: 2026.1226.0247.12
+; Last modified: 26 Dec 2026 14:48 UTC
+; Version: 2026.1226.1448.00
 ; Syntax: RPZ
 ; Number of entries: 18676
 ;
@@ -5035,6 +5035,8 @@ loot-link.com CNAME .
 *.loot-link.com CNAME .
 on.louisvuitton.com CNAME .
 *.on.louisvuitton.com CNAME .
+love-url.com CNAME .
+*.love-url.com CNAME .
 low-5.com CNAME .
 *.low-5.com CNAME .
 ltdhunt.com CNAME .
@@ -6711,8 +6713,6 @@ turlt.com CNAME .
 *.turlt.com CNAME .
 turlw.com CNAME .
 *.turlw.com CNAME .
-turtlink.com CNAME .
-*.turtlink.com CNAME .
 tuskqr.com CNAME .
 *.tuskqr.com CNAME .
 tweetburner.com CNAME .
@@ -8469,8 +8469,6 @@ sikilat.fun CNAME .
 *.sikilat.fun CNAME .
 videyx.fun CNAME .
 *.videyx.fun CNAME .
-vidmy.fun CNAME .
-*.vidmy.fun CNAME .
 wcf-apps.fun CNAME .
 *.wcf-apps.fun CNAME .
 23.fyi CNAME .
@@ -13311,6 +13309,8 @@ lixy.me CNAME .
 *.lixy.me CNAME .
 lkit.me CNAME .
 *.lkit.me CNAME .
+ln-k.me CNAME .
+*.ln-k.me CNAME .
 r.lp2.me CNAME .
 *.r.lp2.me CNAME .
 lynkflow.me CNAME .
@@ -15397,8 +15397,6 @@ syhrr.org CNAME .
 *.syhrr.org CNAME .
 texas-lands.org CNAME .
 *.texas-lands.org CNAME .
-texas88vvip.org CNAME .
-*.texas88vvip.org CNAME .
 tiklayaz.org CNAME .
 *.tiklayaz.org CNAME .
 tiny-link.org CNAME .
@@ -15465,6 +15463,8 @@ yypoe.org CNAME .
 *.yypoe.org CNAME .
 zpurl.org CNAME .
 *.zpurl.org CNAME .
+zyva.org CNAME .
+*.zyva.org CNAME .
 aka.ovh CNAME .
 *.aka.ovh CNAME .
 analyticslinker.ovh CNAME .
