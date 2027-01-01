@@ -1,0 +1,429 @@
+name: Related issues
+
+# Finds earlier issues that mention the same domain(s) as a new or edited
+# Allowlist/Denylist request and links them in a single bot comment.
+# On edits the existing bot comment gets updated instead of adding a new one.
+# Open issues for the same domain are pointed out on top as a possible duplicate.
+# Issues that are closed or marked fixed-pending-release are left alone.
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number
+        required: true
+        type: number
+
+permissions: {}
+
+concurrency:
+  group: related-issues-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: true
+
+jobs:
+  related:
+    # Only open issues with a domain field, skip edits that only touched the title
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.state == 'open' &&
+       contains(github.event.issue.body, 'Which domain(s)') &&
+       (github.event.action != 'edited' || github.event.changes.body != null))
+    permissions:
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Find and link related issues
+        uses: actions/github-script@v8
+        with:
+          script: |
+            // ---------- settings ----------
+            const MARKER = '<!-- related-issues-bot -->';
+            const MAX_DOMAINS = 25;           // domains taken from one issue
+            const MAX_QUERIES = 40;           // searches per run, domains and their parents together
+            const MAX_PER_TERM = 10;          // issues listed per domain
+            const MAX_OPEN = 5;               // open issues pointed out on top
+            const MAX_CHARS = 60000;          // GitHub allows 65536 characters per comment
+            const MAX_COMMENT_FETCHES = 40;   // protects the REST budget (1000 req/h for GITHUB_TOKEN)
+            const SEARCH_PARENT = true;       // also search the parent domain (sub.example.com -> example.com)
+            const POST_IF_EMPTY = false;      // post a comment even if nothing was found
+            const QUERY_DELAY_MS = 2200;      // the search API allows 30 requests per minute
+            const DEADLINE = Date.now() + 7 * 60 * 1000; // stop searching in time, the job timeout is 10 min
+            const IGNORE = new Set(['example.com', 'example.org', 'example.net', 'a.example.org', 'a.b.example.net']);
+            // second-level labels that form a public suffix with a 2-letter TLD (co.uk, com.au, ...)
+            const SLD = new Set(['co', 'com', 'net', 'org', 'gov', 'edu', 'ac', 'or', 'ne', 'go', 'gob', 'mil', 'nic', 'ltd', 'plc', 'gv']);
+            // shared hosters: the parent is user.github.io, not github.io
+            const SHARED = new Set([
+              'github.io', 'gitlab.io', 'vercel.app', 'netlify.app', 'pages.dev', 'workers.dev', 'web.app',
+              'firebaseapp.com', 'herokuapp.com', 'onrender.com', 'glitch.me', 'blogspot.com', 'wixsite.com',
+              'weebly.com', 'azurewebsites.net', 'cloudfront.net', 'amazonaws.com', 'appspot.com',
+              'r2.dev', 'replit.app', 'fly.dev', 'surge.sh', 'ngrok.io', 'ngrok-free.app',
+            ]);
+            const SKIP = new Set(['0.0.0.0', '127.0.0.1', '255.255.255.255']); // hosts file leftovers
+            const IPV4 = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
+            const sleep = ms => new Promise(r => setTimeout(r, ms));
+            const esc = s => s.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&');
+            const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+            const labelNames = it => (it.labels || []).map(l => ((typeof l === 'string' ? l : l.name) || '').toLowerCase());
+            // once a fix is in, changes to the issue no longer count, so the comment is not touched either
+            const FIXED_LABEL = 'fixed-pending-release';
+            const manual = context.eventName === 'workflow_dispatch';
+
+            const { owner, repo } = context.repo;
+            let issue = context.payload.issue;
+            if (!issue) {
+              // manual run via workflow_dispatch
+              const n = Number(context.payload.inputs?.issue);
+              issue = (await github.rest.issues.get({ owner, repo, issue_number: n })).data;
+              if (issue.pull_request) { core.info('That is a pull request, skipped.'); return; }
+            }
+            if (!manual && labelNames(issue).includes(FIXED_LABEL)) { core.info(`"${FIXED_LABEL}" is set, skipped.`); return; }
+
+            // ---------- undo defanging ----------
+            // evil[.]com, evil(.)com, evil{.}com, evil[dot]com, evil\.com, hxxps[:]//evil[.]com
+            function refang(t) {
+              return (t || '')
+                .replace(/[ \t]*[\[({][ \t]*(?:\.|dot)[ \t]*[\])}][ \t]*/gi, '.')
+                .replace(/\\\./g, '.')
+                .replace(/\bh(?:xx|\*\*|tt)p(s?)\b/gi, 'http$1')
+                .replace(/\[\s*:\s*\/\/\s*\]|\(\s*:\s*\/\/\s*\)/g, '://')
+                .replace(/\[\s*:\s*\]|\(\s*:\s*\)/g, ':')
+                .replace(/\[\s*\/\s*\]/g, '/');
+            }
+
+            // ---------- pull domains out of the form field ----------
+            // Works for both templates:
+            //   "### Which domain(s) need to be unblocked?"
+            //   "### Which domain(s) should be blocked?"
+            // headings inside code fences are ignored, so a "### ..." line pasted
+            // into the domain field does not cut the field short
+            function domainField(text) {
+              const lines = (text || '').replace(/\r\n?/g, '\n').split('\n');
+              let fence = null, inField = false, found = false;
+              const out = [];
+              for (const line of lines) {
+                const f = line.match(/^\s*(`{3,}|~{3,})/);
+                if (f) {
+                  if (!fence) fence = f[1][0];
+                  else if (f[1][0] === fence) fence = null;
+                  continue;
+                }
+                if (!fence && /^#{1,6}[ \t]+/.test(line)) {
+                  inField = /^#{1,6}[ \t]+Which domain\(s\)/i.test(line);
+                  found ||= inField;
+                  continue;
+                }
+                if (inField) out.push(line);
+              }
+              return found ? out.join('\n') : null;
+            }
+
+            function extractDomains(text) {
+              const field = domainField(text);
+              if (field === null) return null;
+              const content = refang(field).replace(/_No response_/gi, '');
+              const out = [];
+              for (const tok of content.split(/[\s,;]+/)) {
+                const d = normalize(tok);
+                if (d && !IGNORE.has(d) && !out.includes(d)) out.push(d);
+              }
+              return out;
+            }
+
+            function normalize(tok) {
+              let d = tok.trim().toLowerCase();
+              d = d.replace(/^[-*•"'`<(\[|@]+/, '').replace(/["'`>)\],;]+$/, '');
+              d = d.replace(/^[a-z][a-z0-9+.-]*:\/\//, '');  // scheme
+              d = d.split(/[\/^$?#]/)[0];                    // path, adblock syntax
+              d = d.replace(/:\d+$/, '');                    // port
+              d = d.replace(/^\*?\.+/, '').replace(/\.+$/, '');
+              if (IPV4.test(d)) return SKIP.has(d) ? null : d;
+              // unicode labels are fine (IDN), so are punycode TLDs
+              const ok = /^(?=.{4,253}$)(?:[\p{L}\p{N}_](?:[\p{L}\p{N}_-]{0,61}[\p{L}\p{N}])?\.)+(?:\p{L}{2,63}|xn--[a-z0-9-]{1,59})$/u;
+              return ok.test(d) ? d : null;
+            }
+
+            function rootOf(d) {
+              if (IPV4.test(d)) return d;
+              const l = d.split('.');
+              if (l.length <= 2) return d;
+              let n = (l.at(-1).length === 2 && SLD.has(l.at(-2))) ? 3 : 2;
+              if (SHARED.has(l.slice(-n).join('.'))) n += 1;
+              return l.length <= n ? d : l.slice(-n).join('.');
+            }
+
+            // matches the domain itself or any subdomain of it, with clean boundaries
+            // (older issues may contain defanged domains too, so the text gets refanged first)
+            const reCache = new Map();
+            function mentions(text, term) {
+              if (!text) return false;
+              if (!reCache.has(term)) {
+                reCache.set(term, IPV4.test(term)
+                  ? new RegExp(`(^|[^0-9.])${esc(term)}(?![0-9]|\\.[0-9])`)
+                  : new RegExp(`(^|[^\\p{L}\\p{N}_.-])(?:[\\p{L}\\p{N}_-]+\\.)*${esc(term)}(?![\\p{L}\\p{N}_-]|\\.[\\p{L}\\p{N}])`, 'iu'));
+              }
+              return reCache.get(term).test(refang(text));
+            }
+
+            // ---------- API helpers ----------
+            function isRateLimit(e) {
+              if (e.status === 429) return true;
+              if (e.status !== 403) return false;
+              const h = e.response?.headers || {};
+              return h['retry-after'] != null || h['x-ratelimit-remaining'] === '0' || /rate limit/i.test(e.message || '');
+            }
+
+            async function searchIssues(term) {
+              const q = `repo:${owner}/${repo} is:issue "${term}"`;
+              for (let attempt = 0; attempt < 4; attempt++) {
+                try {
+                  const res = await github.request('GET /search/issues', {
+                    q, per_page: 100, sort: 'created', order: 'desc', advanced_search: true,
+                  });
+                  return res.data.items || [];
+                } catch (e) {
+                  if (isRateLimit(e) && attempt < 3) {
+                    const h = e.response?.headers || {};
+                    const retryAfter = Number(h['retry-after']);
+                    const reset = Number(h['x-ratelimit-reset']);
+                    let wait = retryAfter ? retryAfter * 1000
+                      : reset ? Math.max(reset * 1000 - Date.now(), 1000)
+                      : 10000 * (attempt + 1);
+                    wait = Math.min(wait + 1000, 70000);
+                    core.warning(`Search rate limit hit, waiting ${Math.round(wait / 1000)}s`);
+                    await sleep(wait);
+                    continue;
+                  }
+                  // one broken query should not kill the whole run
+                  core.warning(`Search for "${term}" failed (${e.status || ''} ${e.message}), skipping`);
+                  return null;
+                }
+              }
+              core.warning(`Search for "${term}" gave up after retries, skipping`);
+              return null;
+            }
+
+            const commentCache = new Map();
+            let commentFetches = 0;
+            async function commentsOf(n) {
+              if (commentCache.has(n)) return commentCache.get(n);
+              if (commentFetches >= MAX_COMMENT_FETCHES) return null;
+              commentFetches++;
+              const p = github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: n, per_page: 100 })
+                .catch(e => { core.warning(`Comments of #${n} not readable: ${e.message}`); return []; });
+              commentCache.set(n, p);
+              return p;
+            }
+
+            // The search is fuzzy, so every hit gets double-checked against title, body and comments.
+            // Bot comments are ignored (this one and the domain check), otherwise issues would
+            // match via CNAME chains or rule lists the bots posted, not via what people wrote.
+            async function whereMentioned(item, term) {
+              const where = [];
+              if (mentions(item.title, term)) where.push('title');
+              if (mentions(item.body, term)) where.push('body');
+              if (!where.length && item.comments > 0) {
+                const comments = await commentsOf(item.number);
+                if (comments && comments.some(c => c.user?.type !== 'Bot' && mentions(c.body, term))) where.push('comments');
+              }
+              return where;
+            }
+
+            async function findOwnComment() {
+              const list = await github.paginate(github.rest.issues.listComments, {
+                owner, repo, issue_number: issue.number, per_page: 100,
+              });
+              return list.find(c => c.user?.type === 'Bot' && (c.body || '').includes(MARKER)) || null;
+            }
+
+            async function writeComment(existing, text) {
+              if (existing) {
+                if (existing.body.trim() === text.trim()) { core.info('Comment unchanged'); return; }
+                await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body: text });
+                core.info(`Updated comment ${existing.id}`);
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: text });
+                core.info('Created comment');
+              }
+            }
+
+            // ---------- search ----------
+            let domains = extractDomains(issue.body);
+            if (domains === null) { core.info('No domain field in this issue, nothing to do.'); return; }
+
+            const truncated = domains.length > MAX_DOMAINS;
+            domains = domains.slice(0, MAX_DOMAINS);
+            core.info(`Domains: ${domains.join(', ') || '(none)'}`);
+
+            const queries = domains.map(d => ({ term: d, kind: 'domain' }));
+            if (SEARCH_PARENT) {
+              for (const d of domains) {
+                const r = rootOf(d);
+                if (r !== d && !queries.some(q => q.term === r)) queries.push({ term: r, kind: 'parent', child: d });
+              }
+            }
+            const runQueries = queries.slice(0, MAX_QUERIES);
+
+            // term -> [{ item, where }]
+            const hits = new Map();
+            let failedQueries = 0;
+            let timedOut = 0;
+            for (const [i, q] of runQueries.entries()) {
+              if (Date.now() > DEADLINE) { timedOut = runQueries.length - i; break; }
+              if (i > 0) await sleep(QUERY_DELAY_MS);
+              const items = await searchIssues(q.term);
+              if (items === null) { failedQueries++; continue; }
+              const found = [];
+              for (const it of items) {
+                if (it.number === issue.number || it.pull_request) continue;
+                if (Date.now() > DEADLINE) { timedOut = runQueries.length - i; break; }
+                const where = await whereMentioned(it, q.term);
+                if (where.length) found.push({ item: it, where });
+              }
+              hits.set(q.term, found);
+              core.info(`${q.term}: ${plural(found.length, 'related issue')}`);
+            }
+
+            // an issue already listed under an exact domain is not repeated under the parent
+            const listedExact = new Set();
+            for (const q of runQueries.filter(q => q.kind === 'domain')) {
+              for (const h of hits.get(q.term) || []) listedExact.add(h.item.number);
+            }
+            for (const q of runQueries.filter(q => q.kind === 'parent')) {
+              hits.set(q.term, (hits.get(q.term) || []).filter(h => !listedExact.has(h.item.number)));
+            }
+
+            // The search takes a while. If the issue got closed or marked as fixed in the meantime, leave it alone.
+            if (!manual) {
+              const fresh = await github.rest.issues.get({ owner, repo, issue_number: issue.number }).then(r => r.data).catch(() => null);
+              if (fresh && (fresh.state !== 'open' || labelNames(fresh).includes(FIXED_LABEL))) {
+                core.info('Issue was closed or marked as fixed in the meantime, nothing written.');
+                return;
+              }
+            }
+
+            const all = new Map([...hits.values()].flat().map(h => [h.item.number, h.item]));
+            const total = all.size;
+            const existing = await findOwnComment();
+
+            // ---------- build the comment ----------
+            // labels that say how an earlier issue ended, the other labels are left out
+            const RESULT_LABELS = new Set(['already included', 'dead', 'ignored', 'not-worth-it', 'stale', 'duplicate', 'vendor-false-positive']);
+            const TYPE_NAME = { allow: 'allowlist request', deny: 'denylist request' };
+            // request type from the labels, for issues without them from the heading of the form
+            const typeOf = it => {
+              const names = labelNames(it);
+              if (names.includes('allow')) return 'allow';
+              if (names.includes('deny')) return 'deny';
+              if (/^#{1,6}[ \t]+Which domain\(s\) need to be unblocked/im.test(it.body || '')) return 'allow';
+              if (/^#{1,6}[ \t]+Which domain\(s\) should be blocked/im.test(it.body || '')) return 'deny';
+              return null;
+            };
+            // open issues first, then completed, then not planned
+            const rank = it => it.state === 'open' ? 0 : it.state_reason === 'not_planned' ? 2 : 1;
+            const statusOf = it => {
+              const closed = (it.closed_at || '').slice(0, 10);
+              const state = it.state === 'open' ? '🟢 open'
+                : `${it.state_reason === 'not_planned' ? '⚪ not planned' : '🟣 completed'}${closed ? ` ${closed}` : ''}`;
+              const result = labelNames(it).filter(n => RESULT_LABELS.has(n)).map(n => `\`${n}\``);
+              return [state, ...result].join(' · ');
+            };
+            // shorten first, then escape, so no escape sequence gets cut in half;
+            // @ and # are defused so titles can't ping people or create extra references
+            const cleanTitle = t => {
+              let s = (t || '').replace(/\s+/g, ' ').trim();
+              if (s.length > 70) s = s.slice(0, 67) + '...';
+              return s
+                .replace(/[\\`*_[\]~|]/g, '\\$&')
+                .replace(/</g, '&lt;')
+                .replace(/#/g, '&#35;')
+                .replace(/@/g, '@\u200B');
+            };
+            const searchUrl = term =>
+              `https://github.com/${owner}/${repo}/issues?q=${encodeURIComponent(`is:issue "${term}"`)}`;
+
+            // open issues that name one of the requested domains: same type is a possible duplicate,
+            // another type (a denylist request for a domain someone wants unblocked) is worth knowing too
+            const myType = typeOf(issue);
+            const openHits = new Map();
+            for (const q of runQueries.filter(q => q.kind === 'domain')) {
+              for (const h of hits.get(q.term) || []) {
+                if (h.item.state !== 'open') continue;
+                if (!openHits.has(h.item.number)) openHits.set(h.item.number, { item: h.item, terms: [] });
+                openHits.get(h.item.number).terms.push(q.term);
+              }
+            }
+            const openLines = [...openHits.values()]
+              .sort((a, b) => b.item.number - a.item.number)
+              .slice(0, MAX_OPEN)
+              .map(({ item, terms }) => {
+                const type = typeOf(item);
+                const names = terms.slice(0, 3).map(d => `\`${d}\``).join(', ') + (terms.length > 3 ? ` and ${terms.length - 3} more` : '');
+                const link = `[#${item.number}](${item.html_url})`;
+                return type && type === myType
+                  ? `**Possible duplicate:** ${link} is an open ${TYPE_NAME[type]} for ${names}.`
+                  : `**Open request:** ${link}${type ? ` (${TYPE_NAME[type]})` : ''} also mentions ${names}.`;
+              });
+
+            const notes = [];
+            const skipped = queries.length - runQueries.length;
+            const these = domains.length === 1 ? 'this domain' : 'these domains';
+            if (truncated) notes.push(`Only the first ${MAX_DOMAINS} domains were checked.`);
+            if (queries.length > runQueries.length) notes.push(`Search limit reached, ${skipped === 1 ? '1 search was' : `${skipped} searches were`} skipped.`);
+            if (timedOut) notes.push('Time limit reached, so the list may be incomplete.');
+            if (failedQueries) notes.push(`${failedQueries === 1 ? '1 search' : `${failedQueries} searches`} failed, so the list may be incomplete.`);
+            if (commentFetches >= MAX_COMMENT_FETCHES) notes.push('Not every comment of the found issues was checked.');
+            const noteBlock = notes.length ? `\n\n> [!NOTE]\n> ${notes.join(' ')}` : '';
+
+            if (total === 0) {
+              // nothing found: only touch the issue if we commented before (or POST_IF_EMPTY is on)
+              if (existing || (POST_IF_EMPTY && domains.length)) {
+                await writeComment(existing, `${MARKER}\n### Related issues\n\nNo earlier issues mention ${these}.${noteBlock}`);
+              } else {
+                core.info('Nothing found, no comment posted.');
+              }
+              return;
+            }
+
+            const counts = [0, 0, 0];
+            for (const it of all.values()) counts[rank(it)]++;
+            const split = ['open', 'completed', 'not planned'].map((name, n) => (counts[n] ? `${counts[n]} ${name}` : '')).filter(Boolean).join(', ');
+            const lines = [
+              MARKER,
+              '### Related issues',
+              '',
+              `${total === 1 ? '1 earlier issue mentions' : `${total} earlier issues mention`} ${these}: ${split}.`,
+              '',
+            ];
+            if (openLines.length) lines.push('> [!NOTE]', ...openLines.flatMap((l, n) => [...(n ? ['>'] : []), `> ${l}`]), '');
+
+            let size = lines.join('\n').length;
+            let left = 0; // domains that did not fit into the comment
+            for (const q of runQueries) {
+              const found = (hits.get(q.term) || []).sort((a, b) => rank(a.item) - rank(b.item) || b.item.number - a.item.number);
+              if (!found.length) continue;
+              const label = q.kind === 'parent' ? ` (parent domain of \`${q.child}\`)` : '';
+              const part = [`**\`${q.term}\`**${label}`, '', '| Issue | Type | Status |', '| --- | --- | --- |'];
+              for (const { item, where } of found.slice(0, MAX_PER_TERM)) {
+                // where the domain was found only matters when it isn't in the issue itself
+                const inComments = where.length === 1 && where[0] === 'comments' ? ' · in comments' : '';
+                part.push(`| [#${item.number}](${item.html_url}) ${cleanTitle(item.title)}${inComments} | ${typeOf(item) || '-'} | ${statusOf(item)} |`);
+              }
+              if (found.length > MAX_PER_TERM) {
+                part.push('', `...and ${found.length - MAX_PER_TERM} more, [see all](${searchUrl(q.term)})`);
+              }
+              part.push('');
+              const chars = part.join('\n').length + 1;
+              if (size + chars > MAX_CHARS) { left++; continue; }
+              size += chars;
+              lines.push(...part);
+            }
+            if (left) notes.push(`The comment would be too long, so the hits for ${plural(left, 'domain')} are not shown.`);
+
+            // notes go above the footer, the footer stays the last line
+            if (notes.length) lines.push('> [!NOTE]', `> ${notes.join(' ')}`, '');
+            lines.push('<sub>Automated search of earlier issues, updated when the issue is edited.</sub>');
+
+            await writeComment(existing, lines.join('\n'));
