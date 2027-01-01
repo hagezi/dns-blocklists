@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798704420 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798830780 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's DynDNS - guards against dynamic DNS abuse!
@@ -9,10 +9,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 31 Dec 2026 08:07 UTC
-; Version: 2026.1231.0807.49
+; Last modified: 01 Jan 2027 19:13 UTC
+; Version: 2027.0101.1913.58
 ; Syntax: RPZ
-; Number of entries: 3786
+; Number of entries: 3724
 ;
 120v.ac CNAME .
 *.120v.ac CNAME .
@@ -200,8 +200,6 @@ surfnet.ca CNAME .
 *.surfnet.ca CNAME .
 voyez.ca CNAME .
 *.voyez.ca CNAME .
-ddns.cam CNAME .
-*.ddns.cam CNAME .
 3n.cc CNAME .
 *.3n.cc CNAME .
 cloud-ip.cc CNAME .
@@ -326,12 +324,8 @@ ddns.com.co CNAME .
 *.ddns.com.co CNAME .
 dynamicdns.com.co CNAME .
 *.dynamicdns.com.co CNAME .
-dn3.co CNAME .
-*.dn3.co CNAME .
 dynamicdns.co CNAME .
 *.dynamicdns.co CNAME .
-go2host.co CNAME .
-*.go2host.co CNAME .
 goho.co CNAME .
 *.goho.co CNAME .
 imdo.co CNAME .
@@ -918,10 +912,6 @@ from-wv.com CNAME .
 *.from-wv.com CNAME .
 from-wy.com CNAME .
 *.from-wy.com CNAME .
-fxnxs.com CNAME .
-*.fxnxs.com CNAME .
-g2url.com CNAME .
-*.g2url.com CNAME .
 garenanow.com CNAME .
 *.garenanow.com CNAME .
 garmanage.com CNAME .
@@ -940,8 +930,6 @@ gettrials.com CNAME .
 *.gettrials.com CNAME .
 giize.com CNAME .
 *.giize.com CNAME .
-glddns.com CNAME .
-*.glddns.com CNAME .
 gleeze.com CNAME .
 *.gleeze.com CNAME .
 gluebank.com CNAME .
@@ -972,8 +960,6 @@ gurcanozturk.com CNAME .
 *.gurcanozturk.com CNAME .
 gurdit.com CNAME .
 *.gurdit.com CNAME .
-guthriecontainers.com CNAME .
-*.guthriecontainers.com CNAME .
 h1x.com CNAME .
 *.h1x.com CNAME .
 hackquest.com CNAME .
@@ -1204,8 +1190,6 @@ jkub.com CNAME .
 *.jkub.com CNAME .
 jonward.com CNAME .
 *.jonward.com CNAME .
-jump2me.com CNAME .
-*.jump2me.com CNAME .
 jumpingcrab.com CNAME .
 *.jumpingcrab.com CNAME .
 jungleheart.com CNAME .
@@ -1238,8 +1222,6 @@ larzzons.com CNAME .
 *.larzzons.com CNAME .
 ldtp.com CNAME .
 *.ldtp.com CNAME .
-legitdns.com CNAME .
-*.legitdns.com CNAME .
 lessmiths.com CNAME .
 *.lessmiths.com CNAME .
 lflink.com CNAME .
@@ -1298,8 +1280,6 @@ medittech.com CNAME .
 *.medittech.com CNAME .
 mefound.com CNAME .
 *.mefound.com CNAME .
-meicosoft.com CNAME .
-*.meicosoft.com CNAME .
 melakaboy.com CNAME .
 *.melakaboy.com CNAME .
 merseine.com CNAME .
@@ -1696,6 +1676,8 @@ thesemmels.com CNAME .
 *.thesemmels.com CNAME .
 theworkpc.com CNAME .
 *.theworkpc.com CNAME .
+tintira.com CNAME .
+*.tintira.com CNAME .
 tinyrealm.com CNAME .
 *.tinyrealm.com CNAME .
 topdns.com CNAME .
@@ -1750,8 +1732,6 @@ venusmountain.com CNAME .
 *.venusmountain.com CNAME .
 viamisoftware.com CNAME .
 *.viamisoftware.com CNAME .
-vietnamddns.com CNAME .
-*.vietnamddns.com CNAME .
 vinaddns.com CNAME .
 *.vinaddns.com CNAME .
 vincomlimited.com CNAME .
@@ -1860,8 +1840,6 @@ any64.de CNAME .
 *.any64.de CNAME .
 api64.de CNAME .
 *.api64.de CNAME .
-clickip.de CNAME .
-*.clickip.de CNAME .
 dd-dns.de CNAME .
 *.dd-dns.de CNAME .
 ddnss.de CNAME .
@@ -2204,8 +2182,6 @@ pudim.info CNAME .
 *.pudim.info CNAME .
 selfip.info CNAME .
 *.selfip.info CNAME .
-snap2.info CNAME .
-*.snap2.info CNAME .
 squirly.info CNAME .
 *.squirly.info CNAME .
 toh.info CNAME .
@@ -2348,30 +2324,16 @@ dnsd.me CNAME .
 *.dnsd.me CNAME .
 dnsfor.me CNAME .
 *.dnsfor.me CNAME .
-flick2.me CNAME .
-*.flick2.me CNAME .
-flyme2.me CNAME .
-*.flyme2.me CNAME .
 gslb.me CNAME .
 *.gslb.me CNAME .
 h4ck.me CNAME .
 *.h4ck.me CNAME .
 hopto.me CNAME .
 *.hopto.me CNAME .
-host2.me CNAME .
-*.host2.me CNAME .
-hostdns.me CNAME .
-*.hostdns.me CNAME .
-letsgo2.me CNAME .
-*.letsgo2.me CNAME .
 loginto.me CNAME .
 *.loginto.me CNAME .
 myddns.me CNAME .
 *.myddns.me CNAME .
-net2me.me CNAME .
-*.net2me.me CNAME .
-netea.me CNAME .
-*.netea.me CNAME .
 no-ip.me CNAME .
 *.no-ip.me CNAME .
 noip.me CNAME .
@@ -2380,12 +2342,8 @@ oray.me CNAME .
 *.oray.me CNAME .
 remoteaccess.me CNAME .
 *.remoteaccess.me CNAME .
-skipurl.me CNAME .
-*.skipurl.me CNAME .
 soundcast.me CNAME .
 *.soundcast.me CNAME .
-swoop2.me CNAME .
-*.swoop2.me CNAME .
 tcp4.me CNAME .
 *.tcp4.me CNAME .
 vicp.me CNAME .
@@ -2410,8 +2368,6 @@ ddns.mobi CNAME .
 *.ddns.mobi CNAME .
 onionsallyear.mobi CNAME .
 *.onionsallyear.mobi CNAME .
-pride.moe CNAME .
-*.pride.moe CNAME .
 ddns.ms CNAME .
 *.ddns.ms CNAME .
 sux.ms CNAME .
@@ -2432,10 +2388,10 @@ ddns.name CNAME .
 *.ddns.name CNAME .
 h-o-s-t.name CNAME .
 *.h-o-s-t.name CNAME .
-her.name CNAME .
-*.her.name CNAME .
-his.name CNAME .
-*.his.name CNAME .
+forgot.her.name CNAME .
+*.forgot.her.name CNAME .
+forgot.his.name CNAME .
+*.forgot.his.name CNAME .
 n-e-t.name CNAME .
 *.n-e-t.name CNAME .
 no-domain.name CNAME .
@@ -2526,8 +2482,6 @@ ddns.net CNAME .
 *.ddns.net CNAME .
 ddns-ip.net CNAME .
 *.ddns-ip.net CNAME .
-dive2.net CNAME .
-*.dive2.net CNAME .
 dns-auth.net CNAME .
 *.dns-auth.net CNAME .
 dns-cloud.net CNAME .
@@ -2622,10 +2576,6 @@ flashhub.net CNAME .
 *.flashhub.net CNAME .
 flashserv.net CNAME .
 *.flashserv.net CNAME .
-flick2.net CNAME .
-*.flick2.net CNAME .
-flyme2.net CNAME .
-*.flyme2.net CNAME .
 fpr.net CNAME .
 *.fpr.net CNAME .
 freedynamicdns.net CNAME .
@@ -2862,8 +2812,6 @@ serveo.net CNAME .
 *.serveo.net CNAME .
 server-on.net CNAME .
 *.server-on.net CNAME .
-slide2.net CNAME .
-*.slide2.net CNAME .
 sline.net CNAME .
 *.sline.net CNAME .
 slyip.net CNAME .
@@ -3348,8 +3296,6 @@ sheatfish.org CNAME .
 *.sheatfish.org CNAME .
 sheepindonesia.org CNAME .
 *.sheepindonesia.org CNAME .
-skipurl.org CNAME .
-*.skipurl.org CNAME .
 solfa.org CNAME .
 *.solfa.org CNAME .
 spdns.org CNAME .
@@ -3400,8 +3346,6 @@ dynme.ovh CNAME .
 *.dynme.ovh CNAME .
 nerdpol.ovh CNAME .
 *.nerdpol.ovh CNAME .
-prvcy.page CNAME .
-*.prvcy.page CNAME .
 minecraft.pe CNAME .
 *.minecraft.pe CNAME .
 cloudns.ph CNAME .
@@ -3536,8 +3480,6 @@ uzhi.ru CNAME .
 *.uzhi.ru CNAME .
 voles35.ru CNAME .
 *.voles35.ru CNAME .
-dynamix.run CNAME .
-*.dynamix.run CNAME .
 com.se CNAME .
 *.com.se CNAME .
 spelar.se CNAME .
@@ -3632,10 +3574,6 @@ minhacasa.tv CNAME .
 *.minhacasa.tv CNAME .
 minhaempresa.tv CNAME .
 *.minhaempresa.tv CNAME .
-mycompany.tv CNAME .
-*.mycompany.tv CNAME .
-myhouse.tv CNAME .
-*.myhouse.tv CNAME .
 on-the-web.tv CNAME .
 *.on-the-web.tv CNAME .
 worse-than.tv CNAME .

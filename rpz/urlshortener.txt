@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798788960 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798829160 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 01 Jan 2027 07:36 UTC
-; Version: 2027.0101.0736.17
+; Last modified: 01 Jan 2027 18:46 UTC
+; Version: 2027.0101.1846.19
 ; Syntax: RPZ
-; Number of entries: 18706
+; Number of entries: 18700
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -617,6 +617,8 @@ urlsss.vercel.app CNAME .
 *.urlsss.vercel.app CNAME .
 zipurl.vercel.app CNAME .
 *.zipurl.vercel.app CNAME .
+visitame.app CNAME .
+*.visitame.app CNAME .
 w.app CNAME .
 *.w.app CNAME .
 h4g3z1-urlshortener.web.app CNAME .
@@ -1729,8 +1731,6 @@ xav.cc CNAME .
 *.xav.cc CNAME .
 xn--ugt.cc CNAME .
 *.xn--ugt.cc CNAME .
-xxxdwz.cc CNAME .
-*.xxxdwz.cc CNAME .
 xzb.cc CNAME .
 *.xzb.cc CNAME .
 yx195.cc CNAME .
@@ -2849,8 +2849,6 @@ xify.co CNAME .
 *.xify.co CNAME .
 xn--0ca.co CNAME .
 *.xn--0ca.co CNAME .
-xxxdwz.co CNAME .
-*.xxxdwz.co CNAME .
 yubi.co CNAME .
 *.yubi.co CNAME .
 yui.co CNAME .
@@ -6663,6 +6661,8 @@ transientfiles.com CNAME .
 *.transientfiles.com CNAME .
 travelmarketingandmedia.com CNAME .
 *.travelmarketingandmedia.com CNAME .
+treelinked.com CNAME .
+*.treelinked.com CNAME .
 triggerbee.com CNAME .
 *.triggerbee.com CNAME .
 trimlynk.com CNAME .
@@ -9183,8 +9183,6 @@ zxc.im CNAME .
 *.4qt.in CNAME .
 6bit.in CNAME .
 *.6bit.in CNAME .
-6du.in CNAME .
-*.6du.in CNAME .
 6mm.in CNAME .
 *.6mm.in CNAME .
 99fw.in CNAME .
@@ -9211,8 +9209,6 @@ amity.in CNAME .
 *.amity.in CNAME .
 url.ankur-kumar.in CNAME .
 *.url.ankur-kumar.in CNAME .
-appwhats.in CNAME .
-*.appwhats.in CNAME .
 arah.in CNAME .
 *.arah.in CNAME .
 arlinks.in CNAME .
@@ -15843,8 +15839,6 @@ tinurl.pro CNAME .
 *.tinurl.pro CNAME .
 tinygo.pro CNAME .
 *.tinygo.pro CNAME .
-titly.pro CNAME .
-*.titly.pro CNAME .
 tnyurl.pro CNAME .
 *.tnyurl.pro CNAME .
 u99.pro CNAME .
