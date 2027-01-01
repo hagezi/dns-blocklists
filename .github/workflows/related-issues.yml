@@ -4,6 +4,8 @@ name: Related issues
 # Allowlist/Denylist request and links them in a single bot comment.
 # On edits the existing bot comment gets updated instead of adding a new one.
 # Open issues for the same domain are pointed out on top as a possible duplicate.
+# It also searches for the CNAME a domain is blocked through (looked up via listseek), which links
+# requests for different domains that hang on the same blocked host.
 # Issues that are closed or marked fixed-pending-release are left alone.
 
 on:
@@ -48,6 +50,10 @@ jobs:
             const MAX_CHARS = 60000;          // GitHub allows 65536 characters per comment
             const MAX_COMMENT_FETCHES = 40;   // protects the REST budget (1000 req/h for GITHUB_TOKEN)
             const SEARCH_PARENT = true;       // also search the parent domain (sub.example.com -> example.com)
+            const SEARCH_CNAME = true;        // also search the CNAME a domain is blocked through
+            const MAX_CNAMES = 5;             // CNAME hosts searched per issue
+            const LISTSEEK = 'https://hagezi-mirror.dnsbunker.org/listseek.php';
+            const CHECK_MARKER = '<!-- listseek-lookup'; // comment of the domain check, it names the CNAME chain
             const POST_IF_EMPTY = false;      // post a comment even if nothing was found
             const QUERY_DELAY_MS = 2200;      // the search API allows 30 requests per minute
             const DEADLINE = Date.now() + 7 * 60 * 1000; // stop searching in time, the job timeout is 10 min
@@ -167,6 +173,64 @@ jobs:
               return reCache.get(term).test(refang(text));
             }
 
+            // ---------- blocked CNAMEs ----------
+            // Asks listseek which CNAME hosts a block rule matches for the requested domains. Same test as
+            // the domain check: the rule matched through a name from the domain's CNAME chain.
+            // The search term is the host of the rule when the CNAME sits below it (rule ||tracker.com^,
+            // CNAME eu.tracker.com), so requests that reach the same rule through another subdomain are found too.
+            // Without an answer the search just runs without this part.
+            async function listseek(list) {
+              const url = `${LISTSEEK}?${new URLSearchParams({ api: '1', domains: list.join('\n') })}`;
+              for (let attempt = 1; ; attempt++) {
+                let last;
+                try {
+                  const res = await fetch(url, {
+                    headers: { accept: 'application/json', 'user-agent': `${owner}-${repo}-related-issues` },
+                    signal: AbortSignal.timeout(45000),
+                  });
+                  const data = await res.json().catch(() => null);
+                  if (res.ok && data && !data.error) return data;
+                  last = `HTTP ${res.status} ${data?.error ?? ''}`.trim();
+                  // the domain check asks listseek at the same moment, so one more try after a rate limit or server error
+                  if (res.status !== 429 && res.status < 500) throw new Error(last);
+                } catch (e) {
+                  last = e.message;
+                  if (attempt >= 2 || !/^HTTP (429|5)/.test(last)) throw e;
+                }
+                if (attempt >= 2) throw new Error(last);
+                await sleep(8000);
+              }
+            }
+
+            function ruleHost(rule) {
+              const m = String(rule || '').replace(/^@@/, '').match(/^\|\|([^\^$\/|*]+)\^/);
+              return m ? normalize(m[1]) : null;
+            }
+
+            async function blockedCnames(list) {
+              try {
+                const data = await listseek(list);
+                const out = [];
+                for (const r of data.results || []) {
+                  const chain = (r.cname || []).map(x => String(x).toLowerCase());
+                  for (const x of r.rows || []) {
+                    const raw = String(x.via || '').toLowerCase();
+                    if (x.kind !== 'block' || !raw || !chain.includes(raw)) continue;
+                    const via = normalize(raw);
+                    const child = normalize(String(r.display || r.core || ''));
+                    if (!via || !child) continue;
+                    const host = ruleHost(x.rule);
+                    const term = host && via.endsWith('.' + host) ? host : via;
+                    if (!out.some(o => o.term === term)) out.push({ term, via, child });
+                  }
+                }
+                return out;
+              } catch (e) {
+                core.warning(`CNAME lookup via listseek failed, searching without it: ${e.message}`);
+                return [];
+              }
+            }
+
             // ---------- API helpers ----------
             function isRateLimit(e) {
               if (e.status === 429) return true;
@@ -220,13 +284,17 @@ jobs:
             // The search is fuzzy, so every hit gets double-checked against title, body and comments.
             // Bot comments are ignored (this one and the domain check), otherwise issues would
             // match via CNAME chains or rule lists the bots posted, not via what people wrote.
-            async function whereMentioned(item, term) {
+            // A CNAME host is the exception: reporters rarely write it down, it is in the comment of the
+            // domain check. So for CNAME searches that comment counts too (never the one of this workflow).
+            async function whereMentioned(item, term, kind) {
               const where = [];
               if (mentions(item.title, term)) where.push('title');
               if (mentions(item.body, term)) where.push('body');
               if (!where.length && item.comments > 0) {
                 const comments = await commentsOf(item.number);
+                const isCheck = c => c.user?.type === 'Bot' && (c.body || '').includes(CHECK_MARKER);
                 if (comments && comments.some(c => c.user?.type !== 'Bot' && mentions(c.body, term))) where.push('comments');
+                else if (kind === 'cname' && comments && comments.some(c => isCheck(c) && mentions(c.body, term))) where.push('domain check');
               }
               return where;
             }
@@ -258,6 +326,11 @@ jobs:
             core.info(`Domains: ${domains.join(', ') || '(none)'}`);
 
             const queries = domains.map(d => ({ term: d, kind: 'domain' }));
+            if (SEARCH_CNAME && domains.length) {
+              const cnames = (await blockedCnames(domains)).filter(c => !queries.some(q => q.term === c.term)).slice(0, MAX_CNAMES);
+              for (const c of cnames) queries.push({ term: c.term, kind: 'cname', child: c.child, via: c.via });
+              if (cnames.length) core.info(`Blocked CNAMEs: ${cnames.map(c => c.term).join(', ')}`);
+            }
             if (SEARCH_PARENT) {
               for (const d of domains) {
                 const r = rootOf(d);
@@ -279,19 +352,19 @@ jobs:
               for (const it of items) {
                 if (it.number === issue.number || it.pull_request) continue;
                 if (Date.now() > DEADLINE) { timedOut = runQueries.length - i; break; }
-                const where = await whereMentioned(it, q.term);
+                const where = await whereMentioned(it, q.term, q.kind);
                 if (where.length) found.push({ item: it, where });
               }
               hits.set(q.term, found);
               core.info(`${q.term}: ${plural(found.length, 'related issue')}`);
             }
 
-            // an issue already listed under an exact domain is not repeated under the parent
+            // an issue already listed under an exact domain is not repeated under its CNAME or parent
             const listedExact = new Set();
             for (const q of runQueries.filter(q => q.kind === 'domain')) {
               for (const h of hits.get(q.term) || []) listedExact.add(h.item.number);
             }
-            for (const q of runQueries.filter(q => q.kind === 'parent')) {
+            for (const q of runQueries.filter(q => q.kind !== 'domain')) {
               hits.set(q.term, (hits.get(q.term) || []).filter(h => !listedExact.has(h.item.number)));
             }
 
@@ -387,6 +460,8 @@ jobs:
               return;
             }
 
+            // hits found through a CNAME don't name the requested domain, so the wording is wider then
+            const viaCname = runQueries.some(q => q.kind === 'cname' && (hits.get(q.term) || []).length);
             const counts = [0, 0, 0];
             for (const it of all.values()) counts[rank(it)]++;
             const split = ['open', 'completed', 'not planned'].map((name, n) => (counts[n] ? `${counts[n]} ${name}` : '')).filter(Boolean).join(', ');
@@ -394,7 +469,7 @@ jobs:
               MARKER,
               '### Related issues',
               '',
-              `${total === 1 ? '1 earlier issue mentions' : `${total} earlier issues mention`} ${these}: ${split}.`,
+              `${total === 1 ? `1 earlier issue ${viaCname ? 'is related to' : 'mentions'}` : `${total} earlier issues ${viaCname ? 'are related to' : 'mention'}`} ${these}: ${split}.`,
               '',
             ];
             if (openLines.length) lines.push('> [!NOTE]', ...openLines.flatMap((l, n) => [...(n ? ['>'] : []), `> ${l}`]), '');
@@ -404,7 +479,7 @@ jobs:
             for (const q of runQueries) {
               const found = (hits.get(q.term) || []).sort((a, b) => rank(a.item) - rank(b.item) || b.item.number - a.item.number);
               if (!found.length) continue;
-              const label = q.kind === 'parent' ? ` (parent domain of \`${q.child}\`)` : '';
+              const label = q.kind === 'parent' ? ` (parent domain of \`${q.child}\`)` : q.kind === 'cname' ? ` (\`${q.child}\` is blocked through ${q.via === q.term ? 'this CNAME' : `the CNAME \`${q.via}\``})` : '';
               const part = [`**\`${q.term}\`**${label}`, '', '| Issue | Type | Status |', '| --- | --- | --- |'];
               for (const { item, where } of found.slice(0, MAX_PER_TERM)) {
                 // where the domain was found only matters when it isn't in the issue itself
