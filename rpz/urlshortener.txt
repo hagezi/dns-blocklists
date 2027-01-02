@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798829160 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798875360 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's URL Shortener - blocks link shorteners!
@@ -8,10 +8,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 01 Jan 2027 18:46 UTC
-; Version: 2027.0101.1846.19
+; Last modified: 02 Jan 2027 07:36 UTC
+; Version: 2027.0102.0736.37
 ; Syntax: RPZ
-; Number of entries: 18700
+; Number of entries: 18702
 ;
 gma.abc CNAME .
 *.gma.abc CNAME .
@@ -3693,6 +3693,8 @@ curlmin.com CNAME .
 *.curlmin.com CNAME .
 curryfielddistribution.com CNAME .
 *.curryfielddistribution.com CNAME .
+customurlshortener.com CNAME .
+*.customurlshortener.com CNAME .
 cut-ly.com CNAME .
 *.cut-ly.com CNAME .
 cutearns.com CNAME .
@@ -12383,8 +12385,6 @@ casashort.live CNAME .
 *.casashort.live CNAME .
 clotplaynews.live CNAME .
 *.clotplaynews.live CNAME .
-conviva.live CNAME .
-*.conviva.live CNAME .
 cut.live CNAME .
 *.cut.live CNAME .
 daxlen.live CNAME .
@@ -15577,6 +15577,8 @@ pens.pe CNAME .
 *.pens.pe CNAME .
 sho.pe CNAME .
 *.sho.pe CNAME .
+short.pe CNAME .
+*.short.pe CNAME .
 shrink.pe CNAME .
 *.shrink.pe CNAME .
 sy.pe CNAME .

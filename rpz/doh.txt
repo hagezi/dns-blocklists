@@ -1,5 +1,5 @@
 $TTL 3600
-@ SOA localhost. root.localhost. 1798790700 28800 3600 259200 3600
+@ SOA localhost. root.localhost. 1798877100 28800 3600 259200 3600
   NS  localhost.
 ;
 ; Title: HaGeZi's Encrypted DNS Bypass - stop people from sneaking around your DNS!
@@ -10,10 +10,10 @@ $TTL 3600
 ; Issues: https://github.com/hagezi/dns-blocklists/issues
 ; Disclaimer: https://github.com/hagezi/dns-blocklists/blob/main/README.md#disclaimer
 ; Expires: 8 hours
-; Last modified: 01 Jan 2027 08:05 UTC
-; Version: 2027.0101.0805.44
+; Last modified: 02 Jan 2027 08:05 UTC
+; Version: 2027.0102.0805.32
 ; Syntax: RPZ
-; Number of entries: 7124
+; Number of entries: 7122
 ;
 adblock.mask.ad CNAME .
 *.adblock.mask.ad CNAME .
@@ -3867,8 +3867,6 @@ ahadns.net CNAME .
 *.ahadns.net CNAME .
 dns.airns.net CNAME .
 *.dns.airns.net CNAME .
-adguard.ajinga.net CNAME .
-*.adguard.ajinga.net CNAME .
 dnses.alekberg.net CNAME .
 *.dnses.alekberg.net CNAME .
 dnsnl.alekberg.net CNAME .
@@ -4159,8 +4157,6 @@ ns2.flodns.net CNAME .
 *.ns2.flodns.net CNAME .
 resolv.flokinet.net CNAME .
 *.resolv.flokinet.net CNAME .
-dns.flux24.net CNAME .
-*.dns.flux24.net CNAME .
 dns.foxyfy.net CNAME .
 *.dns.foxyfy.net CNAME .
 es-ma.foxyfy.net CNAME .
@@ -6147,6 +6143,8 @@ dns.yandex.ru CNAME .
 *.dns.yandex.ru CNAME .
 ns6.ygy.ru CNAME .
 *.ns6.ygy.ru CNAME .
+doh.yspv.ru CNAME .
+*.doh.yspv.ru CNAME .
 dns.ytpom.ru CNAME .
 *.dns.ytpom.ru CNAME .
 dns2.ytpom.ru CNAME .
